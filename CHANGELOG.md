@@ -6,6 +6,9 @@
 - Added list details for description, source/support links, active selection, last cached update, filter count, and coverage tags where upstream metadata provides them.
 - Added a staged restore-to-upstream-defaults action that still requires the existing Apply changes control.
 - Added an on-demand bounded comparison of identical trimmed rule lines in enabled cached subscriptions. It does not fetch list data or claim semantic overlap or conflict detection.
+- The overlap comparison parses candidates with uBO's Chromium parser configuration and reports per-list exact-line proportions, skipped lists, and source snapshot differences.
+- Added the third-party Stevo's AI Blocklist as a disabled optional subscription with source, MIT license, description, and trusted-filter warning. Under the default untrusted-list policy, one source snapshot parsed as 2,300 distinct valid lines (14 rejected), against EasyList AI Widgets' 301, with 36 identical lines; no semantic overlap or compatibility claim is made.
+- Added cached source text size and filter rules currently used to list details where the local data can provide them.
 - Added the existing browser-launch filtering warning to the modern popup, including Reload and Dismiss actions using uBO's existing messages.
 - Added a persistent switch from the classic popup back to Filterium Modern.
 - Chromium MV2 build, targeted ESLint, Node syntax check, ZIP creation, and local CRX signing passed. Brave's extension page became unavailable to Computer Use immediately after Load unpacked was clicked, so the feature behavior and popup fit were not verified live.

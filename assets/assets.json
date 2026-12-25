@@ -468,6 +468,19 @@
 		],
 		"supportURL": "https://github.com/easylist/easylist#fanboy-lists"
 	},
+	"filterium-ai-interface": {
+		"content": "filters",
+		"group": "annoyances",
+		"off": true,
+		"title": "Stevo's AI Blocklist",
+		"description": "Hides selected AI interface elements and content labeled as AI-generated.",
+		"tags": "annoyances ai website-specific",
+		"license": "MIT",
+		"licenseURL": "https://github.com/Stevoisiak/Stevos-AI-Blocklist/blob/main/LICENSE.txt",
+		"contentURL": "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt",
+		"supportURL": "https://github.com/Stevoisiak/Stevos-AI-Blocklist",
+		"filteriumNotice": "Some source rules require trusted-filter status and may be ignored by default. Filterium does not change the upstream trusted-list setting. Review the source documentation before enabling this list."
+	},
 	"easylist-newsletters": {
 		"content": "filters",
 		"group": "annoyances",

@@ -6,22 +6,34 @@
 *******************************************************************************/
 
 import { i18n$ } from './i18n.js';
+import { onBroadcast } from './broadcast.js';
 
 const qs = selector => document.querySelector(selector);
-const qsa = selector => Array.from(document.querySelectorAll(selector));
+const qsa = (selector, context = document) => Array.from(context.querySelectorAll(selector));
 const text = (key, fallback) => i18n$(key) || fallback;
 
-const categoryGroups = {
-    all: null,
-    ads: [ 'ads' ],
-    privacy: [ 'privacy' ],
-    annoyances: [ 'annoyances' ],
-    cookies: [ 'cookies' ],
-    social: [ 'social' ],
-    security: [ 'malware' ],
-    regions: [ 'regions' ],
-    custom: [ 'custom', 'user' ],
-    core: [ 'default', 'multipurpose', 'unknown' ],
+const hasTag = (list, tags) => {
+    if ( typeof list.tags !== 'string' ) { return false; }
+    const available = new Set(list.tags.toLowerCase().split(/\s+/));
+    return tags.some(tag => available.has(tag));
+};
+
+const categoryMatches = {
+    all: () => true,
+    ads: list => groupOf(list) === 'ads' || hasTag(list, [ 'ads' ]),
+    privacy: list => groupOf(list) === 'privacy' || hasTag(list, [ 'privacy', 'tracking' ]),
+    annoyances: list => groupOf(list) === 'annoyances' &&
+        hasTag(list, [ 'annoyances' ]) &&
+        hasTag(list, [ 'cookies', 'social' ]) === false,
+    cookies: list => groupOf(list) === 'cookies' || hasTag(list, [ 'cookies', 'cookie' ]),
+    social: list => groupOf(list) === 'social' || hasTag(list, [ 'social' ]),
+    security: list => groupOf(list) === 'malware' ||
+        hasTag(list, [ 'malware', 'phishing', 'security' ]),
+    regions: list => groupOf(list) === 'regions',
+    siteAnnoyances: list => groupOf(list) === 'annoyances' &&
+        hasTag(list, [ 'website', 'websites', 'website-specific', 'site-specific' ]),
+    custom: list => [ 'custom', 'user' ].includes(groupOf(list)),
+    core: list => [ 'default', 'multipurpose', 'unknown' ].includes(groupOf(list)),
 };
 
 let listDetails = {};
@@ -34,32 +46,33 @@ function groupOf(list) {
 }
 
 function renderCategoryCounts(available) {
-    const counts = new Map();
-    for ( const list of Object.values(available) ) {
-        const group = groupOf(list);
-        counts.set(group, (counts.get(group) || 0) + 1);
-    }
     for ( const button of qsa('[data-filterium-category]') ) {
         const category = button.dataset.filteriumCategory;
-        const groups = categoryGroups[category];
-        const count = groups === null
-            ? Object.keys(available).length
-            : (groups || []).reduce((total, group) => total + (counts.get(group) || 0), 0);
+        const matcher = categoryMatches[category] || categoryMatches.all;
+        const count = Object.values(available).filter(matcher).length;
         const countNode = button.querySelector('.category-count');
         if ( countNode ) { countNode.textContent = String(count); }
     }
 }
 
 function applyCategory(category) {
-    activeCategory = Object.hasOwn(categoryGroups, category) ? category : 'all';
-    const groups = categoryGroups[activeCategory];
-    qs('#lists').classList.toggle('filterium-category-mode', groups !== null);
+    activeCategory = Object.hasOwn(categoryMatches, category) ? category : 'all';
+    const matcher = categoryMatches[activeCategory];
+    const filtering = activeCategory !== 'all';
+    qs('#lists').classList.toggle('filterium-category-mode', filtering);
     qs('#lists').dataset.filteriumCategory = activeCategory;
-    for ( const entry of qsa('#lists > .listEntries > .listEntry[data-parent="root"]') ) {
+    for ( const entry of qsa('#lists .listEntry[data-role="leaf"]') ) {
+        const list = listDetails[entry.dataset.key];
         entry.classList.toggle(
             'filterium-category-hidden',
-            groups !== null && groups.includes(entry.dataset.key) === false
+            filtering && (list === undefined || matcher(list) === false)
         );
+    }
+    for ( const group of qsa('#lists > .listEntries > .listEntry[data-parent="root"]') ) {
+        const hasMatch = filtering === false ||
+            qsa('.listEntry[data-role="leaf"]', group)
+                .some(entry => matcher(listDetails[entry.dataset.key] || {}) );
+        group.classList.toggle('filterium-category-hidden', hasMatch === false);
     }
     for ( const button of qsa('[data-filterium-category]') ) {
         button.setAttribute(
@@ -84,6 +97,7 @@ function appendDetail(list, label, value, options = {}) {
         dd.textContent = value;
     }
     list.append(dt, dd);
+    return dd;
 }
 
 function externalURL(value) {
@@ -103,6 +117,36 @@ function listSourceURL(list) {
         ? list.contentURL
         : [ list.contentURL ];
     return candidates.map(externalURL).find(url => url !== '') || '';
+}
+
+function formatBytes(bytes) {
+    if ( Number.isFinite(bytes) === false || bytes < 0 ) {
+        return text('filteriumListSizeUnavailable', 'Not available');
+    }
+    if ( bytes < 1024 ) { return `${bytes.toLocaleString()} B`; }
+    const units = [ 'KB', 'MB', 'GB' ];
+    let value = bytes / 1024;
+    let unit = units[0];
+    for ( let index = 1; index < units.length && value >= 1024; index++ ) {
+        value /= 1024;
+        unit = units[index];
+    }
+    return `${value.toLocaleString(undefined, { maximumFractionDigits: 1 })} ${unit}`;
+}
+
+async function loadStoredSize(key, valueNode) {
+    try {
+        const bytes = await vAPI.messaging.send('dashboard', {
+            what: 'getFilterListStorageSize',
+            listKey: key,
+        });
+        if ( selectedListKey !== key || valueNode.isConnected === false ) { return; }
+        valueNode.textContent = formatBytes(bytes);
+    } catch {
+        if ( selectedListKey === key && valueNode.isConnected ) {
+            valueNode.textContent = text('filteriumListSizeUnavailable', 'Not available');
+        }
+    }
 }
 
 function renderListDetails(key) {
@@ -128,6 +172,13 @@ function renderListDetails(key) {
         'No description is provided in the list metadata.'
     );
     body.append(description);
+
+    if ( typeof details.filteriumNotice === 'string' && details.filteriumNotice !== '' ) {
+        const notice = document.createElement('p');
+        notice.className = 'filterium-list-notice';
+        notice.textContent = details.filteriumNotice;
+        body.append(notice);
+    }
 
     const rows = document.createElement('dl');
     rows.className = 'filterium-detail-grid';
@@ -157,6 +208,12 @@ function renderListDetails(key) {
             : text('filteriumListSupportUnavailable', 'No support link provided'),
         support ? { url: support } : {}
     );
+    if ( typeof details.license === 'string' && details.license !== '' ) {
+        const licenseURL = externalURL(details.licenseURL);
+        appendDetail(rows, text('filteriumListLicenseLabel', 'License'), details.license,
+            licenseURL ? { url: licenseURL } : {}
+        );
+    }
 
     const cache = cacheDetails[key] || {};
     const lastUpdate = cache.writeTime > 0
@@ -164,16 +221,37 @@ function renderListDetails(key) {
         : text('filteriumListUpdateUnavailable', 'No successful update recorded');
     appendDetail(rows, text('filteriumListLastUpdateLabel', 'Last successful update'), lastUpdate);
 
+    const updateStatus = cache.cached === true
+        ? cache.obsolete === true
+            ? text('filteriumListUpdateDue', 'Cached; update due')
+            : text('filteriumListCached', 'Cached and current')
+        : text('filteriumListNotCached', 'Not cached');
+    appendDetail(rows, text('filteriumListUpdateStatusLabel', 'Update status'), updateStatus);
+
+    const storedSize = appendDetail(
+        rows,
+        text('filteriumListStoredSizeLabel', 'Cached source text size'),
+        cache.cached === true
+            ? text('filteriumListSizeLoading', 'Measuring cached source text…')
+            : text('filteriumListNotCached', 'Not cached')
+    );
+
     const filterCount = Number.isFinite(details.entryCount)
         ? details.entryCount.toLocaleString()
         : text('filteriumListCountUnavailable', 'Not available');
     appendDetail(rows, text('filteriumListCountLabel', 'Available filter count'), filterCount);
+
+    const usedCount = Number.isFinite(details.entryUsedCount)
+        ? details.entryUsedCount.toLocaleString()
+        : text('filteriumListCountUnavailable', 'Not available');
+    appendDetail(rows, text('filteriumListUsedCountLabel', 'Rules currently used'), usedCount);
 
     const tags = typeof details.tags === 'string' && details.tags.trim() !== ''
         ? details.tags.trim().split(/\s+/).join(', ')
         : text('filteriumListTagsUnavailable', 'No coverage tags provided');
     appendDetail(rows, text('filteriumListTagsLabel', 'Coverage tags'), tags);
     body.append(rows);
+    if ( cache.cached === true ) { loadStoredSize(key, storedSize); }
 }
 
 function renderOverlapReport(report) {
@@ -185,16 +263,44 @@ function renderOverlapReport(report) {
     summary.className = 'filterium-overlap-summary';
     summary.textContent = text(
         'filteriumOverlapSummary',
-        `Compared ${analyzedCount} enabled cached list(s).`
+        `Compared ${analyzedCount} enabled cached list(s), with ${report.parserAcceptedLines.toLocaleString()} parsed rule line(s).`
     ).replace('{{count}}', analyzedCount.toLocaleString());
     result.append(summary);
+
+    const analyzed = document.createElement('details');
+    analyzed.className = 'filterium-overlap-analyzed';
+    const analyzedSummary = document.createElement('summary');
+    analyzedSummary.textContent = text(
+        'filteriumOverlapAnalyzedDetails',
+        'Show analyzed list sizes'
+    );
+    analyzed.append(analyzedSummary);
+    const analyzedItems = document.createElement('ul');
+    for ( const item of report.analyzed ) {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${item.title}: ${item.ruleCount.toLocaleString()} ` +
+            text('filteriumOverlapUniqueParsedLines', 'unique accepted rule lines');
+        analyzedItems.append(listItem);
+    }
+    analyzed.append(analyzedItems);
+    result.append(analyzed);
+
+    if ( report.parserRejectedLines > 0 ) {
+        const note = document.createElement('p');
+        note.className = 'filterium-overlap-summary';
+        note.textContent = text(
+            'filteriumOverlapRejected',
+            `${report.parserRejectedLines.toLocaleString()} non-comment line(s) were not accepted by the uBO filter parser and were omitted.`
+        ).replace('{{count}}', report.parserRejectedLines.toLocaleString());
+        result.append(note);
+    }
 
     if ( report.pairs.length === 0 ) {
         const note = document.createElement('p');
         note.className = 'filterium-overlap-summary';
         note.textContent = analyzedCount < 2
             ? text('filteriumOverlapNeedTwo', 'Fewer than two enabled lists were cached, so no comparison was possible.')
-            : text('filteriumOverlapNoMatches', 'No identical trimmed rule lines were found in the compared cached lists.');
+            : text('filteriumOverlapNoMatches', 'No identical trimmed, parser-accepted rule lines were found in the compared cached lists.');
         result.append(note);
     } else {
         const list = document.createElement('ol');
@@ -203,7 +309,15 @@ function renderOverlapReport(report) {
             const item = document.createElement('li');
             item.textContent = `${pair.first.title} ↔ ${pair.second.title}: ` +
                 `${pair.exactRuleMatches.toLocaleString()} ` +
-                text('filteriumOverlapExactLineLabel', 'identical rule lines');
+                text('filteriumOverlapExactLineLabel', 'identical parsed rule lines') +
+                `; ${((pair.exactRuleMatches / Math.max(1, pair.first.ruleCount)) * 100).toFixed(1)}% ` +
+                text('filteriumOverlapOfFirst', 'of first') +
+                `; ${((pair.exactRuleMatches / Math.max(1, pair.second.ruleCount)) * 100).toFixed(1)}% ` +
+                text('filteriumOverlapOfSecond', 'of second') +
+                `; ${pair.firstOnlyRuleLines.toLocaleString()} ` +
+                text('filteriumOverlapOnlyInFirst', 'only in first') +
+                `; ${pair.secondOnlyRuleLines.toLocaleString()} ` +
+                text('filteriumOverlapOnlyInSecond', 'only in second');
             list.append(item);
         }
         result.append(list);
@@ -216,13 +330,23 @@ function renderOverlapReport(report) {
     }
 
     if ( skippedCount !== 0 ) {
-        const note = document.createElement('p');
-        note.className = 'filterium-overlap-summary';
-        note.textContent = text(
+        const skipped = document.createElement('details');
+        skipped.className = 'filterium-overlap-skipped';
+        const summary = document.createElement('summary');
+        summary.textContent = text(
             'filteriumOverlapSkipped',
-            `${skippedCount} enabled list(s) were skipped because they were uncached or exceeded the analysis limit.`
+            `${skippedCount} enabled list(s) were skipped because they were uncached or exceeded an analysis limit.`
         ).replace('{{count}}', skippedCount.toLocaleString());
-        result.append(note);
+        skipped.append(summary);
+        const names = document.createElement('ul');
+        for ( const item of report.skipped ) {
+            const listItem = document.createElement('li');
+            const title = listDetails[item.key]?.title || item.key;
+            listItem.textContent = `${title}: ${item.reason}`;
+            names.append(listItem);
+        }
+        skipped.append(names);
+        result.append(skipped);
     }
 }
 
@@ -238,6 +362,25 @@ async function loadExplorerData() {
     renderCategoryCounts(listDetails);
     applyCategory(activeCategory);
 }
+
+async function refreshExplorerData(listKey = selectedListKey) {
+    try {
+        await loadExplorerData();
+        if ( listKey !== '' && listDetails[listKey] !== undefined ) {
+            renderListDetails(listKey);
+        }
+    } catch {
+        // The upstream dashboard remains usable if an optional metadata refresh fails.
+    }
+}
+
+onBroadcast(message => {
+    if ( message.what === 'staticFilteringDataChanged' ) {
+        refreshExplorerData();
+    } else if ( message.what === 'assetUpdated' && message.key === selectedListKey ) {
+        refreshExplorerData(message.key);
+    }
+});
 
 qs('#filteriumListCategories').addEventListener('click', ev => {
     const button = ev.target.closest('[data-filterium-category]');
