@@ -33,6 +33,7 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded exact-line overlap analysis over locally cached enabled lists; it does not change upstream list content or infer semantic conflicts.
 - Added the classic-popup launch warning and a persistent return control to the modern popup, with the same existing filtering engine and settings.
 - Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based exact-line overlap reporting using only enabled cached subscriptions. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
+- Extended the existing logger UI with local quick filters, sort/group controls, selected-request copy, display preferences, and all request columns while retaining the upstream request pipeline, detail lookup, and virtualized rendering.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
 These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.

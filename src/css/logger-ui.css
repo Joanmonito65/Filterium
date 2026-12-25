@@ -1017,3 +1017,130 @@ body[dir="rtl"] #loggerSettingsDialog ul {
 .hide {
     display: none !important;
     }
+
+.filterium-logger-toolbar {
+    align-items: end;
+    background-color: var(--surface-0);
+    border-bottom: 1px solid var(--border-1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55em 0.75em;
+    padding: 0.55em 0.75em;
+    }
+.filterium-logger-toolbar > label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.78em;
+    gap: 0.2em;
+    min-width: 8.5em;
+    }
+.filterium-logger-toolbar > label:first-child {
+    flex: 1 1 13em;
+    }
+.filterium-logger-toolbar input[type="search"],
+.filterium-logger-toolbar select {
+    box-sizing: border-box;
+    font-size: 1.1em;
+    max-width: 100%;
+    min-height: 2.1em;
+    padding: 0.25em 0.45em;
+    width: 100%;
+    }
+.filterium-logger-toolbar > .filterium-logger-check {
+    align-items: center;
+    flex-direction: row;
+    min-height: 2.2em;
+    min-width: auto;
+    }
+.filterium-logger-toolbar > .filterium-logger-check input {
+    margin: 0;
+    }
+.filterium-logger-toolbar > button {
+    min-height: 2.2em;
+    padding: 0.25em 0.65em;
+    }
+.filterium-logger-toolbar.has-quick-filters {
+    border-bottom-color: rgb(var(--primary-70));
+    }
+
+#vwRenderer .logEntry > div.filterium-domain-group {
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--border-4);
+    color: var(--ink-1);
+    font-size: 1.05em;
+    font-weight: 600;
+    }
+#vwRenderer .logEntry > div.filterium-domain-group > span:nth-of-type(2) {
+    padding-inline-start: 0.8em;
+    }
+#vwRenderer .logEntry > .fields > span {
+    font-size: var(--filterium-logger-text-size, inherit);
+    padding-block: var(--filterium-logger-row-pad, 2px);
+    }
+:root[data-filterium-logger-density="compact"] #vwRenderer {
+    --filterium-logger-row-pad: 1px;
+    }
+:root[data-filterium-logger-density="standard"] #vwRenderer {
+    --filterium-logger-row-pad: 3px;
+    }
+:root[data-filterium-logger-density="comfortable"] #vwRenderer {
+    --filterium-logger-row-pad: 6px;
+    }
+:root[data-filterium-logger-text-size="small"] #vwRenderer {
+    --filterium-logger-text-size: 0.76rem;
+    }
+:root[data-filterium-logger-text-size="standard"] #vwRenderer {
+    --filterium-logger-text-size: 0.86rem;
+    }
+:root[data-filterium-logger-text-size="large"] #vwRenderer {
+    --filterium-logger-text-size: 0.98rem;
+    }
+:root[data-filterium-logger-motion="off"] #vwRenderer,
+:root[data-filterium-logger-motion="off"] #vwRenderer * {
+    animation: none !important;
+    transition: none !important;
+    }
+:root[data-filterium-logger-status-colors="off"] #vwRenderer .logEntry > div[data-status="1"],
+:root[data-filterium-logger-status-colors="off"] #vwRenderer .logEntry > div[data-status="1"][data-modifier],
+:root[data-filterium-logger-status-colors="off"] #vwRenderer .logEntry > div[data-status="2"],
+:root[data-filterium-logger-status-colors="off"] #vwRenderer .logEntry > div[data-status="3"] {
+    background-color: var(--surface-1);
+    }
+
+.netFilteringDialog > .headers > .tools > #filteriumCopyRequest {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: var(--ink-3);
+    cursor: pointer;
+    display: inline-flex;
+    fill: var(--ink-3);
+    font-size: 0.8em;
+    gap: 0.25em;
+    padding: 0 0.5em;
+    }
+.netFilteringDialog > .headers > .tools > #filteriumCopyRequest:hover {
+    background-color: rgb(var(--primary-70) / 20%);
+    color: var(--ink-1);
+    fill: var(--ink-1);
+    }
+
+#loggerSettingsDialog .filterium-logger-appearance {
+    border-top: 1px solid var(--border-1);
+    display: grid;
+    gap: 0.7em;
+    grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
+    padding-top: 1em;
+    }
+#loggerSettingsDialog .filterium-logger-appearance > label {
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+    }
+#loggerSettingsDialog .filterium-logger-appearance > label > select {
+    margin-inline-start: auto;
+    max-width: 12em;
+    }
+#loggerSettingsDialog .filterium-logger-appearance input[type="checkbox"] {
+    max-width: none;
+    }

@@ -45,6 +45,53 @@
                 <button class="iconified notext commit disabled"><span class="fa-icon">floppy-o</span><span class="hover"></span></button>
             </div>
         </div>
+        <div id="filteriumLoggerControls" class="filterium-logger-toolbar" role="group" aria-label="Logger filters and display">
+            <label for="filteriumLoggerDomain"><span data-filterium-i18n="filteriumLoggerDomain">Domain</span>
+                <input id="filteriumLoggerDomain" type="search" spellcheck="false" autocomplete="off" placeholder="example.com" />
+            </label>
+            <label for="filteriumLoggerType"><span data-filterium-i18n="filteriumLoggerType">Request type</span>
+                <select id="filteriumLoggerType">
+                    <option value="all" data-filterium-i18n="filteriumLoggerAllTypes">All types</option>
+                    <option value="main_frame" data-filterium-i18n="filteriumLoggerDocument">Document</option>
+                    <option value="sub_frame" data-filterium-i18n="filteriumLoggerFrame">Frame</option>
+                    <option value="stylesheet" data-filterium-i18n="filteriumLoggerStylesheet">Stylesheet</option>
+                    <option value="script" data-filterium-i18n="filteriumLoggerScript">Script</option>
+                    <option value="image" data-filterium-i18n="filteriumLoggerImage">Image</option>
+                    <option value="font" data-filterium-i18n="filteriumLoggerFont">Font</option>
+                    <option value="media" data-filterium-i18n="filteriumLoggerMedia">Media</option>
+                    <option value="object" data-filterium-i18n="filteriumLoggerObject">Object</option>
+                    <option value="xmlhttprequest" data-filterium-i18n="filteriumLoggerXHR">XHR / fetch</option>
+                    <option value="websocket" data-filterium-i18n="filteriumLoggerWebSocket">WebSocket</option>
+                    <option value="ping" data-filterium-i18n="filteriumLoggerBeacon">Beacon</option>
+                    <option value="inline-script" data-filterium-i18n="filteriumLoggerInlineScript">Inline script</option>
+                    <option value="inline-font" data-filterium-i18n="filteriumLoggerInlineFont">Inline font</option>
+                    <option value="dom" data-filterium-i18n="filteriumLoggerDOM">DOM</option>
+                    <option value="scriptlet" data-filterium-i18n="filteriumLoggerScriptlet">Scriptlet</option>
+                    <option value="other" data-filterium-i18n="filteriumLoggerOther">Other</option>
+                </select>
+            </label>
+            <label for="filteriumLoggerStatus"><span data-filterium-i18n="filteriumLoggerStatus">Status</span>
+                <select id="filteriumLoggerStatus">
+                    <option value="all" data-filterium-i18n="filteriumLoggerAllStatuses">All statuses</option>
+                    <option value="blocked" data-filterium-i18n="filteriumLoggerBlocked">Blocked</option>
+                    <option value="allowed" data-filterium-i18n="filteriumLoggerAllowed">Allowed</option>
+                    <option value="modified" data-filterium-i18n="filteriumLoggerModified">Modified or redirected</option>
+                </select>
+            </label>
+            <label for="filteriumLoggerSort"><span data-filterium-i18n="filteriumLoggerSort">Sort</span>
+                <select id="filteriumLoggerSort">
+                    <option value="recent" data-filterium-i18n="filteriumLoggerNewest">Newest first</option>
+                    <option value="oldest" data-filterium-i18n="filteriumLoggerOldest">Oldest first</option>
+                    <option value="domain" data-filterium-i18n="filteriumLoggerDomainAZ">Domain A–Z</option>
+                    <option value="type" data-filterium-i18n="filteriumLoggerTypeAZ">Request type A–Z</option>
+                </select>
+            </label>
+            <label class="filterium-logger-check" for="filteriumLoggerGroup">
+                <input id="filteriumLoggerGroup" type="checkbox" />
+                <span data-filterium-i18n="filteriumLoggerGroupDomain">Group by domain</span>
+            </label>
+            <button id="filteriumLoggerReset" type="button" data-filterium-i18n="filteriumLoggerReset">Reset view</button>
+        </div>
         <div class="vscrollable">
             <ul id="domTree"></ul>
         </div>
@@ -138,7 +185,7 @@
                 <span class="header dynamic" data-pane="dynamic" data-i18n="loggerURLFilteringHeader"></span>
                 <span class="header static" data-pane="static" data-i18n="loggerStaticFilteringHeader"></span>
             </span>
-            <span class="tools"><span class="fa-icon picker">eye-dropper</span><span class="fa-icon reload">refresh</span></span>
+            <span class="tools"><button id="filteriumCopyRequest" class="filterium-copy-request" type="button" title="Copy request details"><span class="fa-icon">copy</span><span data-filterium-i18n="filteriumLoggerCopy">Copy</span></button><span class="fa-icon picker">eye-dropper</span><span class="fa-icon reload">refresh</span></span>
             <span class="closeButton"><svg viewBox="0 0 64 64"><path d="M 16 16 L 48 48 M 16 48 L 48 16" /></span>
         </div>
         <div class="panes">
@@ -225,11 +272,25 @@
             <ul>
             <li><label data-i18n="loggerSettingHideColumnTime"><span class="input checkbox"><input type="checkbox" data-column="0" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
             <li><label data-i18n="loggerSettingHideColumnFilter"><span class="input checkbox"><input type="checkbox" data-column="1" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
+            <li><label><span data-filterium-i18n="filteriumLoggerHideResult">Hide decision</span><span class="input checkbox"><input type="checkbox" data-column="2" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
             <li><label data-i18n="loggerSettingHideColumnContext"><span class="input checkbox"><input type="checkbox" data-column="3" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
             <li><label data-i18n="loggerSettingHideColumnPartyness"><span class="input checkbox"><input type="checkbox" data-column="4" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
+            <li><label><span data-filterium-i18n="filteriumLoggerHideMethod">Hide method</span><span class="input checkbox"><input type="checkbox" data-column="5" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
+            <li><label><span data-filterium-i18n="filteriumLoggerHideType">Hide request type</span><span class="input checkbox"><input type="checkbox" data-column="6" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
+            <li><label><span data-filterium-i18n="filteriumLoggerHideURL">Hide request URL</span><span class="input checkbox"><input type="checkbox" data-column="7" /><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span></label>
             </ul>
         </div>
         <div><label><span data-i18n="loggerSettingPerEntryLineCount"><input type="number" min="2" max="6"></span></label></div>
+        <div class="filterium-logger-appearance">
+            <label for="filteriumLoggerDensity"><span data-filterium-i18n="filteriumLoggerDensity">Logger density</span>
+                <select id="filteriumLoggerDensity"><option value="compact" data-filterium-i18n="filteriumLoggerCompact">Compact</option><option value="standard" data-filterium-i18n="filteriumLoggerStandard">Standard</option><option value="comfortable" data-filterium-i18n="filteriumLoggerComfortable">Comfortable</option></select>
+            </label>
+            <label for="filteriumLoggerTextSize"><span data-filterium-i18n="filteriumLoggerTextSize">Text size</span>
+                <select id="filteriumLoggerTextSize"><option value="small" data-filterium-i18n="filteriumLoggerSmall">Small</option><option value="standard" data-filterium-i18n="filteriumLoggerStandard">Standard</option><option value="large" data-filterium-i18n="filteriumLoggerLarge">Large</option></select>
+            </label>
+            <label><input type="checkbox" data-filterium-setting="motion" /><span data-filterium-i18n="filteriumLoggerAnimations">Use hover animations</span></label>
+            <label><input type="checkbox" data-filterium-setting="statusColors" /><span data-filterium-i18n="filteriumLoggerStatusColors">Use decision colors</span></label>
+        </div>
     </div>
 
 </div>

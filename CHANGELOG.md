@@ -1,5 +1,13 @@
 # Filterium changes
 
+## Phase 5 logger customization — 2026-12-25
+
+- Added persistent domain, request-type, and blocked/allowed/modified filters; newest/oldest, domain, and type sorting; and optional domain grouping.
+- Added one-click copy for the selected request's available URL, rule, decision, type, method, initiator, and domain details. Upstream detail panes continue to show list attribution when available.
+- Expanded logger settings to control every request column, row density, text size, hover motion, and decision colors. Preferences stay in browser-local storage and do not change filter rules.
+- Kept the upstream logger's expression filters, static and dynamic rule tools, reverse lookup, export, DOM inspector, and virtualized request display.
+- Saved both user-provided project specifications verbatim under `project-specifications/`.
+
 ## Phase 4 filter list explorer and popup fixes — 2026-12-25
 
 - Added category navigation for the existing upstream list inventory, with counts based on available list metadata.

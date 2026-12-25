@@ -37,6 +37,25 @@ const logDate = new Date();
 const logDateTimezoneOffset = logDate.getTimezoneOffset() * 60;
 const loggerEntries = [];
 
+const filteriumLoggerPreferences = {
+    domain: '',
+    requestType: 'all',
+    status: 'all',
+    sort: 'recent',
+    groupByDomain: false,
+    density: 'compact',
+    textSize: 'standard',
+    motion: true,
+    statusColors: true,
+};
+
+let persistLoggerSettings = () => {};
+
+for ( const element of qsa$('[data-filterium-i18n]') ) {
+    const message = i18n$(element.dataset.filteriumI18n);
+    if ( message !== '' ) { element.textContent = message; }
+}
+
 const COLUMN_TIMESTAMP = 0;
 const COLUMN_FILTER = 1;
 const COLUMN_MESSAGE = 1;
@@ -357,6 +376,13 @@ const processLoggerEntries = function(response) {
 
     const addedCount = filteredLoggerEntries.length - previousCount;
     if ( addedCount === 0 ) { return; }
+    if (
+        filteriumLoggerPreferences.sort !== 'recent' ||
+        filteriumLoggerPreferences.groupByDomain
+    ) {
+        rowFilterer.filterAll();
+        return;
+    }
     viewPort.updateContent(addedCount);
     rowJanitor.inserted(addedCount);
     consolePane.updateContent();
@@ -689,6 +715,9 @@ const viewPort = (( ) => {
         if ( details.realm === 'message' ) {
             if ( details.type !== undefined ) {
                 dom.attr(div, 'data-type', details.type);
+            }
+            if ( details.filteriumGroupHeader === true ) {
+                divcl.add('filterium-domain-group');
             }
             span = div.children[COLUMN_MESSAGE];
             span.textContent = cells[COLUMN_MESSAGE];
@@ -1297,6 +1326,53 @@ dom.on(document, 'keydown', ev => {
     const onClick = async function(ev) {
         const target = ev.target;
         const tcl = target.classList;
+
+        if ( target.closest('#filteriumCopyRequest') !== null && targetRow !== null ) {
+            ev.stopPropagation();
+            const cells = Array.from(targetRow.children).map(cell => cell.textContent.trim());
+            const details = [
+                [ 'Request URL', cells[COLUMN_URL] ],
+                [ 'Request type', cells[COLUMN_TYPE] ],
+                [ 'Decision', cells[COLUMN_RESULT] ],
+                [ 'Filter rule', cells[COLUMN_FILTER] ],
+                [ 'Method', cells[COLUMN_METHOD] ],
+                [ 'Initiator', cells[COLUMN_INITIATOR] ],
+                [ 'Request domain', targetRow.dataset.parties ],
+                [ 'Page domain', targetRow.dataset.tabhn ],
+                [ 'Frame domain', targetRow.dataset.dochn ],
+            ].filter(([, value]) => typeof value === 'string' && value !== '');
+            const value = details.map(([ label, text ]) => `${label}: ${text}`).join('\n');
+            let copied = false;
+            try {
+                if ( navigator.clipboard?.writeText instanceof Function ) {
+                    await navigator.clipboard.writeText(value);
+                    copied = true;
+                }
+            } catch {
+            }
+            if ( copied === false ) {
+                const textarea = document.createElement('textarea');
+                textarea.value = value;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.append(textarea);
+                textarea.select();
+                copied = document.execCommand('copy');
+                textarea.remove();
+            }
+            const label = target.closest('#filteriumCopyRequest').querySelector('[data-filterium-i18n]');
+            if ( label !== null ) {
+                label.textContent = copied
+                    ? i18n$('filteriumLoggerCopied') || 'Copied'
+                    : i18n$('filteriumLoggerCopyFailed') || 'Could not copy';
+                setTimeout(( ) => {
+                    if ( label.isConnected ) {
+                        label.textContent = i18n$('filteriumLoggerCopy') || 'Copy';
+                    }
+                }, 1500);
+            }
+            return;
+        }
 
         // Close entry tools
         if ( tcl.contains('closeButton') ) {
@@ -2045,7 +2121,7 @@ const consolePane = (( ) => {
         }
         const container = qs$('#infoInspector .vscrollable');
         container.prepend(fragment);
-    }
+    };
 
     const removeRows = (before = 0) => {
         if ( before === 0 ) {
@@ -2059,7 +2135,7 @@ const consolePane = (( ) => {
             if ( id > before ) { break; }
             div.remove();
         }
-    }
+    };
 
     const updateContent = ( ) => {
         if ( on === false ) { return; }
@@ -2198,11 +2274,50 @@ const rowFilterer = (( ) => {
         filters = builtinFilters.concat(userFilters);
     };
 
+    const hasQuickRequestFilters = ( ) => {
+        return filteriumLoggerPreferences.domain !== '' ||
+            filteriumLoggerPreferences.requestType !== 'all' ||
+            filteriumLoggerPreferences.status !== 'all';
+    };
+
     const filterOne = logEntry => {
         if ( logEntry.dead ) { return false; }
         if ( selectedTabId !== 0 ) {
             if ( logEntry.tabId !== undefined && logEntry.tabId > 0 ) {
                 if (logEntry.tabId !== selectedTabId ) { return false; }
+            }
+        }
+
+        if ( logEntry.type === 'tabLoad' ) {
+            return hasQuickRequestFilters() === false;
+        }
+        if ( hasQuickRequestFilters() ) {
+            if ( logEntry.realm !== 'network' && logEntry.realm !== 'extended' ) {
+                return false;
+            }
+            if ( filteriumLoggerPreferences.domain !== '' ) {
+                const domains = [
+                    logEntry.domain,
+                    logEntry.docDomain,
+                    logEntry.docHostname,
+                    logEntry.tabDomain,
+                    logEntry.tabHostname,
+                ].filter(value => typeof value === 'string');
+                if ( domains.some(value => value.toLowerCase().includes(
+                    filteriumLoggerPreferences.domain
+                )) === false ) { return false; }
+            }
+            if (
+                filteriumLoggerPreferences.requestType !== 'all' &&
+                logEntry.type !== filteriumLoggerPreferences.requestType
+            ) { return false; }
+            const filter = logEntry.filter;
+            if ( filteriumLoggerPreferences.status === 'blocked' ) {
+                if ( filter?.result !== 1 || filter.modifier === true ) { return false; }
+            } else if ( filteriumLoggerPreferences.status === 'allowed' ) {
+                if ( filter?.result !== 2 ) { return false; }
+            } else if ( filteriumLoggerPreferences.status === 'modified' ) {
+                if ( filter?.modifier !== true && filter?.source !== 'redirect' ) { return false; }
             }
         }
 
@@ -2221,19 +2336,73 @@ const rowFilterer = (( ) => {
     };
 
     const filterAll = function() {
-        filteredLoggerEntries = [];
+        const matches = [];
         filteredLoggerEntryVoidedCount = 0;
         for ( const entry of loggerEntries ) {
             if ( filterOne(entry) === false ) { continue; }
-            filteredLoggerEntries.push(entry);
+            matches.push(entry);
             if ( entry.voided ) {
                 filteredLoggerEntryVoidedCount += 1;
             }
         }
+
+        const compareRecent = (a, b) => b.tstamp - a.tstamp;
+        const compareEntries = function(a, b, sort = filteriumLoggerPreferences.sort) {
+            if ( sort === 'oldest' ) { return a.tstamp - b.tstamp; }
+            if ( sort === 'domain' ) {
+                const left = a.domain || a.docDomain || a.docHostname || '';
+                const right = b.domain || b.docDomain || b.docHostname || '';
+                return left.localeCompare(right) || compareRecent(a, b);
+            }
+            if ( sort === 'type' ) {
+                return a.type.localeCompare(b.type) || compareRecent(a, b);
+            }
+            return compareRecent(a, b);
+        };
+
+        if ( filteriumLoggerPreferences.groupByDomain ) {
+            const groups = new Map();
+            for ( const entry of matches ) {
+                if ( entry.type === 'tabLoad' ) { continue; }
+                const isRequest = entry.realm === 'network' || entry.realm === 'extended';
+                const domain = isRequest
+                    ? entry.domain || entry.docDomain || entry.docHostname || 'Unknown domain'
+                    : 'Other logger events';
+                let group = groups.get(domain);
+                if ( group === undefined ) {
+                    group = [];
+                    groups.set(domain, group);
+                }
+                group.push(entry);
+            }
+            filteredLoggerEntries = [];
+            for ( const [ domain, entries ] of Array.from(groups.entries()).sort(
+                ([ a ], [ b ]) => a.localeCompare(b)
+            ) ) {
+                const header = new LogEntry();
+                header.realm = 'message';
+                header.type = 'filteriumGroup';
+                header.textContent = `\x1F${domain}\x1F`;
+                header.filteriumGroupHeader = true;
+                filteredLoggerEntries.push(header, ...entries.sort(compareEntries));
+            }
+        } else if ( filteriumLoggerPreferences.sort === 'recent' ) {
+            filteredLoggerEntries = matches;
+        } else {
+            filteredLoggerEntries = matches
+                .filter(entry => entry.type !== 'tabLoad')
+                .sort(compareEntries);
+        }
+
         viewPort.updateContent(0);
         dom.cl.toggle('#filterButton', 'active', filters.length !== 0);
         dom.cl.toggle('#clean', 'disabled', filteredLoggerEntryVoidedCount === 0);
         dom.cl.toggle('#clear', 'disabled', filteredLoggerEntries.length === 0);
+        dom.cl.toggle(
+            '#filteriumLoggerControls',
+            'has-quick-filters',
+            hasQuickRequestFilters()
+        );
     };
 
     const onFilterChangedAsync = (( ) => {
@@ -2292,6 +2461,30 @@ const rowFilterer = (( ) => {
     dom.on('#filterButton', 'click', onFilterButton);
     dom.on('#filterInput > input', 'input', onFilterChangedAsync);
     dom.on('#filterExprButton', 'click', onToggleExtras);
+    const applyQuickView = ( ) => {
+        filteriumLoggerPreferences.domain = qs$('#filteriumLoggerDomain').value
+            .trim().toLowerCase().slice(0, 253);
+        filteriumLoggerPreferences.requestType = qs$('#filteriumLoggerType').value;
+        filteriumLoggerPreferences.status = qs$('#filteriumLoggerStatus').value;
+        filteriumLoggerPreferences.sort = qs$('#filteriumLoggerSort').value;
+        filteriumLoggerPreferences.groupByDomain = qs$('#filteriumLoggerGroup').checked;
+        filterAll();
+        persistLoggerSettings();
+    };
+    const filterDomainTimer = vAPI.defer.create(applyQuickView);
+    dom.on('#filteriumLoggerDomain', 'input', ( ) => filterDomainTimer.offon(250));
+    dom.on('#filteriumLoggerType', 'change', applyQuickView);
+    dom.on('#filteriumLoggerStatus', 'change', applyQuickView);
+    dom.on('#filteriumLoggerSort', 'change', applyQuickView);
+    dom.on('#filteriumLoggerGroup', 'change', applyQuickView);
+    dom.on('#filteriumLoggerReset', 'click', ( ) => {
+        qs$('#filteriumLoggerDomain').value = '';
+        qs$('#filteriumLoggerType').value = 'all';
+        qs$('#filteriumLoggerStatus').value = 'all';
+        qs$('#filteriumLoggerSort').value = 'recent';
+        qs$('#filteriumLoggerGroup').checked = false;
+        applyQuickView();
+    });
     dom.on('#filterExprPicker', 'click', '[data-filtex]', ev => {
         dom.cl.toggle(ev.target, 'on');
         builtinFilterExpression();
@@ -2917,11 +3110,47 @@ const loggerSettings = (( ) => {
         },
         columns: [ true, true, true, true, true, true, true, true, true ],
         linesPerEntry: 4,
+        filterium: filteriumLoggerPreferences,
     };
+
+    const applyAppearance = ( ) => {
+        document.documentElement.dataset.filteriumLoggerDensity = settings.filterium.density;
+        document.documentElement.dataset.filteriumLoggerTextSize = settings.filterium.textSize;
+        document.documentElement.dataset.filteriumLoggerMotion = settings.filterium.motion
+            ? 'on'
+            : 'off';
+        document.documentElement.dataset.filteriumLoggerStatusColors = settings.filterium.statusColors
+            ? 'on'
+            : 'off';
+    };
+
+    const syncViewControls = ( ) => {
+        qs$('#filteriumLoggerDomain').value = settings.filterium.domain;
+        qs$('#filteriumLoggerType').value = settings.filterium.requestType;
+        qs$('#filteriumLoggerStatus').value = settings.filterium.status;
+        qs$('#filteriumLoggerSort').value = settings.filterium.sort;
+        qs$('#filteriumLoggerGroup').checked = settings.filterium.groupByDomain;
+        qs$('#filteriumLoggerDensity').value = settings.filterium.density;
+        qs$('#filteriumLoggerTextSize').value = settings.filterium.textSize;
+        for ( const input of qsa$('[data-filterium-setting]') ) {
+            input.checked = settings.filterium[input.dataset.filteriumSetting] === true;
+        }
+    };
+
+    const persist = ( ) => {
+        vAPI.localStorage.setItem('loggerSettings', JSON.stringify(settings));
+    };
+    persistLoggerSettings = persist;
 
     vAPI.localStorage.getItemAsync('loggerSettings').then(value => {
         try {
             const stored = JSON.parse(value);
+            if ( stored instanceof Object === false ) {
+                syncViewControls();
+                applyAppearance();
+                rowFilterer.filterAll();
+                return;
+            }
             if ( typeof stored.discard.maxAge === 'number' ) {
                 settings.discard.maxAge = stored.discard.maxAge;
             }
@@ -2937,8 +3166,46 @@ const loggerSettings = (( ) => {
             if ( Array.isArray(stored.columns) ) {
                 settings.columns = stored.columns;
             }
+            const savedFilterium = stored.filterium;
+            if ( savedFilterium instanceof Object ) {
+                if ( typeof savedFilterium.domain === 'string' ) {
+                    settings.filterium.domain = savedFilterium.domain.trim().toLowerCase().slice(0, 253);
+                }
+                const requestTypes = [
+                    'all', 'main_frame', 'sub_frame', 'stylesheet', 'script', 'image',
+                    'font', 'media', 'object', 'xmlhttprequest', 'websocket', 'ping',
+                    'inline-script', 'inline-font', 'dom', 'scriptlet', 'other',
+                ];
+                if ( requestTypes.includes(savedFilterium.requestType) ) {
+                    settings.filterium.requestType = savedFilterium.requestType;
+                }
+                if ( [ 'all', 'blocked', 'allowed', 'modified' ].includes(savedFilterium.status) ) {
+                    settings.filterium.status = savedFilterium.status;
+                }
+                if ( [ 'recent', 'oldest', 'domain', 'type' ].includes(savedFilterium.sort) ) {
+                    settings.filterium.sort = savedFilterium.sort;
+                }
+                if ( typeof savedFilterium.groupByDomain === 'boolean' ) {
+                    settings.filterium.groupByDomain = savedFilterium.groupByDomain;
+                }
+                if ( [ 'compact', 'standard', 'comfortable' ].includes(savedFilterium.density) ) {
+                    settings.filterium.density = savedFilterium.density;
+                }
+                if ( [ 'small', 'standard', 'large' ].includes(savedFilterium.textSize) ) {
+                    settings.filterium.textSize = savedFilterium.textSize;
+                }
+                if ( typeof savedFilterium.motion === 'boolean' ) {
+                    settings.filterium.motion = savedFilterium.motion;
+                }
+                if ( typeof savedFilterium.statusColors === 'boolean' ) {
+                    settings.filterium.statusColors = savedFilterium.statusColors;
+                }
+            }
         } catch {
         }
+        syncViewControls();
+        applyAppearance();
+        rowFilterer.filterAll();
     });
 
     const valueFromInput = function(input, def) {
@@ -2988,6 +3255,29 @@ const loggerSettings = (( ) => {
             dom.on(input, 'change', onColumnChanged);
         }
 
+        const density = qs$(dialog, '#filteriumLoggerDensity');
+        density.value = settings.filterium.density;
+        dom.on(density, 'change', ev => {
+            settings.filterium.density = ev.target.value;
+            applyAppearance();
+            viewPort.updateLayout();
+        });
+        const textSize = qs$(dialog, '#filteriumLoggerTextSize');
+        textSize.value = settings.filterium.textSize;
+        dom.on(textSize, 'change', ev => {
+            settings.filterium.textSize = ev.target.value;
+            applyAppearance();
+            viewPort.updateLayout();
+        });
+        for ( const input of qsa$(dialog, '[data-filterium-setting]') ) {
+            input.checked = settings.filterium[input.dataset.filteriumSetting] === true;
+            dom.on(input, 'change', ev => {
+                settings.filterium[ev.target.dataset.filteriumSetting] = ev.target.checked;
+                applyAppearance();
+                viewPort.updateLayout();
+            });
+        }
+
         modalDialog.show();
     };
 
@@ -3006,10 +3296,14 @@ const loggerSettings = (( ) => {
             settings.columns[i] = input.checked !== true;
         }
 
-        vAPI.localStorage.setItem(
-            'loggerSettings',
-            JSON.stringify(settings)
-        );
+        settings.filterium.density = qs$(dialog, '#filteriumLoggerDensity').value;
+        settings.filterium.textSize = qs$(dialog, '#filteriumLoggerTextSize').value;
+        for ( const input of qsa$(dialog, '[data-filterium-setting]') ) {
+            settings.filterium[input.dataset.filteriumSetting] = input.checked;
+        }
+
+        persist();
+        applyAppearance();
 
         viewPort.updateLayout();
     };
