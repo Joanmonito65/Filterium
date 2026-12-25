@@ -10,10 +10,10 @@
     color-scheme: light;
 }
 :root.dark {
-    --compat-bg: #101722;
-    --compat-card: #192330;
-    --compat-border: #344152;
-    --compat-muted: #aeb8c7;
+    --compat-bg: #151719;
+    --compat-card: #202428;
+    --compat-border: #3a4046;
+    --compat-muted: #b2b8bf;
     --compat-green: #8ad8b1;
     --compat-amber: #ffd17a;
     color-scheme: dark;

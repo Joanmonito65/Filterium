@@ -1125,6 +1125,36 @@ body[dir="rtl"] #loggerSettingsDialog ul {
     fill: var(--ink-1);
     }
 
+.filterium-explanation {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border-1);
+    border-radius: 0.55em;
+    margin: 0.65em 0;
+    padding: 0.65em 0.8em;
+    }
+.filterium-explanation h3 {
+    font-size: 1em;
+    margin: 0 0 0.35em;
+    }
+.filterium-explanation p {
+    line-height: 1.45;
+    margin: 0.25em 0;
+    overflow-wrap: anywhere;
+    }
+.filterium-explanation p > strong:first-child {
+    display: inline-block;
+    min-width: 6.5em;
+    }
+.filterium-explanation-note {
+    color: var(--ink-3);
+    font-size: 0.9em;
+    }
+:root[data-filterium-logger-extras="off"] #filteriumLoggerControls,
+:root[data-filterium-logger-extras="off"] .filterium-copy-request,
+:root[data-filterium-logger-extras="off"] .filterium-explanation {
+    display: none !important;
+    }
+
 #loggerSettingsDialog .filterium-logger-appearance {
     border-top: 1px solid var(--border-1);
     display: grid;

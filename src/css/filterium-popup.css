@@ -16,12 +16,12 @@
 }
 
 :root.dark {
-    --f-bg: #111722;
-    --f-surface: #192230;
-    --f-card: #1d2838;
-    --f-ink: #edf2f9;
-    --f-muted: #a5b1c1;
-    --f-border: #2d394a;
+    --f-bg: #151719;
+    --f-surface: #202428;
+    --f-card: #272c31;
+    --f-ink: #edf0f2;
+    --f-muted: #b2b8bf;
+    --f-border: #3a4046;
     --f-good: #82d7ad;
     --f-good-soft: #1c392f;
     --f-paused: #ffd17a;
@@ -89,6 +89,7 @@ h1, h2, p { margin: 0; }
     box-shadow: 0 8px 24px rgb(23 37 58 / 5%);
 }
 .site-card { padding: 12px; }
+.site-line[hidden], .activity-card[hidden], .lifetime-row[hidden], .quick-links[hidden] { display: none !important; }
 .site-line { gap: 10px; min-width: 0; }
 .site-icon {
     flex: 0 0 36px;

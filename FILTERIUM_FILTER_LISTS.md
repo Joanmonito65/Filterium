@@ -25,3 +25,7 @@ This is a text-level comparison. It does not establish equivalent behavior, dist
 - Limits a run to 64 candidate lists, at most 32 analyzed lists, 300,000 scanned filter lines, and 32 MiB per cached source. Skipped lists are disclosed in the report.
 - The existing upstream subscriptions, custom URL import, update controls, and Apply workflow remain authoritative.
 
+## Profile list groups
+
+The Privacy Focus, Security Focus, and Low Distraction presets use the `privacy`, `malware`, and `annoyances` groups already present in the bundled upstream `assets/assets.json` registry, respectively. Strict adds the bundled `ads`, `privacy`, `malware`, and `annoyances` groups. Each preview starts from the actual upstream default selection and lists every addition and removal before the user applies it. These presets do not add the optional `default` group wholesale, so an experimental list is not silently swept in. Optional group membership and overlap can change with later stable upstream releases; profile previews are the authoritative per-build list of changes.
+

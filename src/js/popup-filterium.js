@@ -30,6 +30,10 @@ function render(data) {
     document.documentElement.dataset.filteriumAnimations = data.filteriumAnimations === false
         ? 'false'
         : 'true';
+    qs('#site-identity').hidden = data.filteriumPopupShowSiteIdentity === false;
+    qs('#activity-card').hidden = data.filteriumPopupShowActivity === false;
+    qs('#lifetime-row').hidden = data.filteriumPopupShowLifetime === false;
+    qs('#quick-links').hidden = data.filteriumPopupShowQuickLinks === false;
     const pageURL = data.rawURL || data.pageURL || '';
     const isWebPage = /^https?:\/\//i.test(pageURL);
     const host = data.pageHostname || '';

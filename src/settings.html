@@ -10,6 +10,7 @@
 <link rel="stylesheet" type="text/css" href="css/fa-icons.css">
 <link rel="stylesheet" type="text/css" href="css/dashboard-common.css">
 <link rel="stylesheet" type="text/css" href="css/settings.css">
+<link id="filterium-settings-style" rel="stylesheet" type="text/css" href="css/filterium-settings.css">
 </head>
 
 <body>
@@ -53,6 +54,7 @@
 <div class="fieldset filterium-appearance">
     <div class="fieldset-header" data-i18n="settingsAppearance"></div>
     <div class="li"><label><span data-i18n="settingsPopupInterfaceLabel" data-i18n-fallback="Popup interface">_</span>&emsp;<select data-setting-name="popupInterface" data-setting-type="value"><option value="modern" data-i18n="settingsPopupInterfaceModern" data-i18n-fallback="Modern">_</option><option value="classic" data-i18n="settingsPopupInterfaceClassic" data-i18n-fallback="Classic">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="filteriumSettingsDesignLabel" data-i18n-fallback="Settings page design">_</span>&emsp;<select data-setting-name="filteriumSettingsDesign" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
     <div class="li"><label><span data-i18n="filteriumDensityLabel" data-i18n-fallback="Popup density">_</span>&emsp;<select data-setting-name="filteriumDensity" data-setting-type="value"><option value="compact" data-i18n="filteriumDensityCompact" data-i18n-fallback="Compact">_</option><option value="standard" data-i18n="filteriumDensityStandard" data-i18n-fallback="Standard">_</option><option value="comfortable" data-i18n="filteriumDensityComfortable" data-i18n-fallback="Comfortable">_</option></select></label></div>
     <div class="li"><label><span data-i18n="settingsThemeLabel" data-i18n-fallback="Theme">_</span>&emsp;<select data-setting-name="uiTheme" data-setting-type="value"><option value="auto" data-i18n="filteriumThemeSystem" data-i18n-fallback="System">_</option><option value="light" data-i18n="filteriumThemeLight" data-i18n-fallback="Light">_</option><option value="dark" data-i18n="filteriumThemeDark" data-i18n-fallback="Dark">_</option></select></label></div>
     <div class="li">
@@ -72,6 +74,13 @@
         </datalist>
     </div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumAnimations" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumAnimationsLabel" data-i18n-fallback="Use subtle popup animations">_</span></label></div>
+    <div class="fieldset-header filterium-subsection-title" data-i18n="filteriumPopupSectionsTitle" data-i18n-fallback="Popup sections">_</div>
+    <p class="filterium-section-copy" data-i18n="filteriumPopupSectionsIntro" data-i18n-fallback="Choose which information appears in Filterium Modern. Site and global protection controls stay available.">_</p>
+    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumPopupShowSiteIdentity" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumPopupShowSiteIdentity" data-i18n-fallback="Show website name and identity">_</span></label></div>
+    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumPopupShowActivity" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumPopupShowActivity" data-i18n-fallback="Show page request statistics">_</span></label></div>
+    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumPopupShowLifetime" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumPopupShowLifetime" data-i18n-fallback="Show since-install totals">_</span></label></div>
+    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumPopupShowQuickLinks" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumPopupShowQuickLinks" data-i18n-fallback="Show logger, advanced rules, and site help shortcuts">_</span></label></div>
+    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="filteriumLoggerModernTools" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="filteriumLoggerModernTools" data-i18n-fallback="Show Filterium logger filters and explanations">_</span></label></div>
     <p class="filterium-appearance-note" data-i18n="filteriumAppearanceNote" data-i18n-fallback="Appearance preferences change only the interface. They do not change filtering or protection.">_</p>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="colorBlindFriendly" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsColorBlindPrompt">_</span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="tooltipsDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsTooltipsPrompt">_</span></label></div>

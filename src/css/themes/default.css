@@ -147,18 +147,18 @@
  * Tool: hsluv.org
  * 
  * */
-:root /* h255 */ {
-    --primary-5:   3  16  40; /* S:90 Luv:5 */
-   --primary-10:   5  27  59; /* S:90 Luv:10 */
-   --primary-20:  14  47  95; /* S:90 Luv:20 */
-   --primary-30:  24  69 134; /* S:90 Luv:30 */
-   --primary-40:  34  93 176; /* S:90 Luv:40 */
-   --primary-50:  45 117 219; /* S:90 Luv:50 */
-   --primary-60:  86 143 244; /* S:90 Luv:60 */
-   --primary-70: 137 170 247; /* S:90 Luv:70 */
-   --primary-80: 179 198 250; /* S:90 Luv:80 */
-   --primary-90: 218 226 252; /* S:90 Luv:90 */
-   --primary-95: 236 240 254; /* S:90 Luv:95 */
+:root /* Filterium teal, h165 */ {
+    --primary-5:   4  20  15; /* S:75 Luv:5 */
+   --primary-10:   9  31  26; /* S:75 Luv:10 */
+   --primary-20:  21  54  45; /* S:75 Luv:20 */
+   --primary-30:  33  78  67; /* S:75 Luv:30 */
+   --primary-40:  46 104  89; /* S:75 Luv:40 */
+   --primary-50:  60 131 113; /* S:75 Luv:50 */
+   --primary-60:  74 159 137; /* S:75 Luv:60 */
+   --primary-70:  89 188 163; /* S:75 Luv:70 */
+   --primary-80: 104 218 189; /* S:75 Luv:80 */
+   --primary-90: 120 248 215; /* S:75 Luv:90 */
+   --primary-95: 200 252 235; /* S:75 Luv:95 */
     }
 
 /*

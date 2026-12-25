@@ -230,9 +230,21 @@ function changeUserSettings(name, value) {
             true
         );
         break;
+    case 'filteriumSettingsDesign':
+        applySettingsDesign(value);
+        break;
     default:
         break;
     }
+}
+
+function applySettingsDesign(value) {
+    const stylesheet = qs$('#filterium-settings-style');
+    if ( stylesheet ) {
+        stylesheet.disabled = value !== 'modern';
+    }
+    document.documentElement.dataset.filteriumSettingsDesign =
+        value === 'classic' ? 'classic' : 'modern';
 }
 
 /******************************************************************************/
@@ -261,6 +273,7 @@ function onValueChanged(ev) {
 // TODO: use data-* to declare simple settings
 
 function onUserSettingsReceived(details) {
+    applySettingsDesign(details.filteriumSettingsDesign);
     const checkboxes = qsa$('[data-setting-type="bool"]');
     const onchange = ev => {
         const checkbox = ev.target;

@@ -1,5 +1,16 @@
 # Filterium changes
 
+## Phase 8 filter explanations and UI customization — 2026-12-25
+
+- Added a plain-language logger summary based on uBO's recorded decision code, request type, target hostname, exact rule text, and reverse-lookup list results. Missing rule or list data is labeled unavailable; the explanation does not guess why a rule matched.
+- In Brave, checked the summary against a live scriptlet logger entry: its rule and list were shown, while its missing decision was labeled “Not reported.”
+- Added independent Settings presentation choice (Filterium modern or original uBlock layout), per-section modern popup visibility, and a switch for Filterium logger filters and explanations. Site/global protection controls remain visible.
+- Replaced the default blue accent scale with a teal palette and changed Filterium dark surfaces to neutral charcoal across Settings, the modern popup, and the compatibility assistant. Existing user-defined accent colors remain supported.
+- Kept the Filterium profile cards styled when the original settings layout is selected, without replacing the upstream settings controls.
+- Added Privacy Focus, Security Focus, and Low Distraction profile previews using only real bundled upstream filter groups. They remain user-applied and never enable lists without showing the exact change preview; the default experimental list is not added by these presets.
+- Saved the current project specifications under `project-specifications/`.
+- Rebuilt the Chromium Manifest V2 package and validated a ZIP plus a locally signed CRX v3 for manual testing.
+
 ## Phase 7 compatibility assistant — 2026-12-25
 
 - Added a local website compatibility page linked from the modern popup. It reads the current tab's real page counters, active site switches, dynamic firewall cells, and the short-lived blocked-request cache.
@@ -24,7 +35,7 @@
 - Added one-click copy for the selected request's available URL, rule, decision, type, method, initiator, and domain details. Upstream detail panes continue to show list attribution when available.
 - Expanded logger settings to control every request column, row density, text size, hover motion, and decision colors. Preferences stay in browser-local storage and do not change filter rules.
 - Kept the upstream logger's expression filters, static and dynamic rule tools, reverse lookup, export, DOM inspector, and virtualized request display.
-- Saved both user-provided project specifications verbatim under `project-specifications/`.
+- Saved both user-provided project specifications under `project-specifications/`.
 
 ## Phase 4 filter list explorer and popup fixes — 2026-12-25
 

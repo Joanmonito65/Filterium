@@ -32,6 +32,11 @@ import { hostnameFromURI } from './uri-utils.js';
 //       accumulated over time.
 
 const messaging = vAPI.messaging;
+const filteriumExplanationText = (key, fallback) => i18n$(key) || fallback;
+messaging.send('dashboard', { what: 'userSettings' }).then(settings => {
+    document.documentElement.dataset.filteriumLoggerExtras =
+        settings?.filteriumLoggerModernTools === false ? 'off' : 'on';
+});
 const logger = self.logger = { ownerId: Date.now() };
 const logDate = new Date();
 const logDateTimezoneOffset = logDate.getTimezoneOffset() * 60;
@@ -1639,8 +1644,8 @@ dom.on(document, 'keydown', ev => {
         receiver.children[2].style.visibility = '';
     };
 
-    const fillSummaryPaneFilterList = async function(rows) {
-        const rawFilter = targetRow.children[COLUMN_FILTER].textContent;
+    const fillSummaryPaneFilterList = async function(rows, row, updateExplanation) {
+        const rawFilter = row.children[COLUMN_FILTER].textContent;
 
         const nodeFromFilter = function(filter, lists) {
             const fragment = document.createDocumentFragment();
@@ -1691,20 +1696,21 @@ dom.on(document, 'keydown', ev => {
                     rows[1].children[1]
                 );
             }
+            updateExplanation();
         };
 
-        if ( dom.cl.has(targetRow, 'networkRealm') ) {
+        if ( dom.cl.has(row, 'networkRealm') ) {
             const response = await messaging.send('loggerUI', {
                 what: 'listsFromNetFilter',
                 rawFilter,
             });
             handleResponse(response);
-        } else if ( dom.cl.has(targetRow, 'extendedRealm') ) {
+        } else if ( dom.cl.has(row, 'extendedRealm') ) {
             const response = await messaging.send('loggerUI', {
                 what: 'listsFromCosmeticFilter',
-                url: targetRow.children[COLUMN_URL].textContent,
-                dochn: targetRow.dataset.dochn,
-                tophn: targetRow.dataset.tabhn,
+                url: row.children[COLUMN_URL].textContent,
+                dochn: row.dataset.dochn,
+                tophn: row.dataset.tabhn,
                 rawFilter,
             });
             handleResponse(response);
@@ -1714,8 +1720,79 @@ dom.on(document, 'keydown', ev => {
     const fillSummaryPane = function() {
         const rows = qsa$(dialog, '.pane.details > div');
         const tr = targetRow;
+        const detailPane = qs$(dialog, '.pane.details');
         const trcl = tr.classList;
         const trch = tr.children;
+        const updateExplanation = () => {
+            const decision = trch[COLUMN_RESULT].textContent.trim();
+            const decisionText = {
+                '--': filteriumExplanationText('filteriumExplanationBlocked', 'Blocked'),
+                '++': filteriumExplanationText('filteriumExplanationAllowed', 'Allowed'),
+                '**': filteriumExplanationText('filteriumExplanationNoop', 'No-op'),
+                '<<': filteriumExplanationText('filteriumExplanationRedirected', 'Redirected'),
+            }[decision] || filteriumExplanationText('filteriumExplanationUnavailable', 'Not reported');
+            const modified = tr.hasAttribute('data-modifier');
+            qs$(detailPane, '#filteriumExplanationDecision').textContent =
+                decisionText + (modified
+                    ? ` — ${filteriumExplanationText('filteriumExplanationModified', 'modifier rule recorded')}`
+                    : '') +
+                (decision ? ` (${decision})` : '');
+
+            const type = trch[COLUMN_TYPE].textContent.trim();
+            const url = trch[COLUMN_URL].textContent.trim();
+            let hostname = '';
+            try { hostname = hostnameFromURI(url); } catch { }
+            const typeLabels = {
+                main_frame: [ 'filteriumLoggerDocument', 'Document' ],
+                sub_frame: [ 'filteriumLoggerFrame', 'Frame' ],
+                stylesheet: [ 'filteriumLoggerStylesheet', 'Stylesheet' ],
+                script: [ 'filteriumLoggerScript', 'Script' ],
+                image: [ 'filteriumLoggerImage', 'Image' ],
+                font: [ 'filteriumLoggerFont', 'Font' ],
+                media: [ 'filteriumLoggerMedia', 'Media' ],
+                object: [ 'filteriumLoggerObject', 'Object' ],
+                xmlhttprequest: [ 'filteriumLoggerXHR', 'XHR / fetch' ],
+                websocket: [ 'filteriumLoggerWebSocket', 'WebSocket' ],
+                ping: [ 'filteriumLoggerBeacon', 'Beacon' ],
+                'inline-script': [ 'filteriumLoggerInlineScript', 'Inline script' ],
+                'inline-font': [ 'filteriumLoggerInlineFont', 'Inline font' ],
+                dom: [ 'filteriumLoggerDOM', 'DOM' ],
+                scriptlet: [ 'filteriumLoggerScriptlet', 'Scriptlet' ],
+                other: [ 'filteriumLoggerOther', 'Other' ],
+            };
+            const typeLabel = typeLabels[type];
+            const readableType = typeLabel
+                ? `${filteriumExplanationText(typeLabel[0], typeLabel[1])} (${type})`
+                : type || filteriumExplanationText(
+                    'filteriumExplanationTypeUnavailable',
+                    'Request type not provided'
+                );
+            qs$(detailPane, '#filteriumExplanationRequest').textContent = hostname
+                ? `${readableType} — ${hostname}`
+                : readableType;
+
+            const rule = trch[COLUMN_FILTER].textContent.trim();
+            qs$(detailPane, '#filteriumExplanationRule').textContent = rule !== ''
+                ? rule
+                : filteriumExplanationText(
+                    'filteriumExplanationRuleUnavailable',
+                    'No rule text was supplied for this entry.'
+                );
+
+            const listLinks = rows[1].children[1].querySelectorAll('.listEntry a:first-of-type');
+            const listNames = Array.from(listLinks, link => link.textContent.trim()).filter(Boolean);
+            qs$(detailPane, '#filteriumExplanationSource').textContent = listNames.length !== 0
+                ? listNames.join(', ')
+                : trcl.contains('canLookup')
+                    ? filteriumExplanationText(
+                        'filteriumExplanationSourceUnavailable',
+                        'The filtering engine did not return a filter-list attribution for this entry.'
+                    )
+                    : filteriumExplanationText(
+                        'filteriumExplanationNoSource',
+                        'No filter-list attribution is available for this entry.'
+                    );
+        };
         let text;
         // Filter and context
         text = filterFromTargetRow();
@@ -1742,7 +1819,7 @@ dom.on(document, 'keydown', ev => {
         }
         // Filter list
         if ( trcl.contains('canLookup') ) {
-            fillSummaryPaneFilterList(rows);
+            fillSummaryPaneFilterList(rows, tr, updateExplanation);
         } else {
             rows[1].style.display = 'none';
         }
@@ -1799,6 +1876,7 @@ dom.on(document, 'keydown', ev => {
             rows[8].style.display = 'none';
             rows[9].style.display = 'none';
         }
+        updateExplanation();
     };
 
     // Fill dynamic URL filtering pane

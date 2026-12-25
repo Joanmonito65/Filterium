@@ -14,6 +14,24 @@ const builtInProfiles = [
             'Uses the official upstream default filter-list selection and leaves global script blocking off.'),
     },
     {
+        id: 'privacy',
+        name: 'Privacy Focus',
+        description: text('filteriumProfilePrivacyDescription',
+            'Keeps the upstream default selection and adds the bundled privacy group, including URL tracking and tracker lists. Some overlap is possible; review the exact list changes before applying.'),
+    },
+    {
+        id: 'security',
+        name: 'Security Focus',
+        description: text('filteriumProfileSecurityDescription',
+            'Keeps the upstream default selection and adds the bundled malicious-URL and phishing lists. These lists do not guarantee that every harmful site will be blocked.'),
+    },
+    {
+        id: 'low-distraction',
+        name: 'Low Distraction',
+        description: text('filteriumProfileLowDistractionDescription',
+            'Keeps the upstream default selection and adds bundled cookie, social-widget, overlay, and other annoyance lists. These can hide site features or affect compatibility.'),
+    },
+    {
         id: 'strict',
         name: 'Strict',
         description: text('filteriumProfileStrictDescription',
@@ -26,7 +44,12 @@ const builtInProfiles = [
             'Uses Filterium’s core uBlock filter, badware-risk, unbreak, and quick-fix lists. This may reduce coverage compared with the upstream defaults.'),
     },
 ];
-const listGroupsForStrict = new Set([ 'default', 'ads', 'privacy', 'malware', 'annoyances' ]);
+const listGroupsByProfile = new Map([
+    [ 'privacy', new Set([ 'privacy' ]) ],
+    [ 'security', new Set([ 'malware' ]) ],
+    [ 'low-distraction', new Set([ 'annoyances' ]) ],
+    [ 'strict', new Set([ 'ads', 'privacy', 'malware', 'annoyances' ]) ],
+]);
 const coreListKeys = [
     'ublock-filters',
     'ublock-badware',
@@ -112,9 +135,11 @@ function builtInTarget(profile) {
     } else if ( profile.id === 'minimal' ) {
         target = coreListKeys.filter(key => availableKeys.has(key));
     } else {
-        target = availableBuiltInKeys().filter(key =>
-            listGroupsForStrict.has(available[key].group)
-        );
+        const groups = listGroupsByProfile.get(profile.id) || new Set();
+        target = [
+            ...defaultListKeys.filter(key => key !== listData.userFiltersPath),
+            ...availableBuiltInKeys().filter(key => groups.has(available[key].group)),
+        ];
     }
 
     return {

@@ -226,6 +226,46 @@
     "message": "Use subtle popup animations",
     "description": "Enable or disable optional Filterium popup transitions"
   },
+  "filteriumSettingsDesignLabel": {
+    "message": "Settings page design",
+    "description": "Select the Filterium or original uBlock Origin settings presentation"
+  },
+  "filteriumDesignModern": {
+    "message": "Filterium modern",
+    "description": "Modern Filterium settings presentation"
+  },
+  "filteriumDesignClassic": {
+    "message": "Original uBlock layout",
+    "description": "Original settings page presentation"
+  },
+  "filteriumPopupSectionsTitle": {
+    "message": "Popup sections",
+    "description": "Heading for choosing visible modern popup sections"
+  },
+  "filteriumPopupSectionsIntro": {
+    "message": "Choose which information appears in Filterium Modern. Site and global protection controls stay available.",
+    "description": "Explains which parts can be hidden in the modern popup"
+  },
+  "filteriumPopupShowSiteIdentity": {
+    "message": "Show website name and identity",
+    "description": "Show or hide the current website identity in the modern popup"
+  },
+  "filteriumPopupShowActivity": {
+    "message": "Show page request statistics",
+    "description": "Show or hide the real page request counts and blocking rate"
+  },
+  "filteriumPopupShowLifetime": {
+    "message": "Show since-install totals",
+    "description": "Show or hide cumulative counts available from the engine"
+  },
+  "filteriumPopupShowQuickLinks": {
+    "message": "Show logger, advanced rules, and site help shortcuts",
+    "description": "Show or hide quick navigation links in the modern popup"
+  },
+  "filteriumLoggerModernTools": {
+    "message": "Show Filterium logger filters and explanations",
+    "description": "Show or hide Filterium-specific logger controls and plain-language details"
+  },
   "filteriumCompatibilityTitle": {
     "message": "Website compatibility assistant",
     "description": "Accessible title for Filterium's troubleshooting tool"
@@ -262,6 +302,18 @@
     "message": "Uses the official upstream default filter-list selection and leaves global script blocking off.",
     "description": "Balanced profile behavior"
   },
+  "filteriumProfilePrivacyDescription": {
+    "message": "Keeps the upstream default selection and adds the bundled privacy group, including URL tracking and tracker lists. Some overlap is possible; review the exact list changes before applying.",
+    "description": "Privacy Focus profile behavior and overlap notice"
+  },
+  "filteriumProfileSecurityDescription": {
+    "message": "Keeps the upstream default selection and adds the bundled malicious-URL and phishing lists. These lists do not guarantee that every harmful site will be blocked.",
+    "description": "Security Focus profile behavior and limitation"
+  },
+  "filteriumProfileLowDistractionDescription": {
+    "message": "Keeps the upstream default selection and adds bundled cookie, social-widget, overlay, and other annoyance lists. These can hide site features or affect compatibility.",
+    "description": "Low Distraction profile behavior and compatibility note"
+  },
   "filteriumProfileStrictDescription": {
     "message": "Enables bundled ad, privacy, malware/security, and annoyance lists, and blocks scripts globally. Review the list changes because this can affect websites.",
     "description": "Strict profile behavior and compatibility note"
@@ -269,6 +321,70 @@
   "filteriumProfileMinimalDescription": {
     "message": "Uses Filterium’s core uBlock filter, badware-risk, unbreak, and quick-fix lists. This may reduce coverage compared with the upstream defaults.",
     "description": "Minimal profile behavior and coverage note"
+  },
+  "filteriumExplanationTitle": {
+    "message": "Plain-language summary",
+    "description": "Heading for a Filterium logger explanation based on engine data"
+  },
+  "filteriumExplanationDecisionLabel": {
+    "message": "Decision",
+    "description": "Label for the logger decision explanation"
+  },
+  "filteriumExplanationRequestLabel": {
+    "message": "Request",
+    "description": "Label for the request type and target explanation"
+  },
+  "filteriumExplanationRuleLabel": {
+    "message": "Rule",
+    "description": "Label for the exact rule text supplied by the logger"
+  },
+  "filteriumExplanationSourceLabel": {
+    "message": "Filter list",
+    "description": "Label for reverse-looked-up filter-list attribution"
+  },
+  "filteriumExplanationLimits": {
+    "message": "The logger reports the result and matching data it has. It does not provide a more specific natural-language cause.",
+    "description": "Clarifies that explanations do not guess why a rule matched"
+  },
+  "filteriumExplanationBlocked": {
+    "message": "Blocked",
+    "description": "Logger decision code for a blocked request"
+  },
+  "filteriumExplanationAllowed": {
+    "message": "Allowed",
+    "description": "Logger decision code for an allowed request"
+  },
+  "filteriumExplanationNoop": {
+    "message": "No-op",
+    "description": "Logger decision code for a no-op rule"
+  },
+  "filteriumExplanationRedirected": {
+    "message": "Redirected",
+    "description": "Logger decision code for a redirected request"
+  },
+  "filteriumExplanationModified": {
+    "message": "modifier rule recorded",
+    "description": "Logger has supplied a modifier flag for this request"
+  },
+  "filteriumExplanationUnavailable": {
+    "message": "Not reported",
+    "description": "Logger did not provide a recognized decision code"
+  },
+  "filteriumExplanationTypeUnavailable": {
+    "message": "Request type not provided",
+    "description": "Logger did not provide a request type"
+  },
+  "filteriumExplanationRuleUnavailable": {
+    "message": "No rule text was supplied for this entry.",
+    "description": "Logger did not provide rule text for this entry"
+  },
+  "filteriumExplanationSourceUnavailable": {
+    "message": "The filtering engine did not return a filter-list attribution for this entry.",
+    "description": "Reverse lookup did not return a list attribution"
+  },
+  "filteriumExplanationNoSource": {
+    "message": "No filter-list attribution is available for this entry.",
+    "description": "This kind of logger entry has no list attribution field"
   },
   "filteriumProfileCustomName": {
     "message": "Custom",

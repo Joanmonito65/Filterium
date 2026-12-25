@@ -37,6 +37,10 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added Filterium protection profiles on top of uBO's existing list selection and global no-scripting switch. Presets and local custom snapshots show exact list and script-setting changes before applying; they leave site exceptions, advanced rules, appearance, and the global Filterium pause unchanged.
 - Added a separate persistent global filtering pause and retained the per-site trusted-site switch as a distinct control in both popup modes. The pause does not disable the extension itself or erase site exceptions.
 - Applied a consistent Filterium card layout, typography, spacing, and theme-aware styling to the settings page while keeping all upstream settings controls and bindings.
+- Added a toggle between the Filterium settings presentation and the original uBlock settings layout without removing upstream settings or changing their bindings. Added independent visibility controls for modern popup sections and for Filterium-specific logger controls.
+- Added a logger explanation panel based only on the decision code, request type, target hostname, exact rule text, and existing reverse lookup. It marks unavailable rule/list data and does not infer a match reason.
+- Changed Filterium's default primary accent palette from blue to teal and aligned custom dark surfaces to neutral charcoal. User-selected accent colors remain supported.
+- Added Privacy Focus, Security Focus, and Low Distraction protection profile previews backed by real bundled upstream optional-list groups. The presets preserve active custom URLs and apply only after the existing review confirmation.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
 These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.
