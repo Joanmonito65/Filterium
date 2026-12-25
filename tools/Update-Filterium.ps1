@@ -147,7 +147,8 @@ try {
     if ([version]$latestTag -lt [version]$currentTag) { throw "Latest verified release $latestTag is older than current baseline $currentTag; refusing to downgrade." }
 
     Invoke-Git @('fetch', '--no-tags', 'upstream', "refs/tags/${latestTag}:refs/tags/${latestTag}") | Out-Null
-    $manifestText = (Invoke-Git @('show', "${latestTag}:platform/chromium/manifest.json") -join "`n")
+    $manifestLines = Invoke-Git @('show', "${latestTag}:platform/chromium/manifest.json")
+    $manifestText = $manifestLines -join "`n"
     $manifest = $manifestText | ConvertFrom-Json
     if ([int]$manifest.manifest_version -ne 2 -or [string]::IsNullOrWhiteSpace([string]$manifest.background.page)) {
         throw "Tag $latestTag is not the full Chromium Manifest V2 implementation with a background page."
