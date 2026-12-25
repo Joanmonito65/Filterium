@@ -1,3 +1,16 @@
+# Filterium changes
+
+## Stable base and Phase 2 popup — 2026-12-25
+
+- Rebased the Filterium-specific Phase 2 changes onto the verified stable upstream tag 1.78.2.
+- Added a branded modern popup with site status, real blocked/allowed counts, an explicitly defined blocking rate, settings, logger, and advanced-rules links.
+- Added persistent selection between the modern and original popup interfaces.
+- Added Filterium extension icons, locale branding, and visible fork attribution.
+- Recorded the exact upstream commit and project status in `UPSTREAM.md` and `PROJECT_STATUS.md`.
+- Verified both popup switch directions in Brave on the stable build and corrected duplicated interface selector labels.
+
+----------
+
 - [[chromium] Set minimum version of Chromium to 119](https://github.com/gorhill/uBlock/commit/cdc7727376)
 - [Add `zee-media-video` scriptlet](https://github.com/gorhill/uBlock/commit/0fd4494c7a)
 - [Add new static filter class for long patterns](https://github.com/gorhill/uBlock/commit/60517b083b)

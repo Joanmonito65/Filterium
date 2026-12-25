@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,7 +8,7 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — ড্যাশবোর্ড",
+    "message": "Filterium — ড্যাশবোর্ড",
     "description": "English: uBlock₀ — Dashboard"
   },
   "dashboardUnsavedWarning": {
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ —  ঘটনাবলী",
+    "message": "Filterium —  ঘটনাবলী",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ —  তথ্য নিরিক্ষক",
+    "message": "Filterium —  তথ্য নিরিক্ষক",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {

@@ -333,7 +333,9 @@ function popupDataFromTabId(tabId, tabTitle) {
         pageHostname: rootHostname,
         pageDomain: domainFromHostname(rootHostname),
         popupBlockedCount: 0,
+        pageStoreAvailable: false,
         popupPanelSections: µbus.popupPanelSections,
+        popupInterface: µbus.popupInterface,
         popupPanelDisabledSections: µbhs.popupPanelDisabledSections,
         popupPanelLockedSections: µbhs.popupPanelLockedSections,
         popupPanelHeightMode: µbhs.popupPanelHeightMode,
@@ -349,6 +351,7 @@ function popupDataFromTabId(tabId, tabTitle) {
 
     const pageStore = µb.pageStoreFromTabId(tabId);
     if ( pageStore ) {
+        r.pageStoreAvailable = true;
         r.pageURL = pageStore.normalURL;
         r.hasUnprocessedRequest = pageStore.hasUnprocessedRequest;
         r.pageCounts = pageStore.counts;

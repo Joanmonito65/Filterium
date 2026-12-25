@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,7 +8,7 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ - நிர்வாக மையம்",
+    "message": "Filterium - நிர்வாக மையம்",
     "description": "English: uBlock₀ — Dashboard"
   },
   "dashboardUnsavedWarning": {
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — பிணையக் கோரிக்கைப் பதிகை",
+    "message": "Filterium — பிணையக் கோரிக்கைப் பதிகை",
     "description": "Title for the logger window"
   },
   "aboutPageName": {

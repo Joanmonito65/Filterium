@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/themes/default.css">
+<link rel="stylesheet" href="css/filterium-popup.css">
+<link rel="icon" type="image/svg+xml" href="img/filterium-mark.svg">
+<title data-i18n="extName">Filterium</title>
+</head>
+<body>
+<main class="popup-shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <div>
+                <h1>Filterium</h1>
+                <p data-i18n="filteriumPopupSubtitle"></p>
+            </div>
+        </div>
+        <a class="icon-link" href="dashboard.html#settings.html" target="FilteriumDashboard" data-i18n-title="filteriumSettings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Zm9 4.8v-2l-2.1-.7a7.1 7.1 0 0 0-.7-1.6l1-2-1.4-1.4-2 1a7.1 7.1 0 0 0-1.6-.7L13.5 3h-2l-.7 2.1a7.1 7.1 0 0 0-1.6.7l-2-1-1.4 1.4 1 2a7.1 7.1 0 0 0-.7 1.6L4 11v2l2.1.7a7.1 7.1 0 0 0 .7 1.6l-1 2 1.4 1.4 2-1a7.1 7.1 0 0 0 1.6.7l.7 2.1h2l.7-2.1a7.1 7.1 0 0 0 1.6-.7l2 1 1.4-1.4-1-2a7.1 7.1 0 0 0 .7-1.6L21 13Z"/></svg>
+        </a>
+    </header>
+
+    <section class="site-card" aria-labelledby="site-heading">
+        <div class="site-line">
+            <span class="site-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.8 4.5 6v5.4c0 4.8 3.2 8.2 7.5 9.8 4.3-1.6 7.5-5 7.5-9.8V6L12 2.8Zm0 3 4.7 2v3.6c0 3.2-1.9 5.5-4.7 6.8-2.8-1.3-4.7-3.6-4.7-6.8V7.8l4.7-2Z"/></svg>
+            </span>
+            <div class="site-copy">
+                <span class="eyebrow" data-i18n="filteriumCurrentSite"></span>
+                <h2 id="site-heading">—</h2>
+                <p id="site-host"> </p>
+            </div>
+        </div>
+        <div class="protection-row">
+            <div class="status-copy">
+                <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+                <div>
+                    <strong id="protection-status" aria-live="polite">—</strong>
+                    <p id="protection-description"></p>
+                </div>
+            </div>
+            <button id="protection-toggle" class="power-toggle" type="button" aria-pressed="false" aria-label="Turn protection on for this site" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10m6.36-5.36a8.5 8.5 0 1 1-12.72 0"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <section class="activity-card" aria-labelledby="activity-heading">
+        <div class="section-heading">
+            <div>
+                <h2 id="activity-heading" data-i18n="filteriumPageActivity"></h2>
+                <p id="rate-help" data-i18n="filteriumRateFormula"></p>
+            </div>
+            <div class="rate-value"><strong id="blocking-rate">—</strong><span data-i18n="filteriumBlockingRate"></span></div>
+        </div>
+        <div class="rate-track" role="progressbar" aria-label="Blocking rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="rate-bar"></span>
+        </div>
+        <div class="counts-grid">
+            <div class="count-tile blocked-tile">
+                <span class="count-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 21 19H3L12 3Zm0 5v5m0 3h.01"/></svg></span>
+                <strong id="page-blocked">0</strong>
+                <span data-i18n="filteriumBlocked"></span>
+            </div>
+            <div class="count-tile allowed-tile">
+                <span class="count-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+                <strong id="page-allowed">0</strong>
+                <span data-i18n="filteriumAllowed"></span>
+            </div>
+        </div>
+        <p id="no-requests" class="empty-note" hidden data-i18n="filteriumNoRequests"></p>
+        <div class="lifetime-row">
+            <span data-i18n="filteriumAllTime"></span>
+            <span><strong id="total-blocked">0</strong> <span data-i18n="filteriumBlocked"></span><span class="separator">·</span><strong id="total-allowed">0</strong> <span data-i18n="filteriumAllowed"></span></span>
+        </div>
+    </section>
+
+    <nav class="quick-links" aria-label="Filterium tools">
+        <a class="quick-link" href="logger-ui.html#_" target="FilteriumLogger">
+            <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h13M7 9h13M7 13h13M7 17h8M4 5h.01M4 9h.01M4 13h.01M4 17h.01"/></svg></span>
+            <span data-i18n="filteriumLogger"></span>
+        </a>
+        <a class="quick-link" href="dashboard.html#dyna-rules.html" target="FilteriumDashboard">
+            <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M8 3v4m8 3v4m-5 3v4"/></svg></span>
+            <span data-i18n="filteriumAdvanced"></span>
+        </a>
+    </nav>
+
+    <footer class="popup-footer">
+        <span>Filterium · independent fork of uBlock Origin</span>
+        <button id="use-classic" type="button" data-i18n="filteriumUseClassic"></button>
+    </footer>
+    <div id="load-error" class="load-error" role="alert" hidden>
+        <span data-i18n="filteriumPopupLoadError"></span>
+        <button id="retry" type="button" data-i18n="filteriumRetry"></button>
+    </div>
+</main>
+
+<script src="js/vapi.js"></script>
+<script src="js/vapi-common.js"></script>
+<script src="js/vapi-client.js"></script>
+<script src="js/theme.js" type="module"></script>
+<script src="js/i18n.js" type="module"></script>
+<script src="js/popup-filterium.js" type="module"></script>
+</body>
+</html>

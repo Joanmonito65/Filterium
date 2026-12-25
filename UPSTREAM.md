@@ -1,0 +1,37 @@
+# Filterium upstream record
+
+## Verified baseline
+
+<!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
+- Upstream repository: https://github.com/gorhill/uBlock
+- Upstream project: uBlock Origin
+- Upstream release: 1.78.2
+- Stable tag: `1.78.2`
+- Exact commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`
+- Release date: 2026-12-23
+- Last synchronized: 2026-12-25
+- Official release record: https://github.com/gorhill/uBlock/releases/tag/1.78.2
+- Chromium manifest: Manifest V2, background page `background.html`, minimum Chromium 119.
+<!-- END FILTERIUM UPSTREAM BASELINE -->
+
+At the time of this baseline correction, the official release page listed 1.78.2 as the latest stable release and marked 1.78.3b1 as a pre-release. The checkout before correction was at `c368c595c57f6de1ac6b80fbd664470d3357a075`, described locally as `1.78.3b0-5`; it was a development build, not a stable release. Filterium changes were saved on a checkpoint branch and applied to this stable tag with a three-way patch. The patch applied without conflicts.
+
+## Upstream functionality incorporated
+
+Filterium uses the complete source tree from stable tag 1.78.2 as its upstream base. The official release notes list fixes for long static filter patterns containing uppercase characters, trusted status handling for `about:blank` and related pages, and an `Illegal invocation` regression.
+
+All upstream filtering, settings, dashboard, logger, and browser integration files remain in the tree. Filterium-specific popup work does not replace the upstream filtering engine.
+
+## Filterium-specific changes
+
+- Added the modern popup, with persisted modern/classic selection through the existing settings and messaging path.
+- Kept the original popup available as the classic interface.
+- Displayed per-page blocked and allowed counts, global counts, and the blocking rate calculated from the real per-page counts.
+- Added Filterium branding, toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation.
+- Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
+
+These changes are separated from upstream history in the `filterium/stable` branch. The checkpoint branch `filterium/phase-2-beta-checkpoint` preserves the earlier implementation before the stable-baseline correction.
+
+## Deliberately not incorporated
+
+Filterium does not use unverified beta or development commits, an unrelated fork, a Manifest V3 build, or a Firefox-specific build as its Chromium baseline. The desktop updater checks the official latest-release record and merges only a versioned, non-draft, non-prerelease release tag.

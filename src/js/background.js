@@ -109,6 +109,7 @@ const userSettingsDefault = {
     collapseBlocked: true,
     colorBlindFriendly: false,
     contextMenuEnabled: true,
+    popupInterface: 'modern',
     uiAccentCustom: false,
     uiAccentCustom0: '#aca0f7',
     uiTheme: 'auto',
