@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,7 +8,7 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Πίνακας ελέγχου",
+    "message": "Filterium — Πίνακας ελέγχου",
     "description": "English: uBlock₀ — Dashboard"
   },
   "dashboardUnsavedWarning": {
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ - Καταγραφή αιτημάτων δικτύου",
+    "message": "Filterium - Καταγραφή αιτημάτων δικτύου",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — Προβολή πόρων",
+    "message": "Filterium — Προβολή πόρων",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {

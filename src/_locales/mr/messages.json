@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — लॉगर",
+    "message": "Filterium — लॉगर",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — संपत्ती दर्शक",
+    "message": "Filterium — संपत्ती दर्शक",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {

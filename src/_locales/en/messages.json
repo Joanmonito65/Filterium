@@ -1,14 +1,118 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
-    "message": "Finally, an efficient blocker. Easy on CPU and memory.",
+    "message": "Filterium is an independent fork of uBlock Origin, built for efficient local content blocking.",
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
+  "filteriumPopupSubtitle": {
+    "message": "Privacy controls for this site",
+    "description": "Subtitle in the Filterium popup"
+  },
+  "filteriumCurrentSite": {
+    "message": "Current website",
+    "description": "Heading for the active website in the popup"
+  },
+  "filteriumProtectionOn": {
+    "message": "Protection on",
+    "description": "Current website is protected"
+  },
+  "filteriumProtectionPaused": {
+    "message": "Protection paused",
+    "description": "Current website is trusted and not filtered"
+  },
+  "filteriumProtectionOnDescription": {
+    "message": "Requests on this website are checked by your active rules.",
+    "description": "Explanation of the current site protection state"
+  },
+  "filteriumProtectionPausedDescription": {
+    "message": "Filtering is paused for this website. Other sites are unchanged.",
+    "description": "Explanation of the current site protection state"
+  },
+  "filteriumUnavailableSite": {
+    "message": "This browser page cannot be filtered.",
+    "description": "Shown for browser pages that extensions cannot filter"
+  },
+  "filteriumWaitingForSite": {
+    "message": "Waiting for site protection data…",
+    "description": "Shown while a page protection record is not available"
+  },
+  "filteriumTurnOffProtection": {
+    "message": "Pause protection on this site",
+    "description": "Accessible label for the site protection toggle"
+  },
+  "filteriumTurnOnProtection": {
+    "message": "Turn protection on for this site",
+    "description": "Accessible label for the site protection toggle"
+  },
+  "filteriumPageActivity": {
+    "message": "This page",
+    "description": "Heading for current page request counts"
+  },
+  "filteriumBlocked": {
+    "message": "Blocked",
+    "description": "Blocked request count label"
+  },
+  "filteriumAllowed": {
+    "message": "Allowed",
+    "description": "Allowed request count label"
+  },
+  "filteriumBlockingRate": {
+    "message": "Blocking rate",
+    "description": "Percentage of requests blocked"
+  },
+  "filteriumRateFormula": {
+    "message": "Blocked ÷ (blocked + allowed)",
+    "description": "Blocking rate calculation shown in the popup"
+  },
+  "filteriumNoRequests": {
+    "message": "No requests counted for this page yet.",
+    "description": "Shown if the page has no request counts"
+  },
+  "filteriumAllTime": {
+    "message": "Since install",
+    "description": "Heading for cumulative request counts"
+  },
+  "filteriumSettings": {
+    "message": "Settings",
+    "description": "Popup shortcut to settings"
+  },
+  "filteriumLogger": {
+    "message": "Logger",
+    "description": "Popup shortcut to the request logger"
+  },
+  "filteriumAdvanced": {
+    "message": "Advanced rules",
+    "description": "Popup shortcut to advanced rule controls"
+  },
+  "filteriumUseClassic": {
+    "message": "Use classic popup",
+    "description": "Switch popup interface mode"
+  },
+  "filteriumPopupLoadError": {
+    "message": "Could not read protection data.",
+    "description": "Shown when popup data cannot be loaded"
+  },
+  "filteriumRetry": {
+    "message": "Retry",
+    "description": "Retry loading popup data"
+  },
+  "settingsPopupInterfaceLabel": {
+    "message": "Popup interface",
+    "description": "Setting for choosing the popup interface"
+  },
+  "settingsPopupInterfaceModern": {
+    "message": "Modern",
+    "description": "Modern Filterium popup interface"
+  },
+  "settingsPopupInterfaceClassic": {
+    "message": "Classic",
+    "description": "Original uBlock Origin popup interface retained by Filterium"
+  },
   "dashboardName": {
-    "message": "uBlock₀ — Dashboard",
+    "message": "Filterium — Dashboard",
     "description": "English: uBlock₀ — Dashboard"
   },
   "dashboardUnsavedWarning": {
@@ -48,7 +152,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Logger",
+    "message": "Filterium — Logger",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +164,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — Asset viewer",
+    "message": "Filterium — Asset viewer",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {

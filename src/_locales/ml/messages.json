@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Filterium",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ - അസറ്റ് വ്യൂവർ",
+    "message": "Filterium - അസറ്റ് വ്യൂവർ",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
