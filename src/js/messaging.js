@@ -1093,6 +1093,109 @@ async function getLists() {
     return r;
 }
 
+async function getDefaultFilterLists() {
+    await µb.isReadyPromise;
+    const details = await io.get('assets.json', {
+        favorLocal: true,
+        silent: true,
+    });
+    if ( typeof details.content !== 'string' || details.content === '' ) {
+        return [];
+    }
+    let source;
+    try {
+        source = JSON.parse(details.content);
+    } catch {
+        return [];
+    }
+    const keys = Object.entries(source)
+        .filter(([ key, entry ]) => {
+            if ( key === 'assets.json' ) { return false; }
+            return entry.content === 'filters' && entry.off === undefined &&
+                µb.availableFilterLists[key] !== undefined;
+        })
+        .map(([ key ]) => key);
+    keys.push(µb.userFiltersPath);
+    return Array.from(new Set(keys));
+}
+
+async function getFilterListExactOverlaps() {
+    await µb.isReadyPromise;
+    const listKeys = µb.selectedFilterLists.filter(key => {
+        if ( key === µb.userFiltersPath ) { return false; }
+        const details = µb.availableFilterLists[key];
+        return details instanceof Object && details.content === 'filters';
+    });
+    const maxLists = 32;
+    const maxRules = 300000;
+    const analyzed = [];
+    const skipped = [];
+    let totalRuleLines = 0;
+
+    for ( const key of listKeys ) {
+        if ( analyzed.length >= maxLists ) {
+            skipped.push({ key, reason: 'analysis limit' });
+            continue;
+        }
+        const cacheKey = `cache/${key}`;
+        const bin = await cacheStorage.get(cacheKey);
+        const content = bin && bin[cacheKey];
+        if ( typeof content !== 'string' || content === '' ) {
+            skipped.push({ key, reason: 'not cached' });
+            continue;
+        }
+
+        const rules = new Set();
+        let ruleLines = 0;
+        for ( const rawLine of content.split(/\r?\n/) ) {
+            const line = rawLine.trim();
+            if ( line === '' || line.startsWith('!') || line.startsWith('[') ) { continue; }
+            rules.add(line);
+            ruleLines++;
+            if ( totalRuleLines + ruleLines > maxRules ) { break; }
+        }
+        if ( totalRuleLines + ruleLines > maxRules ) {
+            rules.clear();
+            skipped.push({ key, reason: 'rule analysis limit' });
+            continue;
+        }
+        totalRuleLines += ruleLines;
+        analyzed.push({
+            key,
+            title: µb.availableFilterLists[key].title || key,
+            rules,
+        });
+    }
+
+    const pairs = [];
+    for ( let i = 0; i < analyzed.length; i++ ) {
+        const left = analyzed[i];
+        for ( let j = i + 1; j < analyzed.length; j++ ) {
+            const right = analyzed[j];
+            const [ smaller, larger ] = left.rules.size <= right.rules.size
+                ? [ left.rules, right.rules ]
+                : [ right.rules, left.rules ];
+            let exactRuleMatches = 0;
+            for ( const rule of smaller ) {
+                if ( larger.has(rule) ) { exactRuleMatches++; }
+            }
+            if ( exactRuleMatches === 0 ) { continue; }
+            pairs.push({
+                first: { key: left.key, title: left.title },
+                second: { key: right.key, title: right.title },
+                exactRuleMatches,
+            });
+        }
+    }
+    for ( const list of analyzed ) { list.rules.clear(); }
+    pairs.sort((a, b) => b.exactRuleMatches - a.exactRuleMatches);
+    return {
+        analyzed: analyzed.map(({ key, title }) => ({ key, title })),
+        skipped,
+        pairs,
+    };
+}
+
 // My filters
 
 // TODO: also return origin of embedded frames?
@@ -1339,6 +1442,12 @@ async function onMessage(request) {
     case 'getLists':
         await µb.isReadyPromise;
         return getLists();
+
+    case 'getDefaultFilterLists':
+        return getDefaultFilterLists();
+
+    case 'getFilterListExactOverlaps':
+        return getFilterListExactOverlaps();
 
     case 'getLocalData':
         return getLocalData();

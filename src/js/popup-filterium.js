@@ -16,6 +16,7 @@ function pageCounts(data) {
 
 function render(data) {
     popupData = data;
+    qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
     const density = [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
         ? data.filteriumDensity
         : 'compact';
@@ -107,6 +108,42 @@ protectionButton.addEventListener('click', async () => {
 });
 
 qs('#retry').addEventListener('click', load);
+
+qs('#dismiss-warning').addEventListener('click', async () => {
+    if ( !popupData || popupData.hasUnprocessedRequest !== true ) { return; }
+    try {
+        await vAPI.messaging.send('popupPanel', {
+            what: 'dismissUnprocessedRequest',
+            tabId: popupData.tabId,
+        });
+        popupData.hasUnprocessedRequest = false;
+        qs('#launch-warning').hidden = true;
+    } catch {
+        qs('#load-error').hidden = false;
+    }
+});
+
+qs('#reload-page').addEventListener('click', async ev => {
+    if ( !popupData || popupData.hasUnprocessedRequest !== true ) { return; }
+    const button = ev.currentTarget;
+    button.disabled = true;
+    try {
+        await vAPI.messaging.send('popupPanel', {
+            what: 'dismissUnprocessedRequest',
+            tabId: popupData.tabId,
+        });
+        await vAPI.messaging.send('popupPanel', {
+            what: 'reloadTab',
+            tabId: popupData.tabId,
+            url: popupData.rawURL,
+            select: false,
+            bypassCache: false,
+        });
+    } catch {
+        button.disabled = false;
+        qs('#load-error').hidden = false;
+    }
+});
 
 qs('#use-classic').addEventListener('click', async () => {
     await vAPI.messaging.send('dashboard', {

@@ -23,3 +23,7 @@ Filterium targets Chromium Manifest V2 and preserves the upstream MV2 filtering 
 ## Appearance
 
 The modern popup uses uBlock Origin's existing system, light, dark, and custom accent settings. Filterium adds compact, standard, and comfortable density choices plus an optional motion toggle. Compact is the default and is designed to fit popup controls in one view. Appearance preferences do not change filtering or protection.
+
+## Filter list explorer
+
+The filter list dashboard keeps uBlock Origin's subscription controls, custom list URL support, updates, and Apply workflow. Filterium adds category navigation, source and cache details, a staged restore-to-defaults action, and an on-demand exact-line comparison for enabled lists already cached locally. The comparison only counts identical trimmed rule lines; it does not determine semantic overlap, coverage, or conflicts, and it does not download list data. No additional third-party lists are enabled automatically.

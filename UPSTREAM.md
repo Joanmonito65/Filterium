@@ -30,6 +30,8 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added Filterium branding, toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation.
 - Added Filterium appearance preferences for popup density and optional motion, using the existing uBO theme and accent configuration without changing filtering behavior.
 - Added an English fallback for Filterium interface strings in locale packs that do not yet include Filterium translations.
+- Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded exact-line overlap analysis over locally cached enabled lists; it does not change upstream list content or infer semantic conflicts.
+- Added the classic-popup launch warning and a persistent return control to the modern popup, with the same existing filtering engine and settings.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
 These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.

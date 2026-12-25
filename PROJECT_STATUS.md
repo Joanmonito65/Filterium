@@ -20,7 +20,7 @@
 | 1. Repository inspection | Complete | Architecture and existing APIs were inspected before the popup changes. |
 | 2. Modern popup | Implemented; restart check pending | On the stable 1.78.2 build in Brave, verified modern to classic switching, the persisted Classic setting, classic to modern switching through Settings, and reopening the modern popup. Verified the popup uses real per-page and global counts on a normal web page. A full Brave restart has not yet been checked. |
 | 3. Appearance customization | Implementation complete; Brave visual check pending | Reuses uBO's light, dark, system, and custom accent controls. Added saved compact, standard, and comfortable popup density plus an animation toggle. Compact is the default and is designed to fit the full popup in one view. These settings only affect presentation. |
-| 4. Filter list explorer | Not started | Existing subscription system is preserved. |
+| 4. Filter list explorer | In progress | Added category navigation over the upstream list tree, details from real list metadata/cache state, staged default restoration, and bounded exact-line comparison of locally cached enabled lists. Existing custom URLs and Apply/update controls remain upstream-owned. Semantic overlap/conflict detection and vetted additional third-party catalog entries remain incomplete. |
 | 5. Improved logger | Not started | Existing logger is preserved. |
 | 6. Protection profiles | Not started | No profile feature added yet. |
 | 7. Compatibility assistant | Not started | No assistant feature added yet. |
@@ -40,3 +40,4 @@
 - `npm test` at the repository root is not a usable test suite; targeted syntax/lint checks and the Chromium build are used until a project test harness is established.
 - The current Filterium build uses uBlock Origin 1.78.2.
 - The local signing key is intentionally kept outside this repository.
+- Phase 4 explorer and popup launch-warning/switch fixes pass the Chromium MV2 build, targeted ESLint, and JavaScript syntax check. ZIP and locally signed CRX artifacts were created. Brave's extension page stopped returning state immediately after Load unpacked was clicked, so live behavior, warning display, switch persistence, and popup fit remain unverified. Exact-line overlap results are limited to enabled cached lists and do not establish semantic equivalence or conflicts.

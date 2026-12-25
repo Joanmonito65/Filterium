@@ -60,6 +60,25 @@ hr {
     top: 0;
     z-index: 100;
     }
+.filterium-mode-switch {
+    align-items: center;
+    background: var(--surface-1);
+    border: 1px solid var(--surface-2);
+    border-radius: 8px;
+    color: var(--ink-1);
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    font-size: var(--font-size-smaller);
+    font-weight: 600;
+    justify-content: center;
+    margin: 0 0 6px;
+    padding: 5px 8px;
+    width: 100%;
+    }
+.filterium-mode-switch:hover {
+    background: var(--surface-2);
+    }
 #stickyTools {
     align-items: stretch;
     display: flex;

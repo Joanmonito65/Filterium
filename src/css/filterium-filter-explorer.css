@@ -1,0 +1,162 @@
+.filterium-explorer {
+    margin: 1em 0 1.25em;
+    padding: 1em 1.1em;
+    border: 1px solid var(--surface-2);
+    border-radius: 12px;
+    background: var(--surface-1);
+}
+.filterium-explorer-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+}
+.filterium-explorer-header h2,
+.filterium-explorer-header p,
+.filterium-list-details h3,
+.filterium-overlap-panel h3 {
+    margin: 0;
+}
+.filterium-explorer-header h2 {
+    font-size: 18px;
+}
+.filterium-explorer-header p,
+.filterium-explorer-note,
+.filterium-list-details > p,
+.filterium-overlap-panel > p {
+    color: var(--ink-2);
+    font-size: var(--font-size-smaller);
+}
+.filterium-explorer-header p {
+    margin-top: 0.25em;
+}
+.filterium-explorer-mark {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 11px;
+    background: rgb(var(--primary-50));
+    color: white;
+    font-size: 21px;
+    font-weight: 750;
+}
+.filterium-list-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    margin-top: 1em;
+}
+.filterium-list-categories button {
+    align-items: center;
+    background: var(--surface-0);
+    border: 1px solid var(--surface-2);
+    border-radius: 999px;
+    color: var(--ink-1);
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.45em;
+    min-height: 2em;
+    padding: 0.35em 0.75em;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.filterium-list-categories button:hover {
+    border-color: rgb(var(--primary-50));
+}
+.filterium-list-categories button[aria-pressed="true"] {
+    background: rgb(var(--primary-50));
+    border-color: rgb(var(--primary-50));
+    color: white;
+}
+.category-count {
+    font-size: 0.85em;
+    opacity: 0.75;
+}
+.filterium-explorer-note {
+    margin: 0.8em 0 0;
+}
+.filterium-explorer-panels {
+    display: grid;
+    gap: 0.8em;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18em, 0.9fr);
+    margin-top: 0.9em;
+}
+.filterium-list-details,
+.filterium-overlap-panel {
+    min-width: 0;
+    padding: 0.8em 0.9em;
+    border: 1px solid var(--surface-2);
+    border-radius: 9px;
+    background: var(--surface-0);
+}
+.filterium-list-details h3,
+.filterium-overlap-panel h3 {
+    font-size: 14px;
+}
+.filterium-list-details > p,
+.filterium-overlap-panel > p {
+    margin: 0.4em 0 0;
+}
+.filterium-detail-grid {
+    display: grid;
+    gap: 0.35em 0.8em;
+    grid-template-columns: minmax(7em, auto) minmax(0, 1fr);
+    margin: 0.75em 0 0;
+}
+.filterium-detail-grid dt {
+    color: var(--ink-2);
+    font-size: var(--font-size-smaller);
+}
+.filterium-detail-grid dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.filterium-detail-grid a {
+    color: var(--ink-1);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+#filteriumRestoreDefaults,
+#filteriumAnalyzeOverlap {
+    margin-top: 0.7em;
+}
+#filteriumOverlapResults {
+    max-height: 12em;
+    overflow: auto;
+}
+#filteriumOverlapResults:empty {
+    display: none;
+}
+.filterium-overlap-summary {
+    margin: 0.65em 0 0;
+    font-size: var(--font-size-smaller);
+}
+.filterium-overlap-list {
+    margin: 0.5em 0 0;
+    padding-inline-start: 1.4em;
+}
+.filterium-overlap-list li {
+    margin: 0.25em 0;
+    overflow-wrap: anywhere;
+}
+#lists .listEntry.filterium-category-hidden {
+    display: none !important;
+}
+#lists.filterium-category-mode:not(.searchMode) .listEntry:not(.filterium-category-hidden) > .listEntries {
+    display: flex !important;
+}
+#lists.filterium-category-mode:not(.searchMode) .listEntry:not(.filterium-category-hidden) .listEntry:not(.filterium-category-hidden) {
+    display: flex !important;
+}
+
+@media (max-width: 760px) {
+    .filterium-explorer-panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filterium-list-categories button {
+        transition: none;
+    }
+}

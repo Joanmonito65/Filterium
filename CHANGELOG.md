@@ -1,5 +1,15 @@
 # Filterium changes
 
+## Phase 4 filter list explorer and popup fixes — 2026-12-25
+
+- Added category navigation for the existing upstream list inventory, with counts based on available list metadata.
+- Added list details for description, source/support links, active selection, last cached update, filter count, and coverage tags where upstream metadata provides them.
+- Added a staged restore-to-upstream-defaults action that still requires the existing Apply changes control.
+- Added an on-demand bounded comparison of identical trimmed rule lines in enabled cached subscriptions. It does not fetch list data or claim semantic overlap or conflict detection.
+- Added the existing browser-launch filtering warning to the modern popup, including Reload and Dismiss actions using uBO's existing messages.
+- Added a persistent switch from the classic popup back to Filterium Modern.
+- Chromium MV2 build, targeted ESLint, Node syntax check, ZIP creation, and local CRX signing passed. Brave's extension page became unavailable to Computer Use immediately after Load unpacked was clicked, so the feature behavior and popup fit were not verified live.
+
 ## Phase 3 appearance customization — 2026-12-25
 
 - Added persistent compact, standard, and comfortable density settings for the modern popup; compact is the default.

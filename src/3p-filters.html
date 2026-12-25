@@ -4,23 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="color-scheme" content="light dark" />
-<title>uBlock — Filter lists</title>
+<title>Filterium — Filter lists</title>
 <link rel="stylesheet" type="text/css" href="css/themes/default.css">
 <link rel="stylesheet" type="text/css" href="css/common.css">
 <link rel="stylesheet" type="text/css" href="css/fa-icons.css">
 <link rel="stylesheet" type="text/css" href="css/dashboard-common.css">
 <link rel="stylesheet" type="text/css" href="css/cloud-ui.css">
 <link rel="stylesheet" type="text/css" href="css/3p-filters.css">
+<link rel="stylesheet" type="text/css" href="css/filterium-filter-explorer.css">
 </head>
 
 <body>
 
 <div class="body">
 
+<section id="filteriumExplorer" class="filterium-explorer" aria-labelledby="filteriumExplorerTitle">
+    <header class="filterium-explorer-header">
+        <span class="filterium-explorer-mark" aria-hidden="true">F</span>
+        <div>
+            <h2 id="filteriumExplorerTitle" data-i18n="filteriumListExplorerTitle" data-i18n-fallback="Filter list explorer">_</h2>
+            <p data-i18n="filteriumListExplorerIntro" data-i18n-fallback="Browse the filter lists provided by uBlock Origin and inspect their available source and update information.">_</p>
+        </div>
+    </header>
+    <nav id="filteriumListCategories" class="filterium-list-categories" aria-label="Filter list categories">
+        <button type="button" data-filterium-category="all" aria-pressed="true"><span data-i18n="filteriumListCatAll" data-i18n-fallback="All">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="ads" aria-pressed="false"><span data-i18n="filteriumListCatAds" data-i18n-fallback="Advertisements">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="privacy" aria-pressed="false"><span data-i18n="filteriumListCatPrivacy" data-i18n-fallback="Privacy and tracking">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="annoyances" aria-pressed="false"><span data-i18n="filteriumListCatAnnoyances" data-i18n-fallback="Annoyances">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="cookies" aria-pressed="false"><span data-i18n="filteriumListCatCookies" data-i18n-fallback="Cookie notices">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="social" aria-pressed="false"><span data-i18n="filteriumListCatSocial" data-i18n-fallback="Social media">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="security" aria-pressed="false"><span data-i18n="filteriumListCatSecurity" data-i18n-fallback="Security">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="regions" aria-pressed="false"><span data-i18n="filteriumListCatRegions" data-i18n-fallback="Regional">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="custom" aria-pressed="false"><span data-i18n="filteriumListCatCustom" data-i18n-fallback="Custom">_</span><span class="category-count"></span></button>
+        <button type="button" data-filterium-category="core" aria-pressed="false"><span data-i18n="filteriumListCatCore" data-i18n-fallback="Core and other">_</span><span class="category-count"></span></button>
+    </nav>
+    <p class="filterium-explorer-note" data-i18n="filteriumListExplorerNote" data-i18n-fallback="Selecting or restoring lists stages a selection. Click Apply changes to use it. Filterium does not automatically enable optional lists.">_</p>
+    <p id="filteriumListActionStatus" class="filterium-action-status" role="status" aria-live="polite"></p>
+    <div class="filterium-explorer-panels">
+        <section id="filteriumListDetails" class="filterium-list-details" aria-live="polite">
+            <h3 data-i18n="filteriumListDetailsTitle" data-i18n-fallback="List details">_</h3>
+            <p data-i18n="filteriumListDetailsEmpty" data-i18n-fallback="Select a list below to inspect its source, status, and available filter count.">_</p>
+            <div class="filterium-list-details-content"></div>
+        </section>
+        <section class="filterium-overlap-panel" aria-labelledby="filteriumOverlapTitle">
+            <h3 id="filteriumOverlapTitle" data-i18n="filteriumOverlapTitle" data-i18n-fallback="Exact rule overlap">_</h3>
+            <p data-i18n="filteriumOverlapScope" data-i18n-fallback="Checks identical trimmed rule text among enabled subscription lists already cached in the browser. User rules are excluded. It does not infer semantic overlap or conflicts and does not download list data.">_</p>
+            <button id="filteriumAnalyzeOverlap" type="button" data-i18n="filteriumAnalyzeOverlap" data-i18n-fallback="Analyze cached lists">_</button>
+            <div id="filteriumOverlapResults" role="status" aria-live="polite"></div>
+        </section>
+    </div>
+</section>
+
 <div id="cloudWidget" class="hide" data-cloud-entry="tpFiltersPane"></div>
 <p id="actions">
     <button id="buttonApply" class="preferred disabled iconified dontshrink" type="button" data-i18n-title="3pApplyChanges"><span class="fa-icon">check</span><span data-i18n="3pApplyChanges">_</span><span class="hover"></span></button>
     <button id="buttonUpdate" class="preferred disabled iconified" type="button" data-i18n-title="3pUpdateNow"><span class="fa-icon">refresh</span><span data-i18n="3pUpdateNow">_</span><span class="hover"></span></button>
+    <button id="filteriumRestoreDefaults" class="iconified" type="button" data-i18n="filteriumRestoreDefaults" data-i18n-fallback="Restore defaults">_</button>
 </p>
 
 <div>
@@ -113,6 +152,7 @@
 <script src="js/dashboard-common.js" type="module"></script>
 <script src="js/cloud-ui.js" type="module"></script>
 <script src="js/3p-filters.js" type="module"></script>
+<script src="js/filterium-filter-explorer.js" type="module"></script>
 
 </body>
 </html>

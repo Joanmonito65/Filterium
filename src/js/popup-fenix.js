@@ -43,6 +43,14 @@ vAPI.localStorage.getItemAsync('popupPanelSections').then(bits => {
 /******************************************************************************/
 
 const messaging = vAPI.messaging;
+dom.on('#use-modern', 'click', async () => {
+    await messaging.send('dashboard', {
+        what: 'userSettings',
+        name: 'popupInterface',
+        value: 'modern',
+    });
+    self.location.replace('popup-filterium.html' + self.location.search);
+});
 const scopeToSrcHostnameMap = {
     '/': '*',
     '.': ''
