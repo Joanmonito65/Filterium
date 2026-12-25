@@ -1,5 +1,14 @@
 # Filterium changes
 
+## Phase 6 protection profiles and settings — 2026-12-25
+
+- Added Balanced, Strict, and Minimal presets based on the available upstream filter-list metadata, plus a Custom workflow for saving, updating, renaming, duplicating, and deleting local profile snapshots.
+- Profiles manage only selected filter lists and uBO's global no-scripting switch. Each application shows a list-by-list preview and compatibility note before changing protection settings; appearance, site exceptions, advanced rules, and Filterium's global pause remain untouched.
+- Added a separate persistent global filtering pause to the modern and classic popups. It pauses new Filterium filtering across websites while retaining saved site exceptions; Chromium MV2 cannot have an extension disable itself through an extension API.
+- Fixed the modern per-site protection button to send the opposite trusted state, so pausing or resuming the current site changes the existing uBO trusted-site configuration.
+- Restyled the settings page with Filterium branding, theme-aware cards, clearer spacing and typography, responsive profile cards, and a change-review dialog while preserving the upstream settings controls.
+- Targeted JavaScript syntax checks, ESLint, locale JSON validation, whitespace checks, and the Chromium MV2 build passed. Live Brave verification remains blocked because Computer Use could not complete the extension-folder picker action.
+
 ## Phase 5 logger customization — 2026-12-25
 
 - Added persistent domain, request-type, and blocked/allowed/modified filters; newest/oldest, domain, and type sorting; and optional domain grouping.

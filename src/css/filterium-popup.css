@@ -129,6 +129,35 @@ h1, h2, p { margin: 0; }
 .power-toggle:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
 .power-toggle[aria-pressed="false"] { background: #7c8797; box-shadow: none; }
 .power-toggle:disabled { cursor: not-allowed; opacity: .48; }
+.global-protection-row {
+    align-items: center;
+    border-top: 1px solid var(--f-border);
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 9px;
+}
+.global-protection-copy { display: grid; gap: 2px; min-width: 0; }
+.global-protection-copy strong { font-size: 11px; }
+.global-protection-copy span { color: var(--f-muted); font-size: 10px; }
+.global-toggle {
+    background: var(--f-accent-soft);
+    border: 1px solid var(--f-border);
+    border-radius: 9px;
+    color: var(--f-accent-strong);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-size: 10px;
+    font-weight: 750;
+    min-height: 30px;
+    padding: 0 9px;
+}
+.global-toggle[aria-pressed="false"] {
+    background: var(--f-paused-soft);
+    color: var(--f-paused);
+}
+.global-toggle:disabled { cursor: wait; opacity: .6; }
 
 .activity-card { margin-top: 9px; padding: 11px 12px 10px; }
 .section-heading { align-items: flex-start; justify-content: space-between; gap: 12px; }

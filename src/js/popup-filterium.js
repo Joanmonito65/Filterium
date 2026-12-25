@@ -4,6 +4,7 @@ const qs = selector => document.querySelector(selector);
 const formatNumber = value => Math.max(0, Number(value) || 0).toLocaleString();
 const message = (key, fallback) => i18n$(key) || fallback;
 const protectionButton = qs('#protection-toggle');
+const globalProtectionButton = qs('#global-protection-toggle');
 let popupData;
 
 function pageCounts(data) {
@@ -28,36 +29,57 @@ function render(data) {
     const isWebPage = /^https?:\/\//i.test(pageURL);
     const host = data.pageHostname || '';
     const domain = data.pageDomain || host || message('filteriumCurrentSite', 'Current website');
+    const globalProtectionEnabled = data.filteriumGlobalProtectionEnabled !== false;
     const protectedSite = data.isTrustedSite !== true;
-    const canToggle = isWebPage && data.pageStoreAvailable === true;
+    const canToggle = isWebPage && data.pageStoreAvailable === true && globalProtectionEnabled;
 
     qs('#site-heading').textContent = domain;
     qs('#site-host').textContent = host && host !== domain ? host : (data.tabTitle || ' ');
-    qs('#protection-status').textContent = isWebPage
-        ? canToggle
+    qs('#protection-status').textContent = globalProtectionEnabled === false
+        ? message('filteriumProtectionPausedGlobally', 'Protection paused everywhere')
+        : isWebPage
+            ? canToggle
+                ? message(
+                    protectedSite ? 'filteriumProtectionOn' : 'filteriumProtectionPaused',
+                    protectedSite ? 'Protection on' : 'Protection paused'
+                )
+                : message('filteriumWaitingForSite', 'Waiting for site protection data…')
+            : message('filteriumUnavailableSite', 'This browser page cannot be filtered.');
+    qs('#protection-description').textContent = globalProtectionEnabled === false
+        ? message('filteriumProtectionPausedGloballyDescription',
+            'Filtering is paused on all websites. Turn global protection on to use the site control.')
+        : isWebPage && canToggle
             ? message(
-                protectedSite ? 'filteriumProtectionOn' : 'filteriumProtectionPaused',
-                protectedSite ? 'Protection on' : 'Protection paused'
+                protectedSite ? 'filteriumProtectionOnDescription' : 'filteriumProtectionPausedDescription',
+                protectedSite
+                    ? 'Requests on this website are checked by your active rules.'
+                    : 'Filtering is paused for this website. Other sites are unchanged.'
             )
-            : message('filteriumWaitingForSite', 'Waiting for site protection data…')
-        : message('filteriumUnavailableSite', 'This browser page cannot be filtered.');
-    qs('#protection-description').textContent = isWebPage && canToggle
-        ? message(
-            protectedSite ? 'filteriumProtectionOnDescription' : 'filteriumProtectionPausedDescription',
-            protectedSite
-                ? 'Requests on this website are checked by your active rules.'
-                : 'Filtering is paused for this website. Other sites are unchanged.'
-        )
-        : '';
+            : '';
 
     const dot = qs('#status-dot');
-    dot.classList.toggle('paused', !protectedSite || !canToggle);
+    dot.classList.toggle('paused', !globalProtectionEnabled || !protectedSite || !canToggle);
     protectionButton.disabled = !canToggle;
     protectionButton.setAttribute('aria-pressed', String(protectedSite));
     protectionButton.setAttribute('aria-label', message(
-        protectedSite ? 'filteriumTurnOffProtection' : 'filteriumTurnOnProtection',
-        protectedSite ? 'Pause protection on this site' : 'Turn protection on for this site'
+        globalProtectionEnabled === false
+            ? 'filteriumGlobalProtectionRequired'
+            : protectedSite ? 'filteriumTurnOffProtection' : 'filteriumTurnOnProtection',
+        globalProtectionEnabled === false
+            ? 'Turn global protection on to change this site'
+            : protectedSite ? 'Pause protection on this site' : 'Turn protection on for this site'
     ));
+
+    globalProtectionButton.setAttribute('aria-pressed', String(globalProtectionEnabled));
+    globalProtectionButton.textContent = message(
+        globalProtectionEnabled ? 'filteriumPauseEverywhere' : 'filteriumResumeEverywhere',
+        globalProtectionEnabled ? 'Pause everywhere' : 'Resume everywhere'
+    );
+    globalProtectionButton.setAttribute('aria-label', message(
+        globalProtectionEnabled ? 'filteriumPauseEverywhereLabel' : 'filteriumResumeEverywhereLabel',
+        globalProtectionEnabled ? 'Pause filtering on every website' : 'Resume filtering on every website'
+    ));
+    globalProtectionButton.disabled = false;
 
     const current = pageCounts(data);
     const total = current.blocked + current.allowed;
@@ -98,11 +120,27 @@ protectionButton.addEventListener('click', async () => {
             what: 'toggleTrustedStatus',
             url: popupData.pageURL,
             scope: '',
-            state: popupData.isTrustedSite,
+            state: popupData.isTrustedSite !== true,
             tabId: popupData.tabId,
         });
         await load();
     } catch {
+        qs('#load-error').hidden = false;
+    }
+});
+
+globalProtectionButton.addEventListener('click', async () => {
+    if ( !popupData ) { return; }
+    globalProtectionButton.disabled = true;
+    try {
+        await vAPI.messaging.send('dashboard', {
+            what: 'userSettings',
+            name: 'filteriumGlobalProtectionEnabled',
+            value: popupData.filteriumGlobalProtectionEnabled === false,
+        });
+        await load();
+    } catch {
+        globalProtectionButton.disabled = false;
         qs('#load-error').hidden = false;
     }
 });

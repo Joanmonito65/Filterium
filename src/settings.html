@@ -13,6 +13,14 @@
 </head>
 
 <body>
+<header class="settings-hero">
+    <div class="settings-brand-mark" aria-hidden="true">F</div>
+    <div>
+        <p class="settings-eyebrow" data-i18n="filteriumSettingsEyebrow" data-i18n-fallback="FILTERIUM CONTROL CENTER">_</p>
+        <h1 data-i18n="settingsPageName" data-i18n-fallback="Settings">_</h1>
+        <p class="settings-hero-copy" data-i18n="filteriumSettingsIntro" data-i18n-fallback="Tune how Filterium looks and how your protection is configured.">_</p>
+    </div>
+</header>
 <div class="fieldset">
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="collapseBlocked" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsCollapseBlockedPrompt">_</span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="showIconBadge" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsIconBadgePrompt">_</span></label></div>
@@ -27,6 +35,19 @@
     <div class="li" style="display:none"><label><span class="input checkbox"><input type="checkbox" data-setting-name="webrtcIPAddressHidden" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsWebRTCIPAddressHiddenPrompt"></span>&nbsp;<a class="fa-icon info important" href="https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address" target="_blank">info-circle</a></span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noCSPReports" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsNoCSPReportsPrompt"></span>&nbsp;<a class="fa-icon info" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#block-csp-reports" target="_blank">info-circle</a></span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cnameUncloakEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsUncloakCnamePrompt"></span>&nbsp;<a class="fa-icon info" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#uncloak-canonical-names" target="_blank">info-circle</a></span></label></div>
+</div>
+<hr>
+<div class="fieldset filterium-profiles" id="filterium-profiles">
+    <div class="fieldset-header" data-i18n="filteriumProfilesTitle" data-i18n-fallback="Protection profiles">_</div>
+    <p class="filterium-section-copy" data-i18n="filteriumProfilesIntro" data-i18n-fallback="Profiles change only filter-list selection and global script blocking. Every change is previewed before it is applied.">_</p>
+    <div id="profile-cards" class="profile-cards" aria-live="polite"></div>
+    <div class="profile-create-row">
+        <label for="profile-name" data-i18n="filteriumProfileNameLabel" data-i18n-fallback="New profile name">_</label>
+        <input id="profile-name" type="text" maxlength="40" autocomplete="off" data-i18n-placeholder="filteriumProfileNamePlaceholder" data-i18n-placeholder-fallback="For example, Work laptop">_
+        <button id="save-profile" type="button" data-i18n="filteriumSaveCurrentProfile" data-i18n-fallback="Save current setup">_</button>
+    </div>
+    <p id="profile-status" class="profile-status" role="status" aria-live="polite"></p>
+    <p class="filterium-appearance-note" data-i18n="filteriumProfileScopeNote" data-i18n-fallback="Profiles leave appearance, site exceptions, advanced rules, and the global pause switch unchanged. More restrictive lists or script blocking can affect websites.">_</p>
 </div>
 <hr>
 <div class="fieldset filterium-appearance">
@@ -88,6 +109,20 @@
     <input id="restoreFilePicker" type="file" accept="text/plain,application/json">
 </div>
 
+<dialog id="profile-preview" class="profile-preview">
+    <form method="dialog">
+        <p class="settings-eyebrow" data-i18n="filteriumProfileReviewEyebrow" data-i18n-fallback="REVIEW CHANGES">_</p>
+        <h2 id="profile-preview-title"></h2>
+        <p id="profile-preview-summary" class="filterium-section-copy"></p>
+        <div id="profile-preview-changes" class="profile-preview-changes"></div>
+        <p id="profile-compatibility-warning" class="profile-warning" data-i18n="filteriumProfileCompatibilityWarning" data-i18n-fallback="More restrictive lists and global script blocking can cause websites to behave differently. You can switch profiles again at any time.">_</p>
+        <div class="profile-preview-actions">
+            <button type="button" id="profile-cancel" data-i18n="filteriumCancel" data-i18n-fallback="Cancel">_</button>
+            <button type="button" id="profile-confirm" class="primary" data-i18n="filteriumApplyProfile" data-i18n-fallback="Apply profile">_</button>
+        </div>
+    </form>
+</dialog>
+
 <script src="lib/hsluv/hsluv-0.1.0.min.js"></script>
 
 <script src="js/fa-icons.js" type="module"></script>
@@ -98,6 +133,7 @@
 <script src="js/i18n.js" type="module"></script>
 <script src="js/dashboard-common.js" type="module"></script>
 <script src="js/settings.js" type="module"></script>
+<script src="js/filterium-profiles.js" type="module"></script>
 
 </body>
 </html>

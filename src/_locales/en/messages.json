@@ -31,6 +31,42 @@
     "message": "Filtering is paused for this website. Other sites are unchanged.",
     "description": "Explanation of the current site protection state"
   },
+  "filteriumProtectionPausedGlobally": {
+    "message": "Protection paused everywhere",
+    "description": "Current global protection state in the popup"
+  },
+  "filteriumProtectionPausedGloballyDescription": {
+    "message": "Filtering is paused on all websites. Turn global protection on to use the site control.",
+    "description": "Explains the global pause state"
+  },
+  "filteriumGlobalProtectionRequired": {
+    "message": "Turn global protection on to change this site",
+    "description": "Accessible label when the global pause prevents site changes"
+  },
+  "filteriumGlobalProtection": {
+    "message": "Global protection",
+    "description": "Separate global protection control in the popup"
+  },
+  "filteriumGlobalProtectionHint": {
+    "message": "Affects every website; site exceptions are kept.",
+    "description": "Explains the scope of the global protection control"
+  },
+  "filteriumPauseEverywhere": {
+    "message": "Pause everywhere",
+    "description": "Button label to pause all filtering"
+  },
+  "filteriumResumeEverywhere": {
+    "message": "Resume everywhere",
+    "description": "Button label to resume all filtering"
+  },
+  "filteriumPauseEverywhereLabel": {
+    "message": "Pause filtering on every website",
+    "description": "Accessible label to pause all filtering"
+  },
+  "filteriumResumeEverywhereLabel": {
+    "message": "Resume filtering on every website",
+    "description": "Accessible label to resume all filtering"
+  },
   "filteriumUnavailableSite": {
     "message": "This browser page cannot be filtered.",
     "description": "Shown for browser pages that extensions cannot filter"
@@ -193,6 +229,190 @@
   "filteriumAppearanceNote": {
     "message": "Appearance preferences change only the interface. They do not change filtering or protection.",
     "description": "Clarifies that visual preferences do not affect filtering behavior"
+  },
+  "filteriumSettingsEyebrow": {
+    "message": "FILTERIUM CONTROL CENTER",
+    "description": "Brand label in the modern settings page"
+  },
+  "filteriumSettingsIntro": {
+    "message": "Tune how Filterium looks and how your protection is configured.",
+    "description": "Introductory text for the settings page"
+  },
+  "filteriumProfilesTitle": {
+    "message": "Protection profiles",
+    "description": "Heading for the Filterium profile manager"
+  },
+  "filteriumProfilesIntro": {
+    "message": "Profiles change only filter-list selection and global script blocking. Every change is previewed before it is applied.",
+    "description": "Explains the scope and confirmation behavior of profiles"
+  },
+  "filteriumProfileScopeNote": {
+    "message": "Profiles leave appearance, site exceptions, advanced rules, and the global pause switch unchanged. More restrictive lists or script blocking can affect websites.",
+    "description": "Clarifies what profiles do not modify and possible compatibility impact"
+  },
+  "filteriumProfileBalancedDescription": {
+    "message": "Uses the official upstream default filter-list selection and leaves global script blocking off.",
+    "description": "Balanced profile behavior"
+  },
+  "filteriumProfileStrictDescription": {
+    "message": "Enables bundled ad, privacy, malware/security, and annoyance lists, and blocks scripts globally. Review the list changes because this can affect websites.",
+    "description": "Strict profile behavior and compatibility note"
+  },
+  "filteriumProfileMinimalDescription": {
+    "message": "Uses Filterium’s core uBlock filter, badware-risk, unbreak, and quick-fix lists. This may reduce coverage compared with the upstream defaults.",
+    "description": "Minimal profile behavior and coverage note"
+  },
+  "filteriumProfileCustomName": {
+    "message": "Custom",
+    "description": "Name of the user-created profile option"
+  },
+  "filteriumProfileCustomIntro": {
+    "message": "Save your current setup as a named profile, then make more profiles for different needs.",
+    "description": "Explains custom profiles"
+  },
+  "filteriumProfileNameLabel": {
+    "message": "New profile name",
+    "description": "Label for the profile name field"
+  },
+  "filteriumProfileNamePlaceholder": {
+    "message": "For example, Work laptop",
+    "description": "Example custom profile name"
+  },
+  "filteriumSaveCurrentProfile": {
+    "message": "Save current setup",
+    "description": "Saves the current protection setup as a profile"
+  },
+  "filteriumProfileSaveAsCustom": {
+    "message": "Save current setup as a profile",
+    "description": "Action in the Custom profile card"
+  },
+  "filteriumProfileCreate": {
+    "message": "Create your own",
+    "description": "Badge for the custom profile template"
+  },
+  "filteriumProfileActive": {
+    "message": "Active",
+    "description": "Badge for a profile matching the current settings"
+  },
+  "filteriumProfileCustom": {
+    "message": "Custom",
+    "description": "Badge for a saved custom profile"
+  },
+  "filteriumProfilePreset": {
+    "message": "Preset",
+    "description": "Badge for a built-in profile preset"
+  },
+  "filteriumReviewApply": {
+    "message": "Review and apply",
+    "description": "Opens a preview before applying a profile"
+  },
+  "filteriumProfileUpdateFromCurrent": {
+    "message": "Update from current",
+    "description": "Replaces a saved profile with the current setup"
+  },
+  "filteriumProfileRename": {
+    "message": "Rename",
+    "description": "Renames a saved profile"
+  },
+  "filteriumProfileDuplicate": {
+    "message": "Duplicate",
+    "description": "Duplicates a saved profile"
+  },
+  "filteriumProfileDelete": {
+    "message": "Delete",
+    "description": "Deletes a saved profile"
+  },
+  "filteriumProfileReviewEyebrow": {
+    "message": "REVIEW CHANGES",
+    "description": "Label above a profile preview"
+  },
+  "filteriumProfileEnableLists": {
+    "message": "Enable filter lists",
+    "description": "Profile preview group for lists being enabled"
+  },
+  "filteriumProfileDisableLists": {
+    "message": "Disable filter lists",
+    "description": "Profile preview group for lists being disabled"
+  },
+  "filteriumProfileNoChanges": {
+    "message": "No changes",
+    "description": "Profile preview item when no setting changes"
+  },
+  "filteriumProfileGlobalScriptSetting": {
+    "message": "Global script setting",
+    "description": "Profile preview group for global script blocking"
+  },
+  "filteriumProfileScriptsBlocked": {
+    "message": "Turn on global script blocking",
+    "description": "Profile preview change to block scripts globally"
+  },
+  "filteriumProfileScriptsAllowed": {
+    "message": "Turn off global script blocking",
+    "description": "Profile preview change to allow scripts globally"
+  },
+  "filteriumProfileCompatibilityWarning": {
+    "message": "More restrictive lists and global script blocking can cause websites to behave differently. You can switch profiles again at any time.",
+    "description": "Compatibility warning in the profile review dialog"
+  },
+  "filteriumCancel": {
+    "message": "Cancel",
+    "description": "Cancel button in the profile preview"
+  },
+  "filteriumApplyProfile": {
+    "message": "Apply profile",
+    "description": "Confirms profile changes"
+  },
+  "filteriumProfileApplied": {
+    "message": "Profile applied. Open tabs may need reloading for page-level changes.",
+    "description": "Status after applying a profile"
+  },
+  "filteriumProfileApplyError": {
+    "message": "Could not apply this profile. Your current settings were kept where possible.",
+    "description": "Error applying a profile"
+  },
+  "filteriumProfileSaveError": {
+    "message": "Could not save profiles in this browser.",
+    "description": "Error persisting custom profiles locally"
+  },
+  "filteriumProfileNameRequired": {
+    "message": "Enter a name for this profile.",
+    "description": "Validation message for an empty profile name"
+  },
+  "filteriumProfileNameExists": {
+    "message": "A profile with that name already exists.",
+    "description": "Validation message for duplicate profile names"
+  },
+  "filteriumProfileNameInvalid": {
+    "message": "Choose a non-empty name that is not already used.",
+    "description": "Validation message for profile renaming"
+  },
+  "filteriumProfileSaved": {
+    "message": "Current setup saved as a custom profile.",
+    "description": "Status after saving a profile"
+  },
+  "filteriumProfileUpdated": {
+    "message": "Profile updated from the current setup.",
+    "description": "Status after updating a profile"
+  },
+  "filteriumProfileDuplicated": {
+    "message": "Profile duplicated.",
+    "description": "Status after duplicating a profile"
+  },
+  "filteriumProfileDeleteConfirm": {
+    "message": "Delete this saved profile? Current protection settings will not change.",
+    "description": "Confirmation before deleting a profile"
+  },
+  "filteriumProfileDeleted": {
+    "message": "Profile deleted. Current protection settings were not changed.",
+    "description": "Status after deleting a profile"
+  },
+  "filteriumProfileRenamePrompt": {
+    "message": "New profile name",
+    "description": "Prompt for renaming a profile"
+  },
+  "filteriumProfileLoadError": {
+    "message": "Could not load profile options.",
+    "description": "Error loading profile settings and available filter lists"
   },
   "dashboardName": {
     "message": "Filterium — Dashboard",

@@ -34,6 +34,9 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added the classic-popup launch warning and a persistent return control to the modern popup, with the same existing filtering engine and settings.
 - Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based exact-line overlap reporting using only enabled cached subscriptions. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
 - Extended the existing logger UI with local quick filters, sort/group controls, selected-request copy, display preferences, and all request columns while retaining the upstream request pipeline, detail lookup, and virtualized rendering.
+- Added Filterium protection profiles on top of uBO's existing list selection and global no-scripting switch. Presets and local custom snapshots show exact list and script-setting changes before applying; they leave site exceptions, advanced rules, appearance, and the global Filterium pause unchanged.
+- Added a separate persistent global filtering pause and retained the per-site trusted-site switch as a distinct control in both popup modes. The pause does not disable the extension itself or erase site exceptions.
+- Applied a consistent Filterium card layout, typography, spacing, and theme-aware styling to the settings page while keeping all upstream settings controls and bindings.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
 These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.

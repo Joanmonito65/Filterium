@@ -319,6 +319,8 @@ function popupDataFromTabId(tabId, tabTitle) {
     const µbhs = µb.hiddenSettings;
     const r = {
         advancedUserEnabled: µbus.advancedUserEnabled,
+        filteriumGlobalProtectionEnabled:
+            µbus.filteriumGlobalProtectionEnabled !== false,
         appName: vAPI.app.name,
         appVersion: vAPI.app.version,
         colorBlindFriendly: µbus.colorBlindFriendly,

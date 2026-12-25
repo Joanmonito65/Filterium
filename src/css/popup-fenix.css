@@ -79,6 +79,13 @@ hr {
 .filterium-mode-switch:hover {
     background: var(--surface-2);
     }
+#switch[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.45;
+    }
+.global-protection-classic {
+    margin-top: -2px;
+    }
 #stickyTools {
     align-items: stretch;
     display: flex;

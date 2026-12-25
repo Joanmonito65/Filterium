@@ -47,7 +47,8 @@ import µb from './background.js';
 /******************************************************************************/
 
 µb.isTrustedSite = function(url) {
-    return this.trustedSites.isTrusted(url);
+    return this.userSettings.filteriumGlobalProtectionEnabled === false ||
+        this.trustedSites.isTrusted(url);
 };
 
 µb.isNotTrustedSite = function(url) {
@@ -117,6 +118,9 @@ import µb from './background.js';
         if ( vAPI.net.canUncloakCnames === true ) {
             vAPI.net.setOptions({ cnameUncloakEnabled: value === true });
         }
+        break;
+    case 'filteriumGlobalProtectionEnabled':
+        filteringBehaviorChanged();
         break;
     case 'collapseBlocked':
         if ( value === false ) {

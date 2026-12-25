@@ -601,10 +601,25 @@ const renderPopup = function() {
     }
 
     const { isTrustedSite } = popupData;
+    const globalProtectionEnabled = popupData.filteriumGlobalProtectionEnabled !== false;
 
     dom.cl.toggle(dom.body, 'advancedUser', popupData.advancedUserEnabled === true);
     dom.cl.toggle(dom.body, 'off', popupData.pageURL === '' || isTrustedSite);
     dom.cl.toggle(dom.body, 'needSave', popupData.matrixIsDirty === true);
+    dom.attr('#switch', 'aria-disabled', String(globalProtectionEnabled === false));
+    dom.attr('#switch', 'title', globalProtectionEnabled === false
+        ? (i18n$('filteriumGlobalProtectionRequired') || 'Turn global protection on to change this site')
+        : '');
+    const globalButton = qs$('#toggle-global-protection');
+    globalButton.textContent = i18n$(globalProtectionEnabled
+        ? 'filteriumPauseEverywhere'
+        : 'filteriumResumeEverywhere') ||
+        (globalProtectionEnabled ? 'Pause everywhere' : 'Resume everywhere');
+    globalButton.setAttribute('aria-pressed', String(globalProtectionEnabled));
+    globalButton.setAttribute('aria-label', i18n$(globalProtectionEnabled
+        ? 'filteriumPauseEverywhereLabel'
+        : 'filteriumResumeEverywhereLabel') ||
+        (globalProtectionEnabled ? 'Pause filtering on every website' : 'Resume filtering on every website'));
 
     // The hostname information below the power switch
     {
@@ -877,7 +892,10 @@ const renderPopupLazy = (( ) => {
 /******************************************************************************/
 
 const toggleTrustSwitch = function(ev) {
-    if ( !popupData || !popupData.pageURL ) { return; }
+    if (
+        !popupData || !popupData.pageURL ||
+        popupData.filteriumGlobalProtectionEnabled === false
+    ) { return; }
     messaging.send('popupPanel', {
         what: 'toggleTrustedStatus',
         url: popupData.pageURL,
@@ -887,6 +905,24 @@ const toggleTrustSwitch = function(ev) {
     });
     renderTooltips('#switch');
     hashFromPopupData();
+};
+
+const toggleGlobalProtection = async function() {
+    if ( !popupData ) { return; }
+    const nextState = popupData.filteriumGlobalProtectionEnabled === false;
+    const button = qs$('#toggle-global-protection');
+    button.disabled = true;
+    try {
+        await messaging.send('dashboard', {
+            what: 'userSettings',
+            name: 'filteriumGlobalProtectionEnabled',
+            value: nextState,
+        });
+        await getPopupData(popupData.tabId);
+    } catch {
+    } finally {
+        button.disabled = false;
+    }
 };
 
 /******************************************************************************/
@@ -1541,6 +1577,7 @@ const getPopupData = async function(tabId, first = false) {
 /******************************************************************************/
 
 dom.on('#switch', 'click', toggleTrustSwitch);
+dom.on('#toggle-global-protection', 'click', toggleGlobalProtection);
 dom.on('#gotoZap', 'click', gotoZap);
 dom.on('#gotoPick', 'click', gotoPick);
 dom.on('#gotoReport', 'click', gotoReport);

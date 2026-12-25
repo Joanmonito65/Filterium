@@ -110,6 +110,7 @@ const userSettingsDefault = {
     colorBlindFriendly: false,
     contextMenuEnabled: true,
     popupInterface: 'modern',
+    filteriumGlobalProtectionEnabled: true,
     filteriumDensity: 'compact',
     filteriumAnimations: true,
     uiAccentCustom: false,

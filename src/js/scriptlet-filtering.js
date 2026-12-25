@@ -254,6 +254,9 @@ export class ScriptletFilteringEngineEx extends ScriptletFilteringEngine {
     }
 
     retrieve(request) {
+        if ( µb.userSettings.filteriumGlobalProtectionEnabled === false ) {
+            return false;
+        }
         const hostname = hostnameFromURI(request.url);
         // https://github.com/gorhill/uBlock/issues/2835
         // Do not inject scriptlets if the site is under an `allow` rule.
