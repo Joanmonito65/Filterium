@@ -1,5 +1,14 @@
 # Filterium changes
 
+## Phase 7 compatibility assistant — 2026-12-25
+
+- Added a local website compatibility page linked from the modern popup. It reads the current tab's real page counters, active site switches, dynamic firewall cells, and the short-lived blocked-request cache.
+- Shows a blocked request's original rule only when uBO cached that rule. It does not invent filter-list attribution, filter explanations, or request history when the engine has no data.
+- Added confirmed, session-only troubleshooting changes for scripts, cosmetic filtering, remote fonts, and large media. The assistant records the prior switch values and offers a confirmed undo that leaves separately changed settings alone.
+- Added a compact Site help popup shortcut and tightened the default compact popup so its controls fit in one view without a visible scrollbar. The assistant follows the saved theme, density, and animation preferences.
+- In Brave, verified the assistant opened for the current Google tab, displayed real counters and active settings, and honestly showed empty states for unavailable dynamic rules and short-lived request URLs. Applied and undid a cosmetic-filtering session change; the setting returned to Off and permanent rules stayed unchanged.
+- Chromium MV2 build, targeted ESLint, JavaScript syntax, locale JSON, and whitespace checks passed.
+
 ## Phase 6 protection profiles and settings — 2026-12-25
 
 - Added Balanced, Strict, and Minimal presets based on the available upstream filter-list metadata, plus a Custom workflow for saving, updating, renaming, duplicating, and deleting local profile snapshots.
@@ -7,7 +16,7 @@
 - Added a separate persistent global filtering pause to the modern and classic popups. It pauses new Filterium filtering across websites, updates open toolbar indicators, and retains saved site exceptions; Chromium MV2 cannot have an extension disable itself through an extension API.
 - Fixed the modern per-site protection button to send the opposite trusted state, so pausing or resuming the current site changes the existing uBO trusted-site configuration.
 - Restyled the settings page with Filterium branding, theme-aware cards, clearer spacing and typography, responsive profile cards, and a change-review dialog while preserving the upstream settings controls.
-- Targeted JavaScript syntax checks, ESLint, locale JSON validation, whitespace checks, and the Chromium MV2 build passed. Live Brave verification remains blocked because Computer Use could not complete the extension-folder picker action.
+- Targeted JavaScript syntax checks, ESLint, locale JSON validation, whitespace checks, and the Chromium MV2 build passed. In Brave, verified global pause/resume and per-site pause/resume, including that the site control is disabled while global filtering is paused. Confirmed Balanced was active and inspected the Strict profile's 23-list preview and script-blocking warning; canceled the preview without applying the profile. Custom profile CRUD and restart persistence remain unverified live.
 
 ## Phase 5 logger customization — 2026-12-25
 

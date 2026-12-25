@@ -424,6 +424,27 @@ async function popupDataFromRequest(request) {
     return popupDataFromTabId(tabId, tabTitle);
 }
 
+const compatibilityOriginalSwitches = new Map();
+const compatibilityOriginalSwitchesLimit = 128;
+
+function compatibilitySwitchKey(tabId, hostname, name) {
+    return `${tabId} ${hostname} ${name}`;
+}
+
+function compatibilityDataFromTabId(tabId) {
+    if ( Number.isInteger(tabId) === false || tabId <= 0 ) { return; }
+    const pageStore = µb.pageStoreFromTabId(tabId);
+    if ( pageStore === null ) { return; }
+    const data = popupDataFromTabId(tabId, pageStore.title);
+    data.recentBlockedRequests = pageStore.getRecentBlockedRequests(20);
+    data.compatibilityRestore = [];
+    for ( const [ , details ] of compatibilityOriginalSwitches ) {
+        if ( details.tabId !== tabId || details.hostname !== pageStore.tabHostname ) { continue; }
+        data.compatibilityRestore.push({ name: details.name });
+    }
+    return data;
+}
+
 async function getElementCount(tabId, what) {
     const results = await vAPI.tabs.executeScript(tabId, {
         allFrames: true,
@@ -498,6 +519,111 @@ async function onMessage(request) {
 
     case 'getPopupData':
         return popupDataFromRequest(request);
+
+    case 'getCompatibilitySnapshot':
+        return compatibilityDataFromTabId(request.tabId);
+
+    case 'applyCompatibilityAction': {
+        const actions = {
+            'allow-scripts': { name: 'no-scripting', state: false },
+            'disable-cosmetic-filtering': {
+                name: 'no-cosmetic-filtering',
+                state: true,
+            },
+            'allow-remote-fonts': { name: 'no-remote-fonts', state: false },
+            'allow-large-media': { name: 'no-large-media', state: false },
+        };
+        const action = actions[request.action];
+        const pageStore = µb.pageStoreFromTabId(request.tabId);
+        if (
+            action === undefined ||
+            pageStore === null ||
+            request.hostname !== pageStore.tabHostname
+        ) {
+            return { unavailable: true };
+        }
+        if (
+            µb.userSettings.filteriumGlobalProtectionEnabled === false ||
+            pageStore.isTrusted()
+        ) {
+            return { protectionDisabled: true };
+        }
+
+        const switchSettings = {
+            'no-scripting': 'noScripting',
+            'no-cosmetic-filtering': 'noCosmeticFiltering',
+            'no-remote-fonts': 'noRemoteFonts',
+            'no-large-media': 'noLargeMedia',
+        };
+        const currentData = popupDataFromTabId(request.tabId, pageStore.title);
+        const currentState = currentData[switchSettings[action.name]] === true;
+        const key = compatibilitySwitchKey(
+            request.tabId,
+            pageStore.tabHostname,
+            action.name
+        );
+        const previous = compatibilityOriginalSwitches.get(key);
+        if ( previous === undefined ) {
+            if ( compatibilityOriginalSwitches.size >= compatibilityOriginalSwitchesLimit ) {
+                return { temporaryActionLimitReached: true };
+            }
+            compatibilityOriginalSwitches.set(key, {
+                tabId: request.tabId,
+                hostname: pageStore.tabHostname,
+                name: action.name,
+                originalState: currentState,
+                appliedState: action.state,
+            });
+        } else {
+            previous.appliedState = action.state;
+        }
+
+        // Compatibility changes are deliberately session-only. The user can
+        // make a lasting change through the existing rule controls instead.
+        µb.toggleHostnameSwitch({
+            name: action.name,
+            hostname: pageStore.tabHostname,
+            state: action.state,
+            deep: false,
+            persist: false,
+            tabId: request.tabId,
+        });
+        return compatibilityDataFromTabId(request.tabId);
+    }
+
+    case 'restoreCompatibilityActions': {
+        const pageStore = µb.pageStoreFromTabId(request.tabId);
+        if (
+            pageStore === null ||
+            request.hostname !== pageStore.tabHostname ||
+            µb.userSettings.filteriumGlobalProtectionEnabled === false ||
+            pageStore.isTrusted()
+        ) {
+            return { unavailable: true };
+        }
+        const switchSettings = {
+            'no-scripting': 'noScripting',
+            'no-cosmetic-filtering': 'noCosmeticFiltering',
+            'no-remote-fonts': 'noRemoteFonts',
+            'no-large-media': 'noLargeMedia',
+        };
+        const currentData = popupDataFromTabId(request.tabId, pageStore.title);
+        for ( const [ key, details ] of compatibilityOriginalSwitches ) {
+            if ( details.tabId !== request.tabId || details.hostname !== pageStore.tabHostname ) { continue; }
+            if ( currentData[switchSettings[details.name]] === details.appliedState ) {
+                µb.toggleHostnameSwitch({
+                    name: details.name,
+                    hostname: pageStore.tabHostname,
+                    state: details.originalState,
+                    deep: false,
+                    persist: false,
+                    tabId: request.tabId,
+                });
+            }
+            compatibilityOriginalSwitches.delete(key);
+        }
+        return compatibilityDataFromTabId(request.tabId);
+    }
 
     case 'dismissUnprocessedRequest': {
         const pageStore = µb.pageStoreFromTabId(request.tabId);

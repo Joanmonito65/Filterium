@@ -226,6 +226,14 @@
     "message": "Use subtle popup animations",
     "description": "Enable or disable optional Filterium popup transitions"
   },
+  "filteriumCompatibilityTitle": {
+    "message": "Website compatibility assistant",
+    "description": "Accessible title for Filterium's troubleshooting tool"
+  },
+  "filteriumCompatibilityShort": {
+    "message": "Site help",
+    "description": "Compact popup link to the compatibility assistant"
+  },
   "filteriumAppearanceNote": {
     "message": "Appearance preferences change only the interface. They do not change filtering or protection.",
     "description": "Clarifies that visual preferences do not affect filtering behavior"

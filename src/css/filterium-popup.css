@@ -181,22 +181,28 @@ h1, h2, p { margin: 0; }
 .lifetime-row strong { color: var(--f-ink); font-weight: 650; }
 .separator { margin: 0 5px; }
 
-.quick-links { gap: 7px; margin-top: 9px; }
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 9px;
+}
 .quick-link {
-    flex: 1;
     min-width: 0;
-    gap: 8px;
-    padding: 8px;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 5px;
     border: 1px solid var(--f-border);
     border-radius: 13px;
     background: var(--f-surface);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 650;
+    white-space: nowrap;
     transition: border-color .16s ease, transform .16s ease;
 }
 .quick-link:hover { border-color: var(--f-accent); transform: translateY(-1px); }
-.quick-icon { display: grid; flex: 0 0 24px; width: 24px; height: 24px; place-items: center; border-radius: 8px; background: var(--f-accent-soft); color: var(--f-accent-strong); }
-.quick-icon svg { width: 17px; height: 17px; }
+.quick-icon { display: grid; flex: 0 0 21px; width: 21px; height: 21px; place-items: center; border-radius: 7px; background: var(--f-accent-soft); color: var(--f-accent-strong); }
+.quick-icon svg { width: 15px; height: 15px; }
 .popup-footer { justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--f-muted); font-size: 10px; }
 .popup-footer button, .load-error button { padding: 5px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--f-accent-strong); cursor: pointer; font-size: 11px; font-weight: 700; }
 .popup-footer button:hover, .load-error button:hover { background: var(--f-accent-soft); }
@@ -234,6 +240,21 @@ h1, h2, p { margin: 0; }
 :root.dark .launch-warning { border-color: #9e7e2d; background: #3a2f19; color: #ffe7a1; }
 :root.dark .warning-reload, :root.dark .warning-dismiss { border-color: #9e7e2d; background: #4b3c1c; color: #ffe7a1; }
 :root.dark .warning-reload:hover, :root.dark .warning-dismiss:hover { background: #5a481f; }
+
+/* Compact mode keeps the full default popup visible without a scrollbar. */
+:root[data-filterium-density="compact"] body { scrollbar-width: none; }
+:root[data-filterium-density="compact"] body::-webkit-scrollbar { display: none; width: 0; }
+:root[data-filterium-density="compact"] .popup-shell { padding: 9px 12px; }
+:root[data-filterium-density="compact"] .topbar { margin-bottom: 7px; }
+:root[data-filterium-density="compact"] .site-card { padding: 10px; }
+:root[data-filterium-density="compact"] .protection-row { margin-top: 8px; padding-top: 7px; }
+:root[data-filterium-density="compact"] .global-protection-row { margin-top: 7px; padding-top: 6px; }
+:root[data-filterium-density="compact"] .activity-card { margin-top: 7px; padding: 9px 10px 8px; }
+:root[data-filterium-density="compact"] .rate-track { margin: 6px 0 7px; }
+:root[data-filterium-density="compact"] .count-tile { padding: 6px 7px; }
+:root[data-filterium-density="compact"] .lifetime-row { margin-top: 7px; padding-top: 6px; }
+:root[data-filterium-density="compact"] .quick-links { margin-top: 7px; }
+:root[data-filterium-density="compact"] .popup-footer { margin-top: 6px; }
 
 :root[data-filterium-density="standard"] .popup-shell { padding: 15px 16px; }
 :root[data-filterium-density="standard"] .topbar { margin-bottom: 12px; }

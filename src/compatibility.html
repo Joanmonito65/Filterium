@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Filterium — Website compatibility</title>
+<link rel="stylesheet" href="css/themes/default.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/filterium-compatibility.css">
+<link rel="icon" type="image/png" href="img/filterium_64.png">
+</head>
+<body>
+<header class="assistant-header">
+    <a class="assistant-brand" href="dashboard.html#settings.html" aria-label="Filterium settings">
+        <span class="assistant-mark" aria-hidden="true">F</span>
+        <span><small>FILTERIUM TOOL</small><strong>Website compatibility</strong></span>
+    </a>
+    <nav aria-label="Related tools">
+        <a href="logger-ui.html#_" target="FilteriumLogger">Open logger</a>
+        <a href="dashboard.html#dyna-rules.html" target="FilteriumDashboard">Advanced rules</a>
+        <a href="dashboard.html#settings.html" target="FilteriumDashboard">Settings</a>
+    </nav>
+</header>
+
+<main class="assistant-main">
+    <section class="assistant-intro">
+        <div>
+            <p class="assistant-eyebrow">LOCAL TROUBLESHOOTING</p>
+            <h1>Understand what may be affecting this website</h1>
+            <p class="assistant-lede">Filterium uses the current page’s live counters, active site switches, available dynamic rules, and short-lived blocked-request cache. It only explains a filter rule when the engine provides one.</p>
+        </div>
+        <div id="site-status" class="site-status" role="status" aria-live="polite">Loading current site…</div>
+    </section>
+
+    <section class="assistant-grid" aria-label="Compatibility information">
+        <article class="assistant-card site-summary">
+            <div class="card-heading"><div><p class="assistant-eyebrow">CURRENT SITE</p><h2 id="site-host">—</h2></div><span id="site-protection" class="status-pill">—</span></div>
+            <p id="site-url" class="site-url">—</p>
+            <div class="summary-counts">
+                <div><strong id="blocked-count">—</strong><span>Blocked</span></div>
+                <div><strong id="allowed-count">—</strong><span>Allowed</span></div>
+                <div><strong id="blocking-rate">—</strong><span>Blocking rate</span></div>
+            </div>
+            <p class="formula-note">Blocking rate = blocked ÷ (blocked + allowed). Counts are from this page’s current uBO page store.</p>
+        </article>
+
+        <article class="assistant-card settings-card">
+            <div class="card-heading"><div><p class="assistant-eyebrow">ACTIVE SITE CONTROLS</p><h2>Filtering settings</h2></div></div>
+            <ul id="site-settings" class="settings-list"><li>Loading settings…</li></ul>
+            <p class="muted-note">These states come from Filterium’s live uBO popup data. “On” means the corresponding restriction is active for this site.</p>
+        </article>
+
+        <article class="assistant-card rules-card">
+            <div class="card-heading"><div><p class="assistant-eyebrow">RULE MATRIX</p><h2>Dynamic rules for this page</h2></div></div>
+            <p class="muted-note">Only matching dynamic firewall cells returned by uBO are shown. This does not identify the source list for static filters.</p>
+            <ul id="dynamic-rules" class="rule-list"><li>Loading rules…</li></ul>
+        </article>
+
+        <article class="assistant-card requests-card">
+            <div class="card-heading"><div><p class="assistant-eyebrow">SHORT-LIVED ENGINE CACHE</p><h2>Recent blocked requests</h2></div><a class="text-link" href="logger-ui.html#_" target="FilteriumLogger">Open logger</a></div>
+            <p class="muted-note">The request cache expires quickly. When a rule was not recorded, Filterium leaves its explanation blank instead of guessing.</p>
+            <ul id="blocked-requests" class="request-list"><li>Loading requests…</li></ul>
+        </article>
+
+        <article class="assistant-card suggestions-card">
+            <div class="card-heading"><div><p class="assistant-eyebrow">REVERSIBLE OPTIONS</p><h2>Try a temporary adjustment</h2></div></div>
+            <p class="muted-note">Every change requires confirmation, affects this hostname for the current browser session, and is not saved to your permanent rules. Reload the page if a site needs to retry a request.</p>
+            <div id="suggestions" class="suggestions-list"><p>Loading available adjustments…</p></div>
+            <p id="assistant-feedback" class="assistant-feedback" role="status" aria-live="polite"></p>
+        </article>
+    </section>
+
+    <section id="load-error" class="assistant-error" role="alert" hidden>
+        <strong>Site data is unavailable.</strong>
+        <span>Open the assistant from the Filterium popup on a normal website, then try again.</span>
+        <button id="retry" type="button">Retry</button>
+    </section>
+</main>
+
+<section id="confirm-dialog" class="confirm-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-copy" hidden>
+    <div class="confirm-card">
+        <p class="assistant-eyebrow">CONFIRM TEMPORARY CHANGE</p>
+        <h2 id="confirm-title">Change a site control?</h2>
+        <p id="confirm-copy"></p>
+        <p class="confirm-scope">This is a temporary session change for <strong id="confirm-host"></strong>. It will not edit your permanent rules or whitelist.</p>
+        <div class="confirm-actions"><button id="cancel-change" class="secondary-button" type="button">Cancel</button><button id="apply-change" class="primary-button" type="button">Apply temporary change</button></div>
+    </div>
+</section>
+
+<script src="js/vapi.js"></script>
+<script src="js/vapi-common.js"></script>
+<script src="js/vapi-client.js"></script>
+<script src="js/theme.js" type="module"></script>
+<script src="js/i18n.js" type="module"></script>
+<script src="js/filterium-compatibility.js" type="module"></script>
+</body>
+</html>

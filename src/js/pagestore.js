@@ -411,6 +411,38 @@ const PageStore = class {
         return this.hostnameDetailsMap;
     }
 
+    // Return only the short-lived blocked-request data already kept for this
+    // page. Filter explanations are included only when the filtering engine
+    // cached the original logger data; callers must not infer a rule otherwise.
+    getRecentBlockedRequests(limit = 20) {
+        const hostname = this.tabHostname;
+        const out = [];
+        const cache = this.netFilteringCache;
+
+        for ( const [ key, blockedAt ] of cache.blocked ) {
+            const hostEnd = key.indexOf(' ');
+            if ( hostEnd === -1 || key.slice(0, hostEnd) !== hostname ) { continue; }
+
+            const request = key.slice(hostEnd + 1);
+            const typeEnd = request.indexOf(' ');
+            if ( typeEnd === -1 ) { continue; }
+
+            const type = request.slice(0, typeEnd);
+            const url = request.slice(typeEnd + 1);
+            const logData = cache.results.get(key)?.logData;
+            const records = Array.isArray(logData) ? logData : [ logData ];
+            const filterRules = records
+                .map(record => record?.raw)
+                .filter(raw => typeof raw === 'string' && raw !== '')
+                .slice(0, 4);
+
+            out.push({ type, url, blockedAt, filterRules });
+        }
+
+        out.sort((a, b) => b.blockedAt - a.blockedAt);
+        return out.slice(0, Math.max(0, limit));
+    }
+
     injectLargeMediaElementScriptlet() {
         vAPI.tabs.executeScript(this.tabId, {
             file: '/js/scriptlets/load-large-media-interactive.js',

@@ -17,6 +17,11 @@ function pageCounts(data) {
 
 function render(data) {
     popupData = data;
+    const assistantLink = qs('#compatibility-assistant');
+    const tabId = Number(data.tabId);
+    assistantLink.href = Number.isInteger(tabId) && tabId > 0
+        ? `compatibility.html?tabId=${encodeURIComponent(tabId)}`
+        : 'compatibility.html';
     qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
     const density = [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
         ? data.filteriumDensity

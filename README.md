@@ -28,6 +28,10 @@ The modern popup uses uBlock Origin's existing system, light, dark, and custom a
 
 The filter list dashboard keeps uBlock Origin's subscription controls, custom list URL support, updates, and Apply workflow. Filterium adds category navigation, source and cache details, a staged restore-to-defaults action, and an on-demand exact-line comparison for enabled lists already cached locally. Filterium also catalogs Stevo's AI Blocklist as an optional disabled list. Its description, MIT license, source, and trusted-filter caveat are shown in list details. The overlap comparison uses uBO's parser and only counts identical trimmed parsed rule lines; it does not determine semantic coverage or conflicts, and it does not download list data. See [FILTERIUM_FILTER_LISTS.md](FILTERIUM_FILTER_LISTS.md) for the source record and comparison limits. No additional third-party lists are enabled automatically.
 
+## Website compatibility assistant
+
+The local compatibility assistant is available from the modern popup. It shows real current-page counts, active site switches, matching dynamic firewall cells, and blocked requests only while uBO's short-lived cache has them. It displays an exact filter rule only when the engine supplied one and does not guess filter-list attribution. Troubleshooting changes require confirmation, apply to the current hostname for the browser session, and have a matching undo action. They do not edit permanent rules or the trusted-sites list.
+
 ## Logger customization
 
 The logger retains uBlock Origin's filtering expression, request details, filter-list lookup, DOM inspector, and export controls. Filterium adds saved domain, request-type, and decision filters; sorting and grouping by domain; copying the selected request's available details; and settings for all visible columns, row density, text size, hover motion, and decision colors. Logger preferences are stored locally in the browser and do not modify filtering rules. The current specifications are saved as the [initial project brief](project-specifications/initial-modernization-project.md) and [Filterium master specification](project-specifications/filterium-master-project.md).
