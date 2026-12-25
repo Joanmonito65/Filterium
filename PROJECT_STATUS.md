@@ -8,6 +8,8 @@
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
 <!-- END FILTERIUM UPSTREAM BASELINE -->
 - Current development branch: `filterium/stable`.
+- Public fork: [Joanmonito65/Filterium](https://github.com/Joanmonito65/Filterium), with `main` as the stable default branch.
+- Stable updater: `tools/Update-Filterium.ps1`; it was run successfully against the current official release and pushed to the fork.
 - Upstream details: see [UPSTREAM.md](UPSTREAM.md).
 
 ## Phase progress
@@ -32,6 +34,7 @@
 ## Known issues and next tasks
 
 - Verify selection persistence across a full browser restart; switching and popup re-opening were confirmed in the current Brave session.
+- Test the updater's merge path when a later stable upstream release is available; the no-change stable check, build, lint, ZIP creation, and GitHub push were exercised.
 - `npm test` at the repository root is not a usable test suite; targeted syntax/lint checks and the Chromium build are used until a project test harness is established.
 - The previous phase build was based on a development revision. The current build uses stable 1.78.2.
 - The local signing key is intentionally kept outside this repository.

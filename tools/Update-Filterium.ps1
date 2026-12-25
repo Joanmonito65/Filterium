@@ -110,8 +110,8 @@ function Add-ChangelogEntry {
 
 try {
     $branch = (Invoke-Git @('branch', '--show-current') | Select-Object -First 1).Trim()
-    if ($branch -ne 'filterium/stable') {
-        throw "Current branch is '$branch'; switch to filterium/stable before updating."
+    if ($branch -notin @('filterium/stable', 'main')) {
+        throw "Current branch is '$branch'; switch to filterium/stable or main before updating."
     }
 
     $dirty = Invoke-Git @('status', '--porcelain', '--untracked-files=all')

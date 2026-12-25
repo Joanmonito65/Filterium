@@ -8,6 +8,7 @@
 - Added Filterium extension icons, locale branding, and visible fork attribution.
 - Recorded the exact upstream commit and project status in `UPSTREAM.md` and `PROJECT_STATUS.md`.
 - Verified both popup switch directions in Brave on the stable build and corrected duplicated interface selector labels.
+- Created the public Filterium fork on GitHub, set the stable `main` branch as default, and added a guarded PowerShell stable-release updater.
 
 ----------
 
