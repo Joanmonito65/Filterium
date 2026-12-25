@@ -5,6 +5,7 @@ $UpstreamUrlPattern = '^(https://github\.com/gorhill/uBlock(?:\.git)?|git@github
 $ApiUrl = 'https://api.github.com/repos/gorhill/uBlock/releases/latest'
 $BuildPath = Join-Path $RepoRoot 'dist\build\uBlock0.chromium'
 $OutputPath = Join-Path $RepoRoot '..\..\outputs\Filterium-Phase-2-Chromium-MV2.zip'
+$RemoteBranch = 'main'
 $MergeStarted = $false
 Set-Location -LiteralPath $RepoRoot
 
@@ -211,8 +212,8 @@ try {
         $MergeStarted = $false
     }
 
-    Invoke-Git @('push', 'origin', $branch) | Out-Null
-    Write-Host "Pushed branch $branch to the Filterium GitHub remote."
+    Invoke-Git @('push', 'origin', "${branch}:$RemoteBranch") | Out-Null
+    Write-Host "Pushed branch $branch to origin/$RemoteBranch."
     Write-Host 'Update finished successfully.'
 }
 catch {
