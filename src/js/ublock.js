@@ -121,6 +121,11 @@ import µb from './background.js';
         break;
     case 'filteriumGlobalProtectionEnabled':
         filteringBehaviorChanged();
+        vAPI.tabs.query({ discarded: false }).then(tabs => {
+            for ( const tab of tabs ) {
+                this.updateToolbarIcon(tab.id, 0b111);
+            }
+        }).catch(( ) => {});
         break;
     case 'collapseBlocked':
         if ( value === false ) {

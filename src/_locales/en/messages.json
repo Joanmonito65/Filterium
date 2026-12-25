@@ -36,7 +36,7 @@
     "description": "Current global protection state in the popup"
   },
   "filteriumProtectionPausedGloballyDescription": {
-    "message": "Filtering is paused on all websites. Turn global protection on to use the site control.",
+    "message": "Filtering is paused on all websites. Open pages may need reloading to clear changes already applied. Turn global protection on to use the site control.",
     "description": "Explains the global pause state"
   },
   "filteriumGlobalProtectionRequired": {
