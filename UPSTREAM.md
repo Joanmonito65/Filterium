@@ -30,7 +30,7 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added Filterium branding, toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
-These changes are separated from upstream history in the `filterium/stable` branch. The checkpoint branch `filterium/phase-2-beta-checkpoint` preserves the earlier implementation before the stable-baseline correction.
+These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.
 
 ## Deliberately not incorporated
 

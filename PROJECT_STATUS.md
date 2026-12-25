@@ -9,6 +9,7 @@
 <!-- END FILTERIUM UPSTREAM BASELINE -->
 - Current development branch: `filterium/stable`.
 - Public fork: [Joanmonito65/Filterium](https://github.com/Joanmonito65/Filterium), with `main` as the stable default branch.
+- Historical checkpoint: [filterium/phase-2-beta-checkpoint](https://github.com/Joanmonito65/Filterium/tree/filterium/phase-2-beta-checkpoint), retained for recovery and excluded from the default build baseline.
 - Stable updater: `tools/Update-Filterium.ps1`; it was run successfully against the current official release and pushed to the fork.
 - Upstream details: see [UPSTREAM.md](UPSTREAM.md).
 
