@@ -19,3 +19,7 @@ For local testing, open Chromium's extensions page, enable Developer mode, choos
 The popup adds no telemetry or analytics. Filter-list updates continue to use their configured source URLs. Request counts, user rules, and settings use browser storage. The upstream cloud-storage control is still present and disabled by default in this phase; removing that path is part of the privacy phase.
 
 Filterium targets Chromium Manifest V2 and preserves the upstream MV2 filtering engine.
+
+## Appearance
+
+The modern popup uses uBlock Origin's existing system, light, dark, and custom accent settings. Filterium adds compact, standard, and comfortable density choices plus an optional motion toggle. Compact is the default and is designed to fit popup controls in one view. Appearance preferences do not change filtering or protection.

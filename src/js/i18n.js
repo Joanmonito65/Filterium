@@ -192,6 +192,9 @@ if ( isBackgroundProcess !== true ) {
 
         for ( const elem of root.querySelectorAll('[data-i18n]') ) {
             let text = i18n$(elem.getAttribute('data-i18n'));
+            if ( text === '' ) {
+                text = elem.getAttribute('data-i18n-fallback') || '';
+            }
             if ( !text ) { continue; }
             if ( text.indexOf('{{') === -1 ) {
                 safeTextToDOM(text, elem);
@@ -243,7 +246,8 @@ if ( isBackgroundProcess !== true ) {
         }
 
         for ( const elem of root.querySelectorAll('[data-i18n-title]') ) {
-            const text = i18n$(elem.getAttribute('data-i18n-title'));
+            const text = i18n$(elem.getAttribute('data-i18n-title')) ||
+                elem.getAttribute('data-i18n-title-fallback') || '';
             if ( !text ) { continue; }
             elem.setAttribute('title', expandHtmlEntities(text));
         }

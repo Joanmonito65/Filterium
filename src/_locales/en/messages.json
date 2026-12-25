@@ -111,6 +111,42 @@
     "message": "Classic",
     "description": "Original uBlock Origin popup interface retained by Filterium"
   },
+  "filteriumDensityLabel": {
+    "message": "Popup density",
+    "description": "Appearance setting for spacing in the modern popup"
+  },
+  "filteriumDensityCompact": {
+    "message": "Compact",
+    "description": "Compact spacing in the modern popup"
+  },
+  "filteriumDensityStandard": {
+    "message": "Standard",
+    "description": "Standard spacing in the modern popup"
+  },
+  "filteriumDensityComfortable": {
+    "message": "Comfortable",
+    "description": "Comfortable spacing in the modern popup"
+  },
+  "filteriumThemeSystem": {
+    "message": "System",
+    "description": "Use the browser or operating system color scheme"
+  },
+  "filteriumThemeLight": {
+    "message": "Light",
+    "description": "Light color theme"
+  },
+  "filteriumThemeDark": {
+    "message": "Dark",
+    "description": "Dark color theme"
+  },
+  "filteriumAnimationsLabel": {
+    "message": "Use subtle popup animations",
+    "description": "Enable or disable optional Filterium popup transitions"
+  },
+  "filteriumAppearanceNote": {
+    "message": "Appearance preferences change only the interface. They do not change filtering or protection.",
+    "description": "Clarifies that visual preferences do not affect filtering behavior"
+  },
   "dashboardName": {
     "message": "Filterium — Dashboard",
     "description": "English: uBlock₀ — Dashboard"

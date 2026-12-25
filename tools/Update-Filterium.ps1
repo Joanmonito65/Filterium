@@ -4,7 +4,7 @@ $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $UpstreamUrlPattern = '^(https://github\.com/gorhill/uBlock(?:\.git)?|git@github\.com:gorhill/uBlock\.git)$'
 $ApiUrl = 'https://api.github.com/repos/gorhill/uBlock/releases/latest'
 $BuildPath = Join-Path $RepoRoot 'dist\build\uBlock0.chromium'
-$OutputPath = Join-Path $RepoRoot '..\..\outputs\Filterium-Phase-2-Chromium-MV2.zip'
+$OutputPath = Join-Path $RepoRoot '..\..\outputs\Filterium-Chromium-MV2.zip'
 $RemoteBranch = 'main'
 $MergeStarted = $false
 Set-Location -LiteralPath $RepoRoot
@@ -101,7 +101,7 @@ function Add-ChangelogEntry {
 - Merged the official stable uBlock Origin release tag ``$Tag`` (commit ``$Commit``).
 - Confirmed the source remains a full Chromium Manifest V2 build.
 - Updated ``UPSTREAM.md`` with the stable tag, commit, release date, and synchronization date.
-- Rebuilt and packaged the Chromium extension as ``Filterium-Phase-2-Chromium-MV2.zip``.
+- Rebuilt and packaged the current Chromium extension as ``Filterium-Chromium-MV2.zip``.
 
 "@
     $updated = $header + $entry + $contents.Substring($header.Length).TrimStart("`r", "`n")

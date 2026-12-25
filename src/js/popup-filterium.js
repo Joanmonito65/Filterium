@@ -2,6 +2,7 @@ import { i18n$ } from './i18n.js';
 
 const qs = selector => document.querySelector(selector);
 const formatNumber = value => Math.max(0, Number(value) || 0).toLocaleString();
+const message = (key, fallback) => i18n$(key) || fallback;
 const protectionButton = qs('#protection-toggle');
 let popupData;
 
@@ -15,10 +16,17 @@ function pageCounts(data) {
 
 function render(data) {
     popupData = data;
+    const density = [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
+        ? data.filteriumDensity
+        : 'compact';
+    document.documentElement.dataset.filteriumDensity = density;
+    document.documentElement.dataset.filteriumAnimations = data.filteriumAnimations === false
+        ? 'false'
+        : 'true';
     const pageURL = data.rawURL || data.pageURL || '';
     const isWebPage = /^https?:\/\//i.test(pageURL);
     const host = data.pageHostname || '';
-    const domain = data.pageDomain || host || i18n$('filteriumCurrentSite');
+    const domain = data.pageDomain || host || message('filteriumCurrentSite', 'Current website');
     const protectedSite = data.isTrustedSite !== true;
     const canToggle = isWebPage && data.pageStoreAvailable === true;
 
@@ -26,20 +34,29 @@ function render(data) {
     qs('#site-host').textContent = host && host !== domain ? host : (data.tabTitle || ' ');
     qs('#protection-status').textContent = isWebPage
         ? canToggle
-            ? i18n$(protectedSite ? 'filteriumProtectionOn' : 'filteriumProtectionPaused')
-            : i18n$('filteriumWaitingForSite')
-        : i18n$('filteriumUnavailableSite');
+            ? message(
+                protectedSite ? 'filteriumProtectionOn' : 'filteriumProtectionPaused',
+                protectedSite ? 'Protection on' : 'Protection paused'
+            )
+            : message('filteriumWaitingForSite', 'Waiting for site protection data…')
+        : message('filteriumUnavailableSite', 'This browser page cannot be filtered.');
     qs('#protection-description').textContent = isWebPage && canToggle
-        ? i18n$(protectedSite ? 'filteriumProtectionOnDescription' : 'filteriumProtectionPausedDescription')
+        ? message(
+            protectedSite ? 'filteriumProtectionOnDescription' : 'filteriumProtectionPausedDescription',
+            protectedSite
+                ? 'Requests on this website are checked by your active rules.'
+                : 'Filtering is paused for this website. Other sites are unchanged.'
+        )
         : '';
 
     const dot = qs('#status-dot');
     dot.classList.toggle('paused', !protectedSite || !canToggle);
     protectionButton.disabled = !canToggle;
     protectionButton.setAttribute('aria-pressed', String(protectedSite));
-    protectionButton.setAttribute('aria-label', i18n$(protectedSite
-        ? 'filteriumTurnOffProtection'
-        : 'filteriumTurnOnProtection'));
+    protectionButton.setAttribute('aria-label', message(
+        protectedSite ? 'filteriumTurnOffProtection' : 'filteriumTurnOnProtection',
+        protectedSite ? 'Pause protection on this site' : 'Turn protection on for this site'
+    ));
 
     const current = pageCounts(data);
     const total = current.blocked + current.allowed;
@@ -50,8 +67,8 @@ function render(data) {
     qs('#no-requests').hidden = total !== 0 || data.pageStoreAvailable !== true;
     qs('.rate-track').setAttribute('aria-valuenow', String(rate ?? 0));
     qs('.rate-track').setAttribute('aria-valuetext', rate === null
-        ? i18n$('filteriumNoRequests')
-        : `${rate}% ${i18n$('filteriumBlockingRate')}`);
+        ? message('filteriumNoRequests', 'No requests counted for this page yet.')
+        : `${rate}% ${message('filteriumBlockingRate', 'Blocking rate')}`);
     qs('#rate-bar').style.width = `${rate ?? 0}%`;
 
     qs('#total-blocked').textContent = formatNumber(data.globalBlockedRequestCount);

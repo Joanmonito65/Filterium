@@ -336,6 +336,8 @@ function popupDataFromTabId(tabId, tabTitle) {
         pageStoreAvailable: false,
         popupPanelSections: µbus.popupPanelSections,
         popupInterface: µbus.popupInterface,
+        filteriumDensity: µbus.filteriumDensity,
+        filteriumAnimations: µbus.filteriumAnimations,
         popupPanelDisabledSections: µbhs.popupPanelDisabledSections,
         popupPanelLockedSections: µbhs.popupPanelLockedSections,
         popupPanelHeightMode: µbhs.popupPanelHeightMode,

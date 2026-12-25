@@ -1,5 +1,15 @@
 # Filterium changes
 
+## Phase 3 appearance customization — 2026-12-25
+
+- Added persistent compact, standard, and comfortable density settings for the modern popup; compact is the default.
+- Added a saved option to turn subtle popup animations off.
+- Organized the appearance controls and clarified that visual preferences do not affect filtering or protection.
+- Added a fallback path so Filterium labels and status text remain readable in locale packs without Filterium translations.
+- Kept uBlock Origin's existing system, light, dark, and custom accent settings as the theme source.
+- Tightened default popup spacing with the goal of fitting site protection, page counts, shortcuts, and interface switching in one view.
+- Built the Chromium MV2 extension and passed targeted lint, JavaScript syntax, locale JSON, and whitespace checks. Brave's UI capture failed during the visual check, so popup fit and settings persistence remain unverified.
+
 ## Stable base and Phase 2 popup — 2026-12-25
 
 - Rebased the Filterium-specific Phase 2 changes onto the verified stable upstream tag 1.78.2.

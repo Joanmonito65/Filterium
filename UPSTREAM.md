@@ -28,6 +28,8 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Kept the original popup available as the classic interface.
 - Displayed per-page blocked and allowed counts, global counts, and the blocking rate calculated from the real per-page counts.
 - Added Filterium branding, toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation.
+- Added Filterium appearance preferences for popup density and optional motion, using the existing uBO theme and accent configuration without changing filtering behavior.
+- Added an English fallback for Filterium interface strings in locale packs that do not yet include Filterium translations.
 - Updated the Chromium build metadata step so development builds retain the product name `Filterium`.
 
 These changes are separated from upstream history in the `filterium/stable` branch. The `filterium/phase-2-beta-checkpoint` branch preserves the earlier beta-based snapshot for history and recovery; it is a non-default checkpoint, not the active Filterium baseline.
