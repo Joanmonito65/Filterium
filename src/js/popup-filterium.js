@@ -22,6 +22,10 @@ function render(data) {
     assistantLink.href = Number.isInteger(tabId) && tabId > 0
         ? `compatibility.html?tabId=${encodeURIComponent(tabId)}`
         : 'compatibility.html';
+    const statisticsLink = qs('#statistics-link');
+    statisticsLink.href = Number.isInteger(tabId) && tabId > 0
+        ? `statistics.html?tabId=${encodeURIComponent(tabId)}`
+        : 'statistics.html';
     qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
     const density = [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
         ? data.filteriumDensity

@@ -1,5 +1,14 @@
 # Filterium changes
 
+## Phase 10 statistics dashboard and version convention — 2026-12-26
+
+- Established the canonical Filterium release label `1.0.0x1.78.2` in `VERSIONING.md` and the README's Versioning System section. Added build inputs for the Filterium version, optional stage, and Chromium packaging revision.
+- The Chromium build now emits the full label in `manifest.version_name`, while the required numeric `manifest.version` remains suitable for browser install and update ordering. Internal upstream compatibility checks continue to use the verified uBlock Origin base version.
+- Added a statistics dashboard with real cumulative request counts, optional current-tab counts opened from the modern popup, blocking rates, active filter counts, cache/update status, and last successful update time from the existing uBO interfaces.
+- Explicitly reported that historical request timeseries are not stored; no history collection, telemetry, or background polling was added.
+- In Brave, verified the extension details and About page display `1.0.0x1.78.2`; About shows the Filterium source repository and the upstream credit. The Statistics shortcut passed the active Google tab ID and showed its real counts. Confirmed cumulative and filter-list data, and confirmed browser-internal pages display site counts as unavailable.
+- Targeted ESLint, JavaScript syntax, locale JSON, Chromium MV2 build, canonical text equality, ZIP contents, and CRX v3 header checks passed. The ZIP and locally signed CRX are available under `dist/build/`; the CRX is not an official store signature.
+
 ## Phase 9 configuration backup and per-page design — 2026-12-26
 
 - Added category-selected configuration export for general settings and appearance, filter-list selections, My filters, dynamic and URL rules, trusted sites, and advanced settings. Selecting every category produces the existing uBlock-compatible backup shape; selected exports use a versioned Filterium wrapper.

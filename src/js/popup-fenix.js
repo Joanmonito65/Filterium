@@ -807,7 +807,7 @@ let renderOnce = function() {
         }
     }
 
-    dom.text('#version', popupData.appVersion);
+    dom.text('#version', popupData.appVersionName || popupData.appVersion);
 
     setSections(computedSections());
 

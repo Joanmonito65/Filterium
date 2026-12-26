@@ -14,6 +14,12 @@
 - Chromium manifest: Manifest V2, background page `background.html`, minimum Chromium 119.
 <!-- END FILTERIUM UPSTREAM BASELINE -->
 
+## Current Filterium release
+
+- Filterium version: `1.0.0x1.78.2`.
+- Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
+- The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
+
 At the time of this baseline correction, the official release page listed 1.78.2 as the latest stable release and marked 1.78.3b1 as a pre-release. The checkout before correction was at `c368c595c57f6de1ac6b80fbd664470d3357a075`, described locally as `1.78.3b0-5`; it was a development build, not a stable release. Filterium changes were saved on a checkpoint branch and applied to this stable tag with a three-way patch. The patch applied without conflicts.
 
 ## Upstream functionality incorporated

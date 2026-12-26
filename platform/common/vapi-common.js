@@ -170,7 +170,10 @@ vAPI.webextFlavor = {
     // Whether this is a dev build.
     const manifest = browser.runtime.getManifest();
     const version = manifest.version_name || manifest.version;
-    if ( /^\d+\.\d+\.\d+\D/.test(version) ) {
+    const isFilteriumPrerelease = /^\d+\.\d+\.\d+[abp]x/.test(version);
+    const isUpstreamDevBuild = version.includes('x') === false &&
+        /^\d+\.\d+\.\d+\D/.test(version);
+    if ( isFilteriumPrerelease || isUpstreamDevBuild ) {
         soup.add('devbuild');
     }
 

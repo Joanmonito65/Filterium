@@ -2,6 +2,37 @@
 
 Filterium is an independent Chromium extension fork of uBlock Origin. It retains the upstream Manifest V2 filtering engine and its rule formats while adding an independently branded interface. Filterium is not an official uBlock Origin release.
 
+> Developers and AI coding agents: consult [VERSIONING.md](VERSIONING.md) before changing, generating, displaying, or documenting any version number.
+
+## Versioning System
+
+Filterium uses its own versioning system that also identifies the upstream uBlock Origin version it is based on.
+
+Version format: 1.0.0x1.78.2
+
+The version consists of two parts:
+
+Filterium version (1.0.0):
+- First number: Major release number.
+- Second number: Smaller release number within that major release.
+- Third number: Bug-fix number or tiny feature number within that smaller release.
+Separator (x):
+- Separates the Filterium version from the upstream uBlock Origin version.
+Upstream version (1.78.2):
+- Identifies the uBlock Origin version that this Filterium version is forked from.
+Release stage identifiers:
+- a = Alpha version.
+- b = Beta version.
+- p = Pre-release version.
+- No letter = Stable release version.
+Examples:
+- 1.1.0ax1.78.2 = Alpha.
+- 1.1.0bx1.78.2 = Beta.
+- 1.1.0px1.78.2 = Pre-release.
+- 1.1.0x1.78.2 = Stable release.
+
+Chromium packaging note: Chromium requires the manifest `version` field to contain only numeric dotted components. The build writes the complete Filterium version to `version_name` and uses the numeric upstream version plus a packaging revision for Chromium update ordering. The packaging revision is maintained in `package.json` as `filteriumBuild`; increase it for another Filterium package based on the same upstream version. `package.json`'s `version` is the Filterium numeric version, `filteriumStage` is its optional stage letter, and `dist/version` is the verified upstream version. Do not edit the generated manifest by hand.
+
 ## Upstream credit
 
 The filtering engine and much of the extension architecture come from [uBlock Origin](https://github.com/gorhill/uBlock), created and maintained by Raymond Hill and its contributors. Filterium preserves the upstream copyright notices and is distributed under the GNU General Public License, version 3 or later. See [LICENSE.txt](LICENSE.txt).
@@ -31,6 +62,10 @@ The filter list dashboard keeps uBlock Origin's subscription controls, custom li
 ## Website compatibility assistant
 
 The local compatibility assistant is available from the modern popup. It shows real current-page counts, active site switches, matching dynamic firewall cells, and blocked requests only while uBO's short-lived cache has them. It displays an exact filter rule only when the engine supplied one and does not guess filter-list attribution. Troubleshooting changes require confirmation, apply to the current hostname for the browser session, and have a matching undo action. They do not edit permanent rules or the trusted-sites list.
+
+## Statistics
+
+The Filterium Statistics page uses uBlock Origin's real cumulative request counters, current-tab counters when opened from the popup, filter-engine counts, and filter-list cache/update metadata. Blocking rate is blocked requests divided by all counted blocked and allowed requests. The extension does not store a historical request time series, so the page reports that daily and weekly history is unavailable instead of drawing estimated history.
 
 ## Logger customization
 

@@ -52,7 +52,15 @@ if ( vAPI.canWASM === false ) {
 vAPI.app = {
     name: manifest.name.replace(/ dev\w+ build/, ''),
     version: (( ) => {
-        let version = manifest.version_name || manifest.version;
+        let version = manifest.version;
+        if ( typeof manifest.version_name === 'string' ) {
+            const separator = manifest.version_name.lastIndexOf('x');
+            if ( separator !== -1 ) {
+                version = manifest.version_name.slice(separator + 1);
+            } else {
+                version = manifest.version_name;
+            }
+        }
         const match = /(\d+\.\d+\.\d+)(?:\.(\d+))?/.exec(version);
         if ( match && match[2] ) {
             const v = parseInt(match[2], 10);
@@ -60,6 +68,7 @@ vAPI.app = {
         }
         return version;
     })(),
+    versionName: manifest.version_name || manifest.version,
 
     intFromVersion: function(s) {
         const parts = s.match(/(?:^|\.|b|rc)\d+/g);

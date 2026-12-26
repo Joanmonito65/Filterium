@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Filterium — Statistics</title>
+<link rel="stylesheet" href="css/themes/default.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/dashboard-common.css">
+<link rel="stylesheet" href="css/filterium-statistics.css">
+</head>
+<body>
+<main class="filterium-statistics body">
+    <header class="statistics-header">
+        <span class="statistics-mark" aria-hidden="true">F</span>
+        <div>
+            <p class="statistics-eyebrow">FILTERIUM · LOCAL DATA</p>
+            <h1 data-i18n="filteriumStatisticsTitle" data-i18n-fallback="Statistics">_</h1>
+            <p class="statistics-intro">Counts reported by the active uBlock Origin engine. No analytics or browsing history is collected.</p>
+        </div>
+    </header>
+
+    <section class="statistics-grid" aria-label="Request statistics">
+        <article class="statistics-card statistics-card-wide">
+            <div class="card-heading">
+                <div><p class="card-kicker">ALL SITES</p><h2>Since install</h2></div>
+                <span id="global-total" class="total-pill">— requests</span>
+            </div>
+            <div class="request-summary">
+                <div class="rate-ring" id="global-ring" role="img" aria-label="Blocking percentage unavailable">
+                    <div><strong id="global-rate">—</strong><span>blocked</span></div>
+                </div>
+                <div class="request-breakdown">
+                    <div class="metric-row"><span><i class="legend-dot blocked-dot"></i>Blocked</span><strong id="global-blocked">—</strong></div>
+                    <div class="metric-row"><span><i class="legend-dot allowed-dot"></i>Allowed</span><strong id="global-allowed">—</strong></div>
+                    <div class="share-track" role="progressbar" aria-label="Blocked requests as a share of counted requests" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="global-bar"></span></div>
+                    <p class="formula">Blocking rate = blocked ÷ (blocked + allowed)</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="statistics-card">
+            <div class="card-heading"><div><p class="card-kicker">ACTIVE TAB</p><h2 id="site-title">Current website</h2></div><span id="site-state" class="state-pill">Unavailable</span></div>
+            <div class="site-rate"><strong id="site-rate">—</strong><span>blocking rate</span></div>
+            <div class="site-metrics">
+                <div><span>Blocked</span><strong id="site-blocked">—</strong></div>
+                <div><span>Allowed</span><strong id="site-allowed">—</strong></div>
+            </div>
+            <p id="site-note" class="muted-note">Open Statistics from the popup to include its current website.</p>
+        </article>
+
+        <article class="statistics-card">
+            <div class="card-heading"><div><p class="card-kicker">FILTER ENGINE</p><h2>Filter list status</h2></div><span id="update-state" class="state-pill">Loading</span></div>
+            <div class="list-counts">
+                <div><span>Network filters</span><strong id="network-filter-count">—</strong></div>
+                <div><span>Cosmetic filters</span><strong id="cosmetic-filter-count">—</strong></div>
+                <div><span>Enabled lists</span><strong id="enabled-list-count">—</strong></div>
+                <div><span>Cached / missing / update due</span><strong id="cached-list-count">—</strong></div>
+            </div>
+            <p id="last-list-update" class="muted-note">Last successful list update: loading…</p>
+        </article>
+
+        <article class="statistics-card history-card">
+            <div class="card-heading"><div><p class="card-kicker">HISTORY</p><h2>Request history</h2></div><span class="state-pill state-muted">Not stored</span></div>
+            <p>Filterium does not store a historical request time series. The totals above are the real cumulative counters currently provided by uBlock Origin; no daily or weekly graph can be shown from available data.</p>
+        </article>
+    </section>
+    <p id="statistics-error" class="statistics-error" role="alert" hidden>Some statistics could not be read. Try reopening this page.</p>
+</main>
+
+<script src="js/vapi.js"></script>
+<script src="js/vapi-common.js"></script>
+<script src="js/vapi-client.js"></script>
+<script src="js/theme.js" type="module"></script>
+<script src="js/i18n.js" type="module"></script>
+<script src="js/dashboard-common.js" type="module"></script>
+<script src="js/filterium-statistics.js" type="module"></script>
+</body>
+</html>

@@ -135,6 +135,7 @@ async function onMessage(request, sender) {
         return {
             name: self.browser.runtime.getManifest().name,
             version: vAPI.app.version,
+            versionName: vAPI.app.versionName,
             canBenchmark: µb.hiddenSettings.benchmarkDatasetURL !== 'unset',
         };
 
@@ -323,6 +324,7 @@ function popupDataFromTabId(tabId, tabTitle) {
             µbus.filteriumGlobalProtectionEnabled !== false,
         appName: vAPI.app.name,
         appVersion: vAPI.app.version,
+        appVersionName: vAPI.app.versionName,
         colorBlindFriendly: µbus.colorBlindFriendly,
         cosmeticFilteringSwitch: false,
         firewallPaneMinimized: µbus.firewallPaneMinimized,
@@ -1594,7 +1596,8 @@ async function getSupportData() {
     }
 
     return {
-        [`${vAPI.app.name}`]: `${vAPI.app.version}`,
+        [`${vAPI.app.name}`]: `${vAPI.app.versionName}`,
+        'uBlock Origin upstream': `${vAPI.app.version}`,
         [`${browserFamily}`]: `${vAPI.webextFlavor.major}`,
         'filterset (summary)': {
             network: µb.staticNetFilteringEngine.getFilterCount(),
