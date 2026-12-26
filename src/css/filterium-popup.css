@@ -53,17 +53,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--f-accent); outl
 .topbar { justify-content: space-between; margin-bottom: 10px; }
 .brand { gap: 9px; }
 .brand-mark {
-    display: grid;
+    display: block;
     width: 35px;
     height: 35px;
-    place-items: center;
     border-radius: 13px;
-    background: var(--f-accent);
-    color: #fff;
-    font-size: 23px;
-    font-weight: 750;
-    letter-spacing: -.06em;
-    box-shadow: 0 5px 14px rgb(29 65 120 / 18%);
+    box-shadow: 0 5px 14px rgb(19 63 60 / 18%);
 }
 h1, h2, p { margin: 0; }
 .brand h1 { font-size: 17px; line-height: 1.2; letter-spacing: -.02em; }

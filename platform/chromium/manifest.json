@@ -1,5 +1,5 @@
 {
-  "author": "Raymond Hill & contributors",
+  "author": "Filterium, based on uBlock Origin by Raymond Hill and contributors",
   "background": {
     "page": "background.html"
   },
@@ -112,6 +112,7 @@
   "manifest_version": 2,
   "minimum_chrome_version": "119.0",
   "name": "Filterium",
+  "homepage_url": "https://github.com/Joanmonito65/Filterium",
   "options_ui": {
     "page": "dashboard.html",
     "open_in_tab": true

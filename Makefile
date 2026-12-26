@@ -23,11 +23,11 @@ mv3-safari-deps := $(wildcard platform/mv3/safari/*)
 
 all: chromium firefox npm
 
-dist/build/uBlock0.chromium: tools/make-chromium.sh $(sources) $(platform) $(assets)
+dist/build/Filterium.chromium: tools/make-chromium.sh $(sources) $(platform) $(assets)
 	tools/make-chromium.sh
 
 # Build the extension for Chromium.
-chromium: dist/build/uBlock0.chromium
+chromium: dist/build/Filterium.chromium
 
 dist/build/uBlock0.opera: tools/make-opera.sh $(sources) $(platform) $(assets)
 	tools/make-opera.sh

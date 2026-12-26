@@ -1,7 +1,16 @@
-[Commits to Master Since This Release](https://github.com/gorhill/uBlock/compare/%version%...master)
+Filterium is an independent Chromium Manifest V2 fork of uBlock Origin. This release preserves the upstream filtering engine and credits the original project and contributors. It is not an official uBlock Origin release.
 
-#### How to Install the Developer Build:
+The Filterium version follows the format documented in [VERSIONING.md](https://github.com/Joanmonito65/Filterium/blob/main/VERSIONING.md). It identifies both the Filterium release and the stable uBlock Origin base.
 
-- **Firefox**: Download the build from [uBlock0_%version%.firefox.signed.xpi](https://github.com/gorhill/uBlock/releases/download/%version%/uBlock0_%version%.firefox.signed.xpi)
-  uBO works best on Gecko-based browsers, check out [why](https://github.com/gorhill/uBlock/wiki/uBlock-Origin-works-best-on-Firefox)
-- **Chromium**: Install directly from [signed CRX package](https://github.com/gorhill/uBlock/releases/download/%version%/uBlock0_%version%.chromium.crx)
+#### Chromium Manifest V2 package
+
+- Download the Filterium ZIP and load its unpacked contents in a Chromium-based browser with Developer mode enabled.
+- This release does not include an official store signature. Local CRX packages must be built and signed by their maintainer.
+
+#### Credits
+
+- [uBlock Origin source and contributors](https://github.com/gorhill/uBlock)
+- [uBlock Origin user wiki](https://github.com/gorhill/uBlock/wiki)
+- [Filterium repository](https://github.com/Joanmonito65/Filterium)
+- [Filterium additions wiki](https://github.com/Joanmonito65/Filterium/wiki)
+- [GNU GPL-3.0-or-later license](https://github.com/Joanmonito65/Filterium/blob/main/LICENSE.txt)

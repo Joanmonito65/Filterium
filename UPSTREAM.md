@@ -33,7 +33,7 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added the modern popup, with persisted modern/classic selection through the existing settings and messaging path.
 - Kept the original popup available as the classic interface.
 - Displayed per-page blocked and allowed counts, global counts, and the blocking rate calculated from the real per-page counts.
-- Added Filterium branding, toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation.
+- Added original Filterium shield-and-F branding, generated toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation. Package, Chromium manifest author/homepage, build outputs, and release metadata use Filterium identity while retaining upstream credit.
 - Added Filterium appearance preferences for popup density and optional motion, using the existing uBO theme and accent configuration without changing filtering behavior.
 - Added an English fallback for Filterium interface strings in locale packs that do not yet include Filterium translations.
 - Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded exact-line overlap analysis over locally cached enabled lists; it does not change upstream list content or infer semantic conflicts.

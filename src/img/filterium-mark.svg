@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="20" fill="#2875db"/>
-  <path d="M20 14h28v8H29v8h17v8H29v13h-9z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Filterium">
+  <rect width="64" height="64" rx="18" fill="#172526"/>
+  <path d="M32 8 50 15v15c0 12-7 21-18 27-11-6-18-15-18-27V15z" fill="#35c7b2"/>
+  <path d="M32 14 44 19v11c0 8-4.5 14-12 18-7.5-4-12-10-12-18V19z" fill="#1b3838"/>
+  <path d="M23 22h20v5H28v6h13v5H28v10h-5z" fill="#e8fffb"/>
 </svg>

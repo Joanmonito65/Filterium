@@ -1,5 +1,15 @@
 # Filterium changes
 
+## Phase 12 branding and attribution — 2026-12-26
+
+- Replaced the flat blue F tile with a Filterium shield-and-F mark in the extension icon sizes, popup, dashboard, and About page. Added a PowerShell asset generator for consistent icon variants.
+- Updated package metadata and Chromium's author/homepage fields for Filterium while retaining clear uBlock Origin and Raymond Hill attribution in the About page and source notices.
+- Added repository, wiki, changelog, license, upstream contributor, filter-list source record, and optional third-party list links to About.
+- Removed the repeated Statistics attribution banner and changed its style selector to “Classic dashboard.” The explanation remains in About and the Filterium wiki.
+- Updated README branding and logo. No GitHub release was created; releases remain deferred until every project phase is complete.
+- Added a Python standard-library ZIP fallback to the Chromium packager for environments without a `zip` executable. Built a versioned ZIP and CRX v3 with the existing local development key; the CRX is not signed by an extension store.
+- Live inspection in Brave found and fixed About localization placeholders that duplicated section headings or placed the CDN note inside its heading.
+
 ## Phase 11 keyboard shortcuts and advanced statistics — 2026-12-26
 
 - Added suggested Chromium shortcuts for the Filterium popup, dashboard, request logger, and current-site protection. Added an assignable Statistics command and a Settings link to the browser shortcut manager; the commands use Chromium's native `commands` API.

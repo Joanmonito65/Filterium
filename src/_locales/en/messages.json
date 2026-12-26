@@ -207,16 +207,12 @@
     "description": "Link to the browser's extension shortcut settings"
   },
   "filteriumStatsDesignClassic": {
-    "message": "uBlock Origin-inspired recreation",
-    "description": "Faithful recreation of the upstream dashboard visual style for the Filterium-only Statistics page"
+    "message": "Classic dashboard",
+    "description": "Classic visual style option for Filterium Statistics"
   },
   "filteriumStatsDesignModern": {
     "message": "Filterium modern",
     "description": "Modern Filterium presentation for its Statistics page"
-  },
-  "filteriumStatsAttribution": {
-    "message": "Filterium addition: this Statistics page is not present in the real uBlock Origin. Its default layout is a Filterium-made recreation inspired by the uBlock Origin dashboard.",
-    "description": "Clearly distinguishes the Statistics page from upstream uBlock Origin"
   },
   "filteriumStatsCustomize": {
     "message": "Customize this page",
@@ -1692,8 +1688,8 @@
     "description": ""
   },
   "aboutCode": {
-    "message": "Source code (GPLv3)",
-    "description": "English: Source code (GPLv3)"
+    "message": "Filterium source repository",
+    "description": "Link text to the Filterium source repository"
   },
   "aboutContributors": {
     "message": "Contributors",

@@ -15,7 +15,6 @@
 .statistics-eyebrow { color: var(--stats-muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; margin: 0 0 4px; }
 .statistics-header h1 { font-size: 24px; margin: 0; }
 .statistics-intro { color: var(--stats-muted); font-size: 13px; margin: 4px 0 0; }
-.statistics-attribution { background: var(--stats-soft); border-left: 3px solid var(--accent-surface, #167c72); color: var(--stats-ink); font-size: 13px; margin: 12px 0; padding: 9px 12px; }
 .statistics-disclosure { background: var(--stats-surface); border: 1px solid var(--stats-border); margin: 12px 0; padding: 0 11px; }
 .statistics-disclosure > summary { color: var(--ink-1, #20272a); cursor: pointer; font-weight: 700; padding: 9px 0; }
 .statistics-disclosure > summary:focus-visible, .statistics-disclosure input:focus-visible, .statistics-disclosure select:focus-visible, .statistics-disclosure button:focus-visible { outline: 2px solid var(--accent-surface, #167c72); outline-offset: 2px; }

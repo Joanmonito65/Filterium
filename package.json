@@ -1,9 +1,9 @@
 {
-  "name": "uBlock",
+  "name": "filterium",
   "version": "1.0.0",
   "filteriumStage": "",
-  "filteriumBuild": 2,
-  "description": "npm dev tools",
+  "filteriumBuild": 3,
+  "description": "Development tools for Filterium, an independent uBlock Origin fork",
   "type": "module",
   "scripts": {
     "lint": "eslint --no-warn-ignored --ignore-pattern \"**/lib/\" --ignore-pattern \"**/npm/\" -- \"./src/js/*.js\" \"./src/js/**/*.js\" \"./**/*.json\" \"./platform/**/*.js\"",
@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gorhill/uBlock.git"
+    "url": "git+https://github.com/Joanmonito65/Filterium.git"
   },
-  "author": "Raymond Hill",
-  "license": "GPLv3",
+  "author": "Filterium maintainers; based on uBlock Origin by Raymond Hill and contributors",
+  "license": "GPL-3.0-or-later",
   "bugs": {
-    "url": "https://github.com/gorhill/uBlock/issues"
+    "url": "https://github.com/Joanmonito65/Filterium/issues"
   },
-  "homepage": "https://github.com/gorhill/uBlock#readme",
+  "homepage": "https://github.com/Joanmonito65/Filterium#readme",
   "engines": {
     "node": ">=22",
     "npm": ">=11"

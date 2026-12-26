@@ -13,10 +13,13 @@
 <body>
 <main class="body about-page">
     <header class="about-header">
-        <p class="about-eyebrow">FILTERIUM · ABOUT</p>
+        <div class="about-brand">
+            <img src="img/filterium-mark.svg" alt="Filterium shield and F mark">
+            <p class="about-eyebrow">FILTERIUM · ABOUT</p>
+        </div>
         <h1 id="aboutNameVer"></h1>
         <p class="about-lead"><strong>Filterium is an independent open-source fork of uBlock Origin.</strong> It keeps the upstream filtering engine and adds optional Filterium interfaces and tools. Filterium is not an official uBlock Origin release.</p>
-        <p class="about-note">The Statistics page and its uBlock Origin-inspired presentation are Filterium additions. That page is a faithful visual recreation; it is not a page included in the real uBlock Origin extension.</p>
+        <p class="about-note">Statistics is an additional Filterium page. Its Classic layout follows the visual language of the upstream dashboard and is not part of the original extension.</p>
     </header>
 
     <section class="about-section">
@@ -32,11 +35,13 @@
             <a href="https://github.com/gorhill/uBlock/wiki">uBlock Origin user wiki</a>
             <a href="https://github.com/gorhill/uBlock/blob/master/LICENSE.txt" data-i18n="filteriumUpstreamLicense" data-i18n-fallback="uBlock Origin license">_</a>
             <a href="https://github.com/gorhill/uBlock/wiki/Privacy-policy" data-i18n="aboutPrivacyPolicy">_</a>
+            <a href="https://github.com/Joanmonito65/Filterium/blob/main/FILTERIUM_FILTER_LISTS.md">Filter list sources and comparison record</a>
+            <a href="https://github.com/Stevoisiak/Stevos-AI-Blocklist">Optional Stevo's AI Blocklist (MIT)</a>
         </div>
     </section>
 
     <section class="about-section">
-        <h2 data-i18n="aboutContributors">Contributors</h2>
+        <h2 data-i18n="aboutContributors">_</h2>
         <p>Filterium gives credit to the upstream authors and contributors, translators, and third-party filter-list maintainers whose work supports the extension.</p>
         <div class="about-links">
             <a href="https://github.com/Joanmonito65/Filterium/graphs/contributors" data-i18n="filteriumProjectContributors" data-i18n-fallback="Filterium contributors">_</a>
@@ -47,7 +52,7 @@
     </section>
 
     <section class="about-section">
-        <h2 data-i18n="aboutDependencies">Third-party software and assets</h2>
+        <h2>Third-party software and assets</h2>
         <div class="about-links about-credit-list">
             <span><a href="https://codemirror.net/" target="_blank">CodeMirror</a> by <a href="https://github.com/marijnh">Marijn Haverbeke</a></span>
             <span><a href="https://github.com/mathiasbynens/punycode.js" target="_blank">Punycode.js</a> by <a href="https://github.com/mathiasbynens">Mathias Bynens</a></span>
@@ -66,8 +71,8 @@
     </section>
 
     <section class="about-section">
-        <h2 data-i18n="aboutCDNs">Content delivery networks</h2>
-        <p>uBlock Origin may use the following services for its existing asset delivery behavior:</p>
+        <h2>Content delivery networks</h2>
+        <p>uBlock Origin’s own filter lists are hosted across content delivery networks:</p>
         <div class="about-links">
             <a href="https://pages.cloudflare.com/" target="_blank">Cloudflare Pages</a>
             <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>

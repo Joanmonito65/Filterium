@@ -1,5 +1,7 @@
 # Filterium
 
+![Filterium logo](src/img/filterium-mark.svg)
+
 Filterium is an independent Chromium extension fork of uBlock Origin. It retains the upstream Manifest V2 filtering engine and its rule formats while adding an independently branded interface. Filterium is not an official uBlock Origin release.
 
 > Developers and AI coding agents: consult [VERSIONING.md](VERSIONING.md) before changing, generating, displaying, or documenting any version number.
@@ -37,11 +39,13 @@ Chromium packaging note: Chromium requires the manifest `version` field to conta
 
 The filtering engine and much of the extension architecture come from [uBlock Origin](https://github.com/gorhill/uBlock), created and maintained by Raymond Hill and its contributors. Filterium preserves the upstream copyright notices and is distributed under the GNU General Public License, version 3 or later. See [LICENSE.txt](LICENSE.txt).
 
+Filterium uses its own name, mark, extension icons, and page branding. The About page links to the upstream repository, license, contributor list, and relevant third-party filter-list sources. The Windows PowerShell icon generator in `tools/generate-filterium-icons.ps1` keeps the Chromium PNG variants aligned with the SVG mark.
+
 ## Current Chromium build
 
 The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
 
-Build the Chromium extension with `make chromium` in an environment with GNU Make, Bash, Python 3, and the required asset sources. The unpacked extension is created at `dist/build/uBlock0.chromium`. The PowerShell updater is `tools/Update-Filterium.ps1`; on the maintainer's Windows desktop, the **Update Filterium** shortcut runs it. It checks the official latest stable release, merges that exact tag, validates the build, creates a ZIP, and pushes the result to the configured Filterium GitHub remote. It stops if the working tree has local changes or if the stable release cannot be verified.
+Build the Chromium extension with `make chromium` in an environment with GNU Make, Bash, Python 3, and the required asset sources. The unpacked extension is created at `dist/build/Filterium.chromium`. The PowerShell updater is `tools/Update-Filterium.ps1`; on the maintainer's Windows desktop, the **Update Filterium** shortcut runs it. It checks the official latest stable release, merges that exact tag, validates the build, creates a ZIP, and pushes the result to the configured Filterium GitHub remote. It stops if the working tree has local changes or if the stable release cannot be verified.
 
 For local testing, open Chromium's extensions page, enable Developer mode, choose **Load unpacked**, and select the generated directory. The downloadable ZIP contains the unpacked extension files. Brave's **Pack extension** control can also produce a locally signed CRX and a private PEM key. Keep that key private and reuse it for later CRX builds so the extension keeps the same identity. This local key is not a browser store signature.
 

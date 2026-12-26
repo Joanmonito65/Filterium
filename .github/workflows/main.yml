@@ -1,8 +1,9 @@
-name: uBO release
+name: Filterium release
 
 on:
-  create:
-    branches: master
+  push:
+    tags:
+      - '*x*'
 
 permissions:
   contents: read
@@ -25,10 +26,27 @@ jobs:
       - name: Get release information
         run: |
           echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> $GITHUB_ENV
-      - name: Build MV2 packages
+      - name: Confirm all project phases are complete
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          rows = {}
+          for line in Path('PROJECT_STATUS.md').read_text(encoding='utf-8').splitlines():
+              match = re.match(r'^\|\s*(\d+)\.\s+[^|]+\|\s*([^|]+)\|', line)
+              if match:
+                  rows[int(match.group(1))] = match.group(2).strip()
+          incomplete = [n for n in range(1, 15) if rows.get(n) != 'Complete']
+          if incomplete:
+              raise SystemExit(f"Refusing release: project phases are not all Complete: {incomplete}")
+
+          if re.fullmatch(r'\d+\.\d+\.\d+[abp]?x\d+\.\d+\.\d+', '${{ env.VERSION }}') is None:
+              raise SystemExit('Tag does not match the canonical Filterium version format.')
+          PY
+      - name: Build Chromium MV2 package
         run: |
           tools/make-chromium.sh ${{ env.VERSION }}
-          tools/make-firefox.sh ${{ env.VERSION }}
       - name: Assemble release notes
         run: |
           > release.body.txt
@@ -45,5 +63,4 @@ jobs:
             --draft \
             --notes-file release.body.txt
           gh release upload ${{ env.VERSION }} \
-            dist/build/uBlock0_${{ env.VERSION }}.chromium.zip \
-            dist/build/uBlock0_${{ env.VERSION }}.firefox.xpi
+            dist/build/Filterium_${{ env.VERSION }}.chromium.zip
