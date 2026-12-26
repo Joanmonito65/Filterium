@@ -1,5 +1,14 @@
 # Filterium changes
 
+## Phase 11 keyboard shortcuts and advanced statistics — 2026-12-26
+
+- Added suggested Chromium shortcuts for the Filterium popup, dashboard, request logger, and current-site protection. Added an assignable Statistics command and a Settings link to the browser shortcut manager; the commands use Chromium's native `commands` API.
+- Added a current-site protection command that follows the existing per-site trusted-status path and does nothing on browser-internal pages or while global protection is paused.
+- Reworked Statistics into a square, uBlock Origin-inspired dashboard presentation by default, with a selectable Filterium modern style. Clearly labels the page and presentation as Filterium additions, not a UI shown in real uBlock Origin.
+- Added collapsed advanced runtime/list-cache diagnostics plus local display preferences for section visibility, rate formula, density, motion, and advanced-details opening. These preferences do not change filtering settings.
+- Improved About page spacing and wording, kept upstream attribution and dependency credits, and added links to the Filterium additions wiki and the upstream user wiki.
+- Published the initial wiki Home page and seven Filterium-only topic pages. Original upstream features link to the uBlock Origin wiki.
+
 ## Phase 10 statistics dashboard and version convention — 2026-12-26
 
 - Established the canonical Filterium release label `1.0.0x1.78.2` in `VERSIONING.md` and the README's Versioning System section. Added build inputs for the Filterium version, optional stage, and Chromium packaging revision.

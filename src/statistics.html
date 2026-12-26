@@ -13,7 +13,6 @@
 <body>
 <main class="filterium-statistics body">
     <header class="statistics-header">
-        <span class="statistics-mark" aria-hidden="true">F</span>
         <div>
             <p class="statistics-eyebrow">FILTERIUM · LOCAL DATA</p>
             <h1 data-i18n="filteriumStatisticsTitle" data-i18n-fallback="Statistics">_</h1>
@@ -21,12 +20,42 @@
         </div>
     </header>
 
+    <p class="statistics-attribution" data-i18n="filteriumStatsAttribution" data-i18n-fallback="Filterium addition: this Statistics page is not present in the real uBlock Origin. Its default layout is a Filterium-made recreation inspired by the uBlock Origin dashboard.">_</p>
+
+    <details id="statistics-customization" class="statistics-disclosure">
+        <summary data-i18n="filteriumStatsCustomize" data-i18n-fallback="Customize this page">_</summary>
+        <div class="customization-grid">
+            <fieldset>
+                <legend>Page design</legend>
+                <label for="statistics-design">Interface style</label>
+                <select id="statistics-design">
+                    <option value="classic" data-i18n="filteriumStatsDesignClassic" data-i18n-fallback="uBlock Origin-inspired recreation">_</option>
+                    <option value="modern" data-i18n="filteriumStatsDesignModern" data-i18n-fallback="Filterium modern">_</option>
+                </select>
+            </fieldset>
+            <fieldset>
+                <legend>Visible sections</legend>
+                <label><input type="checkbox" data-stat-pref="showGlobal"> All-site totals</label>
+                <label><input type="checkbox" data-stat-pref="showSite"> Active tab</label>
+                <label><input type="checkbox" data-stat-pref="showLists"> Filter list status</label>
+                <label><input type="checkbox" data-stat-pref="showHistory"> History notice</label>
+                <label><input type="checkbox" data-stat-pref="showFormula"> Blocking rate formula</label>
+            </fieldset>
+            <fieldset>
+                <legend>Display options</legend>
+                <label><input type="checkbox" data-stat-pref="compact"> Compact spacing</label>
+                <label><input type="checkbox" data-stat-pref="motion"> Animate the rate display</label>
+                <label><input type="checkbox" data-stat-pref="advancedOpen"> Open advanced details on load</label>
+                <button id="statistics-reset" type="button">Restore Statistics defaults</button>
+            </fieldset>
+        </div>
+        <p class="statistics-setting-note">These options only change this page’s display. They do not change protection, rules, or filter lists.</p>
+    </details>
+
     <section class="statistics-grid" aria-label="Request statistics">
-        <article class="statistics-card statistics-card-wide">
-            <div class="card-heading">
-                <div><p class="card-kicker">ALL SITES</p><h2>Since install</h2></div>
-                <span id="global-total" class="total-pill">— requests</span>
-            </div>
+        <fieldset class="statistics-section statistics-section-wide" data-stat-section="global">
+            <legend>All sites</legend>
+            <div class="section-heading"><h2>Request totals</h2><span id="global-total" class="total-pill">— requests</span></div>
             <div class="request-summary">
                 <div class="rate-ring" id="global-ring" role="img" aria-label="Blocking percentage unavailable">
                     <div><strong id="global-rate">—</strong><span>blocked</span></div>
@@ -35,38 +64,63 @@
                     <div class="metric-row"><span><i class="legend-dot blocked-dot"></i>Blocked</span><strong id="global-blocked">—</strong></div>
                     <div class="metric-row"><span><i class="legend-dot allowed-dot"></i>Allowed</span><strong id="global-allowed">—</strong></div>
                     <div class="share-track" role="progressbar" aria-label="Blocked requests as a share of counted requests" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="global-bar"></span></div>
-                    <p class="formula">Blocking rate = blocked ÷ (blocked + allowed)</p>
+                    <p class="formula" data-stat-formula>Blocking rate = blocked ÷ (blocked + allowed)</p>
                 </div>
             </div>
-        </article>
+        </fieldset>
 
-        <article class="statistics-card">
-            <div class="card-heading"><div><p class="card-kicker">ACTIVE TAB</p><h2 id="site-title">Current website</h2></div><span id="site-state" class="state-pill">Unavailable</span></div>
+        <fieldset class="statistics-section" data-stat-section="site">
+            <legend>Active tab</legend>
+            <div class="section-heading"><h2 id="site-title">Current website</h2><span id="site-state" class="state-pill">Unavailable</span></div>
             <div class="site-rate"><strong id="site-rate">—</strong><span>blocking rate</span></div>
             <div class="site-metrics">
                 <div><span>Blocked</span><strong id="site-blocked">—</strong></div>
                 <div><span>Allowed</span><strong id="site-allowed">—</strong></div>
             </div>
             <p id="site-note" class="muted-note">Open Statistics from the popup to include its current website.</p>
-        </article>
+        </fieldset>
 
-        <article class="statistics-card">
-            <div class="card-heading"><div><p class="card-kicker">FILTER ENGINE</p><h2>Filter list status</h2></div><span id="update-state" class="state-pill">Loading</span></div>
-            <div class="list-counts">
-                <div><span>Network filters</span><strong id="network-filter-count">—</strong></div>
-                <div><span>Cosmetic filters</span><strong id="cosmetic-filter-count">—</strong></div>
-                <div><span>Enabled lists</span><strong id="enabled-list-count">—</strong></div>
-                <div><span>Cached / missing / update due</span><strong id="cached-list-count">—</strong></div>
-            </div>
+        <fieldset class="statistics-section" data-stat-section="lists">
+            <legend>Filter engine</legend>
+            <div class="section-heading"><h2>Filter list status</h2><span id="update-state" class="state-pill">Loading</span></div>
+            <dl class="list-counts">
+                <div><dt>Network filters</dt><dd id="network-filter-count">—</dd></div>
+                <div><dt>Cosmetic filters</dt><dd id="cosmetic-filter-count">—</dd></div>
+                <div><dt>Enabled lists</dt><dd id="enabled-list-count">—</dd></div>
+                <div><dt>Cached / missing / update due</dt><dd id="cached-list-count">—</dd></div>
+            </dl>
             <p id="last-list-update" class="muted-note">Last successful list update: loading…</p>
-        </article>
+        </fieldset>
 
-        <article class="statistics-card history-card">
-            <div class="card-heading"><div><p class="card-kicker">HISTORY</p><h2>Request history</h2></div><span class="state-pill state-muted">Not stored</span></div>
+        <fieldset class="statistics-section" data-stat-section="history">
+            <legend>History</legend>
+            <div class="section-heading"><h2>Request history</h2><span class="state-pill state-muted">Not stored</span></div>
             <p>Filterium does not store a historical request time series. The totals above are the real cumulative counters currently provided by uBlock Origin; no daily or weekly graph can be shown from available data.</p>
-        </article>
+        </fieldset>
     </section>
     <p id="statistics-error" class="statistics-error" role="alert" hidden>Some statistics could not be read. Try reopening this page.</p>
+
+    <details id="statistics-advanced" class="statistics-disclosure advanced-disclosure">
+        <summary data-i18n="filteriumStatsAdvanced" data-i18n-fallback="Advanced details">_</summary>
+        <p class="advanced-intro">Read-only diagnostics from the current uBlock Origin runtime. Filterium does not collect or retain request history.</p>
+        <table class="diagnostic-table">
+            <tbody>
+                <tr><th scope="row">Filterium release</th><td id="diagnostic-release">—</td></tr>
+                <tr><th scope="row">Chromium manifest</th><td id="diagnostic-manifest">—</td></tr>
+                <tr><th scope="row">Global counter source</th><td>uBlock Origin cumulative blocked and allowed request counters</td></tr>
+                <tr><th scope="row">Current-tab counter source</th><td>uBlock Origin page-store counts, when the page was opened from the popup</td></tr>
+                <tr><th scope="row">Request history storage</th><td>None; daily and weekly time series are unavailable</td></tr>
+                <tr><th scope="row">Dashboard data read</th><td id="diagnostic-time">—</td></tr>
+            </tbody>
+        </table>
+        <h2 class="advanced-list-title">Enabled list cache details</h2>
+        <div class="table-scroll">
+            <table class="diagnostic-table diagnostic-list-table">
+                <thead><tr><th scope="col">List</th><th scope="col">Cache state</th><th scope="col">Filter entries</th><th scope="col">Last cached</th></tr></thead>
+                <tbody id="diagnostic-list-rows"><tr><td colspan="4">Loading…</td></tr></tbody>
+            </table>
+        </div>
+    </details>
 </main>
 
 <script src="js/vapi.js"></script>

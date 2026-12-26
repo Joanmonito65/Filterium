@@ -65,7 +65,13 @@ The local compatibility assistant is available from the modern popup. It shows r
 
 ## Statistics
 
-The Filterium Statistics page uses uBlock Origin's real cumulative request counters, current-tab counters when opened from the popup, filter-engine counts, and filter-list cache/update metadata. Blocking rate is blocked requests divided by all counted blocked and allowed requests. The extension does not store a historical request time series, so the page reports that daily and weekly history is unavailable instead of drawing estimated history.
+The Filterium Statistics page uses uBlock Origin's real cumulative request counters, current-tab counters when opened from the popup, filter-engine counts, and filter-list cache/update metadata. Blocking rate is blocked requests divided by all counted blocked and allowed requests. The extension does not store a historical request time series, so the page reports that daily and weekly history is unavailable instead of drawing estimated history. Statistics is a Filterium-only page; its default square layout is a Filterium-made recreation inspired by the uBlock Origin dashboard, not a page shown in the real uBlock Origin interface. The page has a collapsed advanced diagnostics panel and local controls for section visibility, layout, density, motion, and advanced-panel opening.
+
+## Keyboard shortcuts
+
+Filterium uses Chromium's extension command system. Suggested defaults open the popup (`Alt+Shift+U`), dashboard (`Alt+Shift+D`), and request logger (`Alt+Shift+L`), or toggle protection for the current website (`Alt+Shift+P`). The Statistics command can be assigned in the browser shortcut manager. Change or clear shortcuts from Settings → Appearance → Manage shortcuts or the browser's Extensions shortcuts page. These commands do not override upstream filtering controls; the site command follows the same trusted-site setting as the popup.
+
+The [Filterium wiki](https://github.com/Joanmonito65/Filterium/wiki) documents Filterium additions only. For original uBlock Origin features and controls, use the [uBlock Origin wiki](https://github.com/gorhill/uBlock/wiki).
 
 ## Logger customization
 

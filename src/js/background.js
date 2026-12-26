@@ -117,6 +117,7 @@ const userSettingsDefault = {
     filteriumDesignTrustedSites: 'modern',
     filteriumDesignSupport: 'modern',
     filteriumDesignAbout: 'modern',
+    filteriumDesignStatistics: 'classic',
     filteriumGlobalProtectionEnabled: true,
     filteriumDensity: 'compact',
     filteriumAnimations: true,

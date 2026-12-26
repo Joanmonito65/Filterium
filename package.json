@@ -2,7 +2,7 @@
   "name": "uBlock",
   "version": "1.0.0",
   "filteriumStage": "",
-  "filteriumBuild": 1,
+  "filteriumBuild": 2,
   "description": "npm dev tools",
   "type": "module",
   "scripts": {

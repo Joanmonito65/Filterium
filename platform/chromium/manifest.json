@@ -20,10 +20,31 @@
       "description": "__MSG_popupTipPicker__"
     },
     "launch-logger": {
-      "description": "__MSG_popupTipLog__"
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "__MSG_filteriumShortcutLogger__"
     },
     "open-dashboard": {
-      "description": "__MSG_popupTipDashboard__"
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "__MSG_filteriumShortcutDashboard__"
+    },
+    "open-statistics": {
+      "description": "__MSG_filteriumShortcutStatistics__"
+    },
+    "toggle-site-protection": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_filteriumShortcutSiteProtection__"
+    },
+    "_execute_browser_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      },
+      "description": "__MSG_filteriumShortcutPopup__"
     },
     "relax-blocking-mode": {
       "description": "__MSG_relaxBlockingMode__"
@@ -111,7 +132,7 @@
   "storage": {
     "managed_schema": "managed_storage.json"
   },
-  "version": "1.78.2.1",
+  "version": "1.78.2.2",
   "web_accessible_resources": [
     "/web_accessible_resources/*"
   ]

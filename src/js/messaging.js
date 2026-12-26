@@ -131,13 +131,17 @@ async function onMessage(request, sender) {
         µb.createUserFilters(request);
         break;
 
-    case 'getAppData':
+    case 'getAppData': {
+        const manifest = self.browser.runtime.getManifest();
         return {
-            name: self.browser.runtime.getManifest().name,
+            name: manifest.name,
+            manifestVersion: manifest.manifest_version,
+            numericVersion: manifest.version,
             version: vAPI.app.version,
             versionName: vAPI.app.versionName,
             canBenchmark: µb.hiddenSettings.benchmarkDatasetURL !== 'unset',
         };
+    }
 
     case 'getDomainNames':
         return getDomainNames(request.targets);

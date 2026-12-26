@@ -134,6 +134,31 @@ vAPI.commands.onCommand.addListener(async command => {
     if ( tab instanceof Object === false ) { return; }
 
     switch ( command ) {
+    case 'open-statistics': {
+        const tabId = Number.isSafeInteger(tab.id) && tab.id > 0 ? tab.id : 0;
+        µb.openNewTab({
+            url: tabId ? `statistics.html?tabId=${tabId}` : 'statistics.html',
+            select: true,
+            index: -1,
+        });
+        break;
+    }
+    case 'toggle-site-protection': {
+        if (
+            µb.userSettings.filteriumGlobalProtectionEnabled === false ||
+            typeof tab.url !== 'string' ||
+            /^https?:\/\//i.test(tab.url) === false
+        ) { break; }
+        const pageStore = µb.pageStoreFromTabId(tab.id);
+        if ( pageStore === null ) { break; }
+        pageStore.toggleTrustedStatus(
+            tab.url,
+            '',
+            pageStore.isTrusted() === false
+        );
+        µb.updateToolbarIcon(tab.id, 0b111);
+        break;
+    }
     case 'launch-element-picker':
         if ( µb.userFiltersAreEnabled() === false ) { break; }
         /* fall through */

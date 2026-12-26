@@ -178,6 +178,54 @@
     "message": "Use classic popup",
     "description": "Switch popup interface mode"
   },
+  "filteriumShortcutPopup": {
+    "message": "Open Filterium popup",
+    "description": "Suggested shortcut for the extension popup"
+  },
+  "filteriumShortcutDashboard": {
+    "message": "Open Filterium dashboard",
+    "description": "Suggested shortcut for the extension dashboard"
+  },
+  "filteriumShortcutLogger": {
+    "message": "Open request logger",
+    "description": "Suggested shortcut for the request logger"
+  },
+  "filteriumShortcutSiteProtection": {
+    "message": "Toggle protection for the current website",
+    "description": "Suggested shortcut for the current website protection switch"
+  },
+  "filteriumShortcutStatistics": {
+    "message": "Open Filterium Statistics",
+    "description": "Shortcut description for the Filterium Statistics page"
+  },
+  "filteriumShortcutInfo": {
+    "message": "Change shortcuts in your browser’s Extensions shortcuts page. These are suggestions; you can replace or clear them.",
+    "description": "Explains how to customize Filterium keyboard shortcuts"
+  },
+  "filteriumManageShortcuts": {
+    "message": "Manage shortcuts",
+    "description": "Link to the browser's extension shortcut settings"
+  },
+  "filteriumStatsDesignClassic": {
+    "message": "uBlock Origin-inspired recreation",
+    "description": "Faithful recreation of the upstream dashboard visual style for the Filterium-only Statistics page"
+  },
+  "filteriumStatsDesignModern": {
+    "message": "Filterium modern",
+    "description": "Modern Filterium presentation for its Statistics page"
+  },
+  "filteriumStatsAttribution": {
+    "message": "Filterium addition: this Statistics page is not present in the real uBlock Origin. Its default layout is a Filterium-made recreation inspired by the uBlock Origin dashboard.",
+    "description": "Clearly distinguishes the Statistics page from upstream uBlock Origin"
+  },
+  "filteriumStatsCustomize": {
+    "message": "Customize this page",
+    "description": "Disclosure for Statistics page display preferences"
+  },
+  "filteriumStatsAdvanced": {
+    "message": "Advanced details",
+    "description": "Collapsed advanced diagnostics in the Statistics page"
+  },
   "filteriumPopupLoadError": {
     "message": "Could not read protection data.",
     "description": "Shown when popup data cannot be loaded"
