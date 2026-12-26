@@ -55,6 +55,14 @@
     <div class="fieldset-header" data-i18n="settingsAppearance"></div>
     <div class="li"><label><span data-i18n="settingsPopupInterfaceLabel" data-i18n-fallback="Popup interface">_</span>&emsp;<select data-setting-name="popupInterface" data-setting-type="value"><option value="modern" data-i18n="settingsPopupInterfaceModern" data-i18n-fallback="Modern">_</option><option value="classic" data-i18n="settingsPopupInterfaceClassic" data-i18n-fallback="Classic">_</option></select></label></div>
     <div class="li"><label><span data-i18n="filteriumSettingsDesignLabel" data-i18n-fallback="Settings page design">_</span>&emsp;<select data-setting-name="filteriumSettingsDesign" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="fieldset-header filterium-subsection-title" data-i18n="filteriumPageDesignsTitle" data-i18n-fallback="Dashboard page designs">_</div>
+    <p class="filterium-section-copy" data-i18n="filteriumPageDesignsIntro" data-i18n-fallback="Choose the Filterium or original uBlock layout independently for each page. Changes apply when you open that page.">_</p>
+    <div class="li"><label><span data-i18n="3pPageName" data-i18n-fallback="Filter lists">_</span>&emsp;<select data-setting-name="filteriumDesignFilterLists" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="1pPageName" data-i18n-fallback="My filters">_</span>&emsp;<select data-setting-name="filteriumDesignMyFilters" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="rulesPageName" data-i18n-fallback="Rules">_</span>&emsp;<select data-setting-name="filteriumDesignRules" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="whitelistPageName" data-i18n-fallback="Trusted sites">_</span>&emsp;<select data-setting-name="filteriumDesignTrustedSites" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="supportPageName" data-i18n-fallback="Support">_</span>&emsp;<select data-setting-name="filteriumDesignSupport" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
+    <div class="li"><label><span data-i18n="aboutPageName" data-i18n-fallback="About">_</span>&emsp;<select data-setting-name="filteriumDesignAbout" data-setting-type="value"><option value="modern" data-i18n="filteriumDesignModern" data-i18n-fallback="Filterium modern">_</option><option value="classic" data-i18n="filteriumDesignClassic" data-i18n-fallback="Original uBlock layout">_</option></select></label></div>
     <div class="li"><label><span data-i18n="filteriumDensityLabel" data-i18n-fallback="Popup density">_</span>&emsp;<select data-setting-name="filteriumDensity" data-setting-type="value"><option value="compact" data-i18n="filteriumDensityCompact" data-i18n-fallback="Compact">_</option><option value="standard" data-i18n="filteriumDensityStandard" data-i18n-fallback="Standard">_</option><option value="comfortable" data-i18n="filteriumDensityComfortable" data-i18n-fallback="Comfortable">_</option></select></label></div>
     <div class="li"><label><span data-i18n="settingsThemeLabel" data-i18n-fallback="Theme">_</span>&emsp;<select data-setting-name="uiTheme" data-setting-type="value"><option value="auto" data-i18n="filteriumThemeSystem" data-i18n-fallback="System">_</option><option value="light" data-i18n="filteriumThemeLight" data-i18n-fallback="Light">_</option><option value="dark" data-i18n="filteriumThemeDark" data-i18n-fallback="Dark">_</option></select></label></div>
     <div class="li">
@@ -101,6 +109,38 @@
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="advancedUserEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsAdvancedUserPrompt"></span>&nbsp;<a class="fa-icon info" href="advanced-settings.html" data-i18n-title="settingsAdvancedUserSettings">cogs</a></span></label></div>
 </div>
 <hr>
+<section class="fieldset filterium-backup" id="filterium-backup">
+    <div class="fieldset-header" data-i18n="filteriumBackupTitle" data-i18n-fallback="Configuration backup and restore">_</div>
+    <p class="filterium-section-copy" data-i18n="filteriumBackupIntro" data-i18n-fallback="Export or review selected local settings, lists, and rules. Backups do not include browsing history.">_</p>
+    <div class="filterium-backup-categories" role="group" aria-label="Backup categories">
+        <label><input type="checkbox" class="filterium-backup-category" value="settings" checked><span data-i18n="filteriumBackupSettings" data-i18n-fallback="General settings and appearance">_</span></label>
+        <label><input type="checkbox" class="filterium-backup-category" value="filterLists" checked><span data-i18n="filteriumBackupLists" data-i18n-fallback="Filter list selections">_</span></label>
+        <label><input type="checkbox" class="filterium-backup-category" value="myFilters" checked><span data-i18n="filteriumBackupMyFilters" data-i18n-fallback="My filters">_</span></label>
+        <label><input type="checkbox" class="filterium-backup-category" value="rules" checked><span data-i18n="filteriumBackupRules" data-i18n-fallback="Dynamic and URL rules">_</span></label>
+        <label><input type="checkbox" class="filterium-backup-category" value="trustedSites" checked><span data-i18n="filteriumBackupTrustedSites" data-i18n-fallback="Trusted sites">_</span></label>
+        <label><input type="checkbox" class="filterium-backup-category" value="advancedSettings" checked><span data-i18n="filteriumBackupAdvanced" data-i18n-fallback="Advanced settings">_</span></label>
+    </div>
+    <div class="filterium-backup-actions">
+        <button id="filteriumExportBackup" class="primary" type="button" data-i18n="filteriumBackupExport" data-i18n-fallback="Export selected">_</button>
+        <button id="filteriumImportBackup" type="button" data-i18n="filteriumBackupImport" data-i18n-fallback="Import and review">_</button>
+        <button type="button" id="reset" data-i18n="aboutResetDataButton">_<span class="hover"></span></button>
+    </div>
+    <p id="filteriumBackupStatus" class="filterium-backup-status" role="status" aria-live="polite"></p>
+    <input id="filteriumBackupFilePicker" class="hidden" type="file" accept="text/plain,application/json,.json">
+</section>
+<dialog id="filteriumBackupPreview" class="filterium-backup-preview">
+    <form method="dialog">
+        <p class="settings-eyebrow" data-i18n="filteriumBackupReviewEyebrow" data-i18n-fallback="CONFIGURATION REVIEW">_</p>
+        <h2 data-i18n="filteriumBackupReviewTitle" data-i18n-fallback="Review backup changes">_</h2>
+        <p id="filteriumBackupPreviewSummary" class="filterium-section-copy"></p>
+        <ul id="filteriumBackupPreviewChanges" class="filterium-backup-preview-changes"></ul>
+        <p class="filterium-backup-warning" data-i18n="filteriumBackupRestartNote" data-i18n-fallback="Applying a restore restarts Filterium so the restored configuration can take effect. Only the selected categories below are merged; other current settings are kept.">_</p>
+        <div class="profile-preview-actions">
+            <button type="button" id="filteriumBackupCancel" data-i18n="filteriumCancel" data-i18n-fallback="Cancel">_</button>
+            <button type="button" id="filteriumBackupApply" class="primary" data-i18n="filteriumBackupApply" data-i18n-fallback="Apply selected changes">_</button>
+        </div>
+    </form>
+</dialog>
 <div id="localData" class="fieldset">
     <div>
         <div class="li" id="storageUsed"></div>
@@ -108,14 +148,7 @@
         <div class="li" id="settingsLastRestorePrompt" style="display:none;"></div>
     </div>
     <div>
-        <button type="button" id="export" data-i18n="aboutBackupDataButton">_<span class="hover"></span></button>
-        <button type="button" id="import" data-i18n="aboutRestoreDataButton">_<span class="hover"></span></button>
-        <button type="button" id="reset" data-i18n="aboutResetDataButton">_<span class="hover"></span></button>
     </div>
-</div>
-
-<div class="hidden">
-    <input id="restoreFilePicker" type="file" accept="text/plain,application/json">
 </div>
 
 <dialog id="profile-preview" class="profile-preview">
@@ -143,6 +176,7 @@
 <script src="js/dashboard-common.js" type="module"></script>
 <script src="js/settings.js" type="module"></script>
 <script src="js/filterium-profiles.js" type="module"></script>
+<script src="js/filterium-config.js" type="module"></script>
 
 </body>
 </html>

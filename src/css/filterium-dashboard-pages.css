@@ -1,0 +1,132 @@
+/* Filterium presentation layer for individually selectable dashboard panes. */
+html[data-filterium-dashboard-design="modern"] body {
+    --filterium-page-bg: #f3f6f5;
+    --filterium-page-card: #fff;
+    --filterium-page-border: #dce5e2;
+    --filterium-page-ink: #202825;
+    --filterium-page-muted: #5e6d67;
+    background: var(--filterium-page-bg);
+    color: var(--filterium-page-ink);
+    margin: 0;
+    min-height: 100vh;
+    padding: 1rem clamp(0.75rem, 2.5vw, 1.6rem) 2rem;
+}
+html.dark[data-filterium-dashboard-design="modern"] body,
+:root.dark[data-filterium-dashboard-design="modern"] body {
+    --filterium-page-bg: #171b1a;
+    --filterium-page-card: #202624;
+    --filterium-page-border: #38423e;
+    --filterium-page-ink: #e9efec;
+    --filterium-page-muted: #b5c1bb;
+}
+html[data-filterium-dashboard-design="modern"] body > .body {
+    background: var(--filterium-page-card);
+    border: 1px solid var(--filterium-page-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgb(16 34 28 / 7%);
+    box-sizing: border-box;
+    color: var(--filterium-page-ink);
+    margin: 0 auto 1rem;
+    max-width: 1120px;
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+html[data-filterium-dashboard-design="modern"] h2,
+html[data-filterium-dashboard-design="modern"] h3,
+html[data-filterium-dashboard-design="modern"] .fieldset-header {
+    color: var(--filterium-page-ink);
+    letter-spacing: -0.015em;
+}
+html[data-filterium-dashboard-design="modern"] .body > p,
+html[data-filterium-dashboard-design="modern"] .vverbose,
+html[data-filterium-dashboard-design="modern"] .li,
+html[data-filterium-dashboard-design="modern"] .body > div {
+    color: var(--filterium-page-muted);
+}
+html[data-filterium-dashboard-design="modern"] button,
+html[data-filterium-dashboard-design="modern"] select,
+html[data-filterium-dashboard-design="modern"] input:not([type="checkbox"]):not([type="radio"]) {
+    border-radius: 9px;
+}
+html[data-filterium-dashboard-design="modern"] button {
+    min-height: 34px;
+}
+html[data-filterium-dashboard-design="modern"] button:focus-visible,
+html[data-filterium-dashboard-design="modern"] a:focus-visible,
+html[data-filterium-dashboard-design="modern"] input:focus-visible,
+html[data-filterium-dashboard-design="modern"] select:focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: 2px;
+}
+html[data-filterium-dashboard-design="modern"] .codeMirrorContainer,
+html[data-filterium-dashboard-design="modern"] .CodeMirror {
+    background: var(--filterium-page-card);
+    border-color: var(--filterium-page-border);
+    color: var(--filterium-page-ink);
+}
+html[data-filterium-dashboard-design="modern"] .CodeMirror-gutters {
+    background: color-mix(in srgb, var(--filterium-page-card) 82%, #87958f);
+    border-color: var(--filterium-page-border);
+}
+html[data-filterium-dashboard-design="modern"] #userFilters,
+html[data-filterium-dashboard-design="modern"] #whitelist {
+    border: 1px solid var(--filterium-page-border);
+    border-radius: 12px;
+    margin: 0 auto;
+    max-width: 1120px;
+    overflow: hidden;
+}
+html[data-filterium-dashboard-design="modern"] #diff {
+    border: 1px solid var(--filterium-page-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+html[data-filterium-dashboard-design="modern"] #cloudWidget:not(.hide) {
+    border: 1px solid var(--filterium-page-border);
+    border-radius: 10px;
+    margin-bottom: 0.8rem;
+}
+html[data-filterium-dashboard-design="modern"] #aboutNameVer {
+    color: var(--filterium-page-ink);
+    font-size: 1.15rem;
+    font-weight: 740;
+    padding-bottom: 0.65rem;
+}
+html[data-filterium-dashboard-design="modern"] .filterium-explorer {
+    background: var(--filterium-page-card);
+    border-color: var(--filterium-page-border);
+}
+html[data-filterium-dashboard-design="modern"] .filterium-list-details,
+html[data-filterium-dashboard-design="modern"] .filterium-overlap-panel {
+    background: color-mix(in srgb, var(--filterium-page-card) 96%, #638c7a);
+    border-color: var(--filterium-page-border);
+}
+html[data-filterium-dashboard-design="modern"] .filterium-list-categories button {
+    background: color-mix(in srgb, var(--filterium-page-card) 88%, #87958f);
+    border-color: var(--filterium-page-border);
+    color: var(--filterium-page-ink);
+}
+html[data-filterium-dashboard-design="modern"] .filterium-list-categories button[aria-pressed="true"] {
+    background: rgb(var(--primary-50));
+    border-color: rgb(var(--primary-50));
+    color: #fff;
+}
+html[data-filterium-dashboard-design="modern"] .supportEntry {
+    background: color-mix(in srgb, var(--filterium-page-card) 92%, #8aa89d);
+    border: 1px solid var(--filterium-page-border);
+    border-radius: 11px;
+    padding: 0.8rem;
+}
+html[data-filterium-dashboard-design="modern"] hr {
+    border: 0;
+    border-top: 1px solid var(--filterium-page-border);
+    margin-block: 1rem;
+}
+@media (max-width: 680px) {
+    html[data-filterium-dashboard-design="modern"] body {
+        padding: 0.55rem 0.55rem 1rem;
+    }
+    html[data-filterium-dashboard-design="modern"] body > .body {
+        border-radius: 12px;
+        padding: 0.8rem;
+    }
+}

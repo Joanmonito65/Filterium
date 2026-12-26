@@ -1060,7 +1060,7 @@ async function getLocalData() {
     return data;
 }
 
-async function backupUserData() {
+async function backupUserData(request = {}) {
     const userFilters = await µb.loadUserFilters();
 
     const userData = {
@@ -1081,9 +1081,11 @@ async function backupUserData() {
     const filename = i18n$('aboutBackupFilename')
         .replace('{{datetime}}', µb.dateNowToSensibleString())
         .replace(/ +/g, '_');
-    µb.restoreBackupSettings.lastBackupFile = filename;
-    µb.restoreBackupSettings.lastBackupTime = Date.now();
-    vAPI.storage.set(µb.restoreBackupSettings);
+    if ( request.preview !== true ) {
+        µb.restoreBackupSettings.lastBackupFile = filename;
+        µb.restoreBackupSettings.lastBackupTime = Date.now();
+        vAPI.storage.set(µb.restoreBackupSettings);
+    }
 
     const localData = await getLocalData();
 
@@ -1631,7 +1633,7 @@ async function getSupportData() {
 async function onMessage(request) {
     switch ( request.what ) {
     case 'backupUserData':
-        return backupUserData();
+        return backupUserData(request);
 
     case 'getLists':
         await µb.isReadyPromise;

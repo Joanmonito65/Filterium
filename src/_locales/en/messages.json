@@ -170,6 +170,10 @@
     "message": "Advanced rules",
     "description": "Popup shortcut to advanced rule controls"
   },
+  "filteriumRulesShort": {
+    "message": "Rules",
+    "description": "Short popup shortcut label for the rules dashboard"
+  },
   "filteriumUseClassic": {
     "message": "Use classic popup",
     "description": "Switch popup interface mode"
@@ -229,6 +233,90 @@
   "filteriumSettingsDesignLabel": {
     "message": "Settings page design",
     "description": "Select the Filterium or original uBlock Origin settings presentation"
+  },
+  "filteriumPageDesignsTitle": {
+    "message": "Dashboard page designs",
+    "description": "Heading for independent dashboard page design settings"
+  },
+  "filteriumPageDesignsIntro": {
+    "message": "Choose the Filterium or original uBlock layout independently for each page. Changes apply when you open that page.",
+    "description": "Explains per-page dashboard style settings"
+  },
+  "filteriumBackupTitle": {
+    "message": "Configuration backup and restore",
+    "description": "Heading for local configuration backup and restore"
+  },
+  "filteriumBackupIntro": {
+    "message": "Export or review selected local settings, lists, and rules. Backups do not include browsing history.",
+    "description": "Explains configuration backup scope"
+  },
+  "filteriumBackupSettings": {
+    "message": "General settings and appearance",
+    "description": "Backup category for general user settings and appearance"
+  },
+  "filteriumBackupLists": {
+    "message": "Filter list selections",
+    "description": "Backup category for enabled filter lists"
+  },
+  "filteriumBackupMyFilters": {
+    "message": "My filters",
+    "description": "Backup category for user filters"
+  },
+  "filteriumBackupRules": {
+    "message": "Dynamic and URL rules",
+    "description": "Backup category for user rule sets"
+  },
+  "filteriumBackupTrustedSites": {
+    "message": "Trusted sites",
+    "description": "Backup category for trusted sites"
+  },
+  "filteriumBackupAdvanced": {
+    "message": "Advanced settings",
+    "description": "Backup category for advanced settings"
+  },
+  "filteriumBackupExport": {
+    "message": "Export selected",
+    "description": "Export selected configuration categories"
+  },
+  "filteriumBackupImport": {
+    "message": "Import and review",
+    "description": "Open a configuration file for validation and preview"
+  },
+  "filteriumBackupReviewEyebrow": {
+    "message": "CONFIGURATION REVIEW",
+    "description": "Eyebrow shown before an import preview"
+  },
+  "filteriumBackupReviewTitle": {
+    "message": "Review backup changes",
+    "description": "Heading for import preview dialog"
+  },
+  "filteriumBackupRestartNote": {
+    "message": "Applying a restore restarts Filterium so the restored configuration can take effect. Only the selected categories below are merged; other current settings are kept.",
+    "description": "Explains restore behavior and confirmation scope"
+  },
+  "filteriumBackupApply": {
+    "message": "Apply selected changes",
+    "description": "Confirm the reviewed configuration restore"
+  },
+  "filteriumUpstreamProject": {
+    "message": "uBlock Origin upstream project",
+    "description": "Link to the original upstream project"
+  },
+  "filteriumProjectLicense": {
+    "message": "Filterium license (GPL-3.0)",
+    "description": "Link to the Filterium GPL-3.0 license"
+  },
+  "filteriumUpstreamLicense": {
+    "message": "uBlock Origin license",
+    "description": "Link to the upstream project license"
+  },
+  "filteriumProjectContributors": {
+    "message": "Filterium contributors",
+    "description": "Link to Filterium contributors on GitHub"
+  },
+  "filteriumUpstreamContributors": {
+    "message": "uBlock Origin contributors",
+    "description": "Link to upstream contributors on GitHub"
   },
   "filteriumDesignModern": {
     "message": "Filterium modern",

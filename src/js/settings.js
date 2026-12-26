@@ -25,102 +25,6 @@ import { i18n$ } from './i18n.js';
 
 /******************************************************************************/
 
-function handleImportFilePicker() {
-    const file = this.files[0];
-    if ( file === undefined || file.name === '' ) { return; }
-
-    const reportError = ( ) => {
-        window.alert(i18n$('aboutRestoreDataError'));
-    };
-
-    const expectedFileTypes = [
-        'text/plain',
-        'application/json',
-    ];
-    if ( expectedFileTypes.includes(file.type) === false ) {
-        return reportError();
-    }
-
-    const filename = file.name;
-    const fr = new FileReader();
-
-    fr.onload = function() {
-        let userData;
-        try {
-            userData = JSON.parse(this.result);
-            if ( typeof userData !== 'object' ) {
-                throw 'Invalid';
-            }
-            if ( typeof userData.userSettings !== 'object' ) {
-                throw 'Invalid';
-            }
-            if (
-                Array.isArray(userData.whitelist) === false &&
-                typeof userData.netWhitelist !== 'string'
-            ) {
-                throw 'Invalid';
-            }
-            if (
-                typeof userData.filterLists !== 'object' &&
-                Array.isArray(userData.selectedFilterLists) === false
-            ) {
-                throw 'Invalid';
-            }
-        }
-        catch {
-            userData = undefined;
-        }
-        if ( userData === undefined ) {
-            return reportError();
-        }
-        const time = new Date(userData.timeStamp);
-        const msg = i18n$('aboutRestoreDataConfirm')
-                        .replace('{{time}}', time.toLocaleString());
-        const proceed = window.confirm(msg);
-        if ( proceed !== true ) { return; }
-        vAPI.messaging.send('dashboard', {
-            what: 'restoreUserData',
-            userData,
-            file: filename,
-        });
-    };
-
-    fr.readAsText(file);
-}
-
-/******************************************************************************/
-
-function startImportFilePicker() {
-    const input = qs$('#restoreFilePicker');
-    // Reset to empty string, this will ensure an change event is properly
-    // triggered if the user pick a file, even if it is the same as the last
-    // one picked.
-    input.value = '';
-    input.click();
-}
-
-/******************************************************************************/
-
-async function exportToFile() {
-    const response = await vAPI.messaging.send('dashboard', {
-        what: 'backupUserData',
-    });
-    if (
-        response instanceof Object === false ||
-        response.userData instanceof Object === false
-    ) {
-        return;
-    }
-    vAPI.download({
-        'url': 'data:text/plain;charset=utf-8,' +
-               encodeURIComponent(JSON.stringify(response.userData, null, '  ')),
-        'filename': response.localData.lastBackupFile
-    });
-    onLocalDataReceived(response.localData);
-}
-
-/******************************************************************************/
-
 function onLocalDataReceived(details) {
     let v, unit;
     if ( typeof details.storageUsed === 'number' ) {
@@ -303,10 +207,7 @@ function onUserSettingsReceived(details) {
         dom.on(elem, 'change', onValueChanged);
     });
 
-    dom.on('#export', 'click', ( ) => { exportToFile(); });
-    dom.on('#import', 'click', startImportFilePicker);
     dom.on('#reset', 'click', resetUserData);
-    dom.on('#restoreFilePicker', 'change', handleImportFilePicker);
 
     synchronizeDOM();
 }

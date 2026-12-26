@@ -102,6 +102,64 @@ body > .fieldset a.info { text-decoration: none; }
     padding: 0.65rem 0.75rem !important;
     }
 .filterium-appearance { padding: 1rem 1.25rem; }
+.filterium-page-designs select { min-width: 11rem; }
+.filterium-backup-categories {
+    display: grid;
+    gap: 0.5rem 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    margin: 0.85rem 0;
+}
+.filterium-backup-categories > label {
+    align-items: center;
+    background: var(--surface-1);
+    border: 1px solid var(--settings-border);
+    border-radius: 10px;
+    display: flex;
+    gap: 0.55rem;
+    min-height: 42px;
+    padding: 0.45rem 0.65rem;
+}
+.filterium-backup-categories input { accent-color: rgb(var(--primary-50)); }
+.filterium-backup-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filterium-backup-actions button,
+.filterium-backup-preview button {
+    background: var(--surface-1);
+    border: 1px solid var(--settings-border);
+    border-radius: 9px;
+    color: var(--ink-1);
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+}
+.filterium-backup-actions button.primary,
+.filterium-backup-preview button.primary {
+    background: rgb(var(--primary-50));
+    border-color: rgb(var(--primary-50));
+    color: white;
+}
+.filterium-backup-status { color: var(--ink-2); min-height: 1.2em; }
+.filterium-backup-preview {
+    background: var(--settings-card);
+    border: 1px solid var(--settings-border);
+    border-radius: 16px;
+    box-shadow: 0 20px 70px rgb(0 0 0 / 28%);
+    color: var(--ink-1);
+    max-height: min(88vh, 680px);
+    max-width: min(680px, calc(100vw - 2rem));
+    overflow: auto;
+    padding: 1.2rem 1.3rem;
+    width: 100%;
+}
+.filterium-backup-preview::backdrop { background: rgb(9 14 12 / 58%); }
+.filterium-backup-preview h2 { margin: 0.2rem 0 0.6rem; }
+.filterium-backup-preview-changes { display: grid; gap: 0.55rem; padding-inline-start: 1.25rem; }
+.filterium-backup-preview-changes li { line-height: 1.45; }
+.filterium-backup-warning {
+    background: rgb(196 138 18 / 10%);
+    border-inline-start: 3px solid #c48a12;
+    border-radius: 6px;
+    color: var(--ink-2);
+    padding: 0.7rem 0.8rem;
+}
 .filterium-subsection-title {
     border-top: 1px solid var(--settings-border);
     margin-top: 0.9rem;

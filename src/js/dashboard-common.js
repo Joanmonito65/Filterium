@@ -211,3 +211,33 @@ self.uBlockDashboard.openOrSelectPage = function(url, options = {}) {
 // Open links in the proper window
 dom.attr('a', 'target', '_blank');
 dom.attr('a[href*="dashboard.html"]', 'target', '_parent');
+
+/******************************************************************************/
+
+// Filterium lets each dashboard pane retain the original layout or use its
+// own modern presentation. The setting is local and does not affect filtering.
+const filteriumPageDesigns = {
+    '3p-filters.html': 'filteriumDesignFilterLists',
+    '1p-filters.html': 'filteriumDesignMyFilters',
+    'dyna-rules.html': 'filteriumDesignRules',
+    'whitelist.html': 'filteriumDesignTrustedSites',
+    'support.html': 'filteriumDesignSupport',
+    'about.html': 'filteriumDesignAbout',
+};
+const filteriumPane = location.pathname.split('/').pop();
+const filteriumDesignSetting = filteriumPageDesigns[filteriumPane];
+if ( filteriumDesignSetting ) {
+    const style = document.createElement('link');
+    style.id = 'filterium-dashboard-page-style';
+    style.rel = 'stylesheet';
+    style.href = 'css/filterium-dashboard-pages.css';
+    document.head.append(style);
+    document.documentElement.dataset.filteriumDashboardDesign = 'modern';
+    vAPI.messaging.send('dashboard', { what: 'userSettings' }).then(settings => {
+        const design = settings?.[filteriumDesignSetting] === 'classic'
+            ? 'classic'
+            : 'modern';
+        document.documentElement.dataset.filteriumDashboardDesign = design;
+        style.disabled = design === 'classic';
+    });
+}

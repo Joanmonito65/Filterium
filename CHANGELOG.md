@@ -1,5 +1,16 @@
 # Filterium changes
 
+## Phase 9 configuration backup and per-page design — 2026-12-26
+
+- Added category-selected configuration export for general settings and appearance, filter-list selections, My filters, dynamic and URL rules, trusted sites, and advanced settings. Selecting every category produces the existing uBlock-compatible backup shape; selected exports use a versioned Filterium wrapper.
+- Added import validation and a category-by-category change review before restore. Partial imports merge only the selected categories into the current backup and use uBlock Origin's existing restore path. Backups exclude browsing history.
+- Added independent saved Filterium modern/original uBlock design selectors for Filter lists, My filters, My rules, Trusted sites, Support, and About.
+- Shortened the modern popup's advanced shortcut to “Rules”, updated About source and project links to the Filterium GitHub repository, and expanded visible credit to uBlock Origin, Raymond Hill, and upstream contributors.
+- Added Filterium-branded loading and paused toolbar icon variants to eliminate missing-icon errors after browser reload.
+- In Brave, reloaded the rebuilt extension, inspected the modern popup and Settings, and confirmed all six page-style controls and backup controls render. The import button opened the native file chooser, which the Computer Use bridge could not target; import parsing, preview, and restore remain unverified in the live browser. No real configuration was exported or modified.
+- Added no further third-party filter list: the reviewed candidate had unclear redistribution terms. The existing verified list catalog and optional-list controls remain available.
+- Targeted ESLint, JavaScript syntax checks, locale JSON parsing, and Chromium MV2 build passed. The full repository lint remains blocked by 82 errors in unrelated upstream/platform files.
+
 ## Phase 8 filter explanations and UI customization — 2026-12-25
 
 - Added a plain-language logger summary based on uBO's recorded decision code, request type, target hostname, exact rule text, and reverse-lookup list results. Missing rule or list data is labeled unavailable; the explanation does not guess why a rule matched.
