@@ -47,8 +47,8 @@ textarea {
     align-items: center;
     }
 #showpopup img {
-    filter: grayscale(100%);
-    height: auto;
+    height: 1em;
+    object-fit: contain;
     width: 1em;
     }
 #info {
