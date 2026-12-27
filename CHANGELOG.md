@@ -1,5 +1,14 @@
 # Filterium changes
 
+## Phase 14 testing and quality assurance — 2026-12-27
+
+- Compared both saved project specifications. They agree Phase 14 is testing and quality assurance; the master specification adds explicit checks for the element picker and zapper, advanced mode, deduplication analysis, compatibility assistant, and statistics.
+- Rebuilt the Chromium Manifest V2 extension and validated the generated manifest, version fields, permissions against the recorded uBlock Origin 1.78.2 baseline, and ZIP contents.
+- In Brave, opened the modern popup and Settings. Statistics showed real cumulative counters and list-cache details; its advanced diagnostics were read-only. The filter-list page showed cached list counts and update status. Exact overlap analysis completed for 9 enabled cached lists and 182,143 parsed lines; it reported 204 rejected non-comment lines and only exact parsed-line overlap.
+- The logger captured requests after reloading the existing Google search tab. Its rows showed blocked, allowed, modified, and scriptlet decisions, and filtering by `gstatic.com` narrowed the visible rows; clearing the search restored them. The extension Errors panel listed only the expected Manifest V2 deprecation warning, with no runtime extension error. Earlier Brave checks cover both popup modes, interface switching, compatibility assistant, and the latest Settings and Trusted sites UI.
+- Repository-wide lint still reports 82 existing findings across upstream and other platform files; none points to the current Settings script. The root package has no test suite, and the upstream Node test harness cannot run here because Mocha and esm-world are absent.
+- Full live regression coverage remains incomplete for custom-list installation and updates, profile apply/CRUD, advanced rules, logger export/settings, picker/zapper actions, backup restore, browser-restart persistence, page-console errors, and performance benchmarks. The manual list-update button did not provide a visible result during this pass, so its operation is not counted as verified. No release was created.
+
 ## Phase 13 privacy and performance — 2026-12-27
 
 - Matched every Filterium brand mark and Chromium toolbar icon to the exact SVG shown in the README. Corrected the icon renderer's viewBox scaling and made active, inactive, and loading variants retain the same artwork; existing badge text and status colors still communicate protection state.
