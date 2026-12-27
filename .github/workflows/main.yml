@@ -50,17 +50,20 @@ jobs:
       - name: Assemble release notes
         run: |
           > release.body.txt
-          grep -m1 -B10000 -- "----------" CHANGELOG.md >> release.body.txt
+          awk '/^## / { if (seen) exit; seen=1 } { print }' CHANGELOG.md >> release.body.txt
           sed -e 's/%version%/${{ env.VERSION }}/g' .github/workflows/RELEASE.HEAD.md >> release.body.txt
       - name: Create GitHub release
         id: create_release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create ${{ env.VERSION }} \
-            --title "${{ env.VERSION }}" \
-            --prerelease \
-            --draft \
+          release_args=()
+          if [[ "$VERSION" =~ [abp]x ]]; then
+            release_args+=(--prerelease)
+          fi
+          gh release create "$VERSION" \
+            --title "$VERSION" \
+            "${release_args[@]}" \
             --notes-file release.body.txt
-          gh release upload ${{ env.VERSION }} \
-            dist/build/Filterium_${{ env.VERSION }}.chromium.zip
+          gh release upload "$VERSION" \
+            "dist/build/Filterium_${VERSION}.chromium.zip"

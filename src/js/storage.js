@@ -40,6 +40,7 @@ import {
 import { ubolog, ubologSet } from './console.js';
 
 import cosmeticFilteringEngine from './cosmetic-filtering.js';
+import { filteriumAssetSources } from './filterium-assets.js';
 import { getTrustedTokens } from './trusted-tokens.js';
 import { hostnameFromURI } from './uri-utils.js';
 import io from './assets.js';
@@ -782,6 +783,13 @@ onBroadcast(msg => {
 
     for ( const [ assetKey, asset ] of Object.entries(registeredAssets) ) {
         if ( asset.content !== 'filters' ) { continue; }
+        newAvailableLists[assetKey] = Object.assign({}, asset);
+    }
+
+    // Keep Filterium's optional subscriptions available when an upstream
+    // assets.json refresh replaces the cached upstream registry.
+    for ( const [ assetKey, asset ] of Object.entries(filteriumAssetSources) ) {
+        await io.registerAssetSource(assetKey, asset);
         newAvailableLists[assetKey] = Object.assign({}, asset);
     }
 

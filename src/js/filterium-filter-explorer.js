@@ -30,7 +30,7 @@ const categoryMatches = {
     security: list => groupOf(list) === 'malware' ||
         hasTag(list, [ 'malware', 'phishing', 'security' ]),
     regions: list => groupOf(list) === 'regions',
-    siteAnnoyances: list => groupOf(list) === 'annoyances' &&
+    siteAnnoyances: list =>
         hasTag(list, [ 'website', 'websites', 'website-specific', 'site-specific' ]),
     custom: list => [ 'custom', 'user' ].includes(groupOf(list)),
     core: list => [ 'default', 'multipurpose', 'unknown' ].includes(groupOf(list)),

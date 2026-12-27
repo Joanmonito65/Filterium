@@ -306,14 +306,11 @@ const renderFilterLists = ( ) => {
 
 const renderWidgets = ( ) => {
     const updating = dom.cl.has(dom.body, 'updating');
-    const hasObsolete = qs$('#lists .listEntry.checked.obsolete:not(.toRemove)') !== null;
     dom.cl.toggle('#buttonApply', 'disabled',
         filteringSettingsHash === hashFromCurrentFromSettings()
     );
     dom.cl.toggle('#buttonUpdate', 'active', updating);
-    dom.cl.toggle('#buttonUpdate', 'disabled',
-        updating === false && hasObsolete === false
-    );
+    dom.cl.toggle('#buttonUpdate', 'disabled', updating);
 };
 
 /******************************************************************************/
@@ -642,11 +639,26 @@ dom.on('#buttonApply', 'click', ( ) => { buttonApplyHandler(); });
 /******************************************************************************/
 
 const buttonUpdateHandler = async ( ) => {
+    const status = qs$('#filteriumListActionStatus');
+    if ( status !== null ) { status.textContent = ''; }
     dom.cl.remove('#lists .listEntry.stickied', 'stickied');
-    await selectFilterLists();
-    dom.cl.add(dom.body, 'updating');
-    renderWidgets();
-    vAPI.messaging.send('dashboard', { what: 'updateNow' });
+    try {
+        await selectFilterLists();
+        dom.cl.add(dom.body, 'updating');
+        renderWidgets();
+        await vAPI.messaging.send('dashboard', { what: 'updateNow' });
+        if ( status !== null ) {
+            status.textContent = i18n$('filteriumListUpdateRequested') ||
+                'Update requested. Per-list status will update as each list completes.';
+        }
+    } catch {
+        dom.cl.remove(dom.body, 'updating');
+        renderWidgets();
+        if ( status !== null ) {
+            status.textContent = i18n$('filteriumListUpdateError') ||
+                'Could not start the filter-list update.';
+        }
+    }
 };
 
 dom.on('#buttonUpdate', 'click', ( ) => { buttonUpdateHandler(); });
@@ -894,7 +906,7 @@ self.hasUnsavedData = function() {
 renderFilterLists().then(( ) => {
     const buttonUpdate = qs$('#buttonUpdate');
     if ( dom.cl.has(buttonUpdate, 'active') ) { return; }
-    if ( dom.cl.has(buttonUpdate, 'disabled') ) { return; }
+    if ( qs$('#lists .listEntry.checked.obsolete:not(.toRemove)') === null ) { return; }
     if ( listsetDetails.autoUpdate !== true ) { return; }
     buttonUpdateHandler();
 });

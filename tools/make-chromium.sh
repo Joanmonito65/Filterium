@@ -29,6 +29,9 @@ make_zip() {
     archive_name="$1"
     folder_name="$2"
     pushd "$(dirname "$DES")" > /dev/null
+    # Rebuild the archive from the current folder instead of retaining entries
+    # that may have been removed from the previous build.
+    rm -f "$archive_name"
     if command -v zip > /dev/null 2>&1; then
         zip "$archive_name" -qr "$folder_name"/*
     else

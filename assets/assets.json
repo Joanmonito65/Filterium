@@ -479,7 +479,7 @@
 		"licenseURL": "https://github.com/Stevoisiak/Stevos-AI-Blocklist/blob/main/LICENSE.txt",
 		"contentURL": "https://raw.githubusercontent.com/Stevoisiak/Stevos-AI-Blocklist/refs/heads/main/GenAI-Blocklist.txt",
 		"supportURL": "https://github.com/Stevoisiak/Stevos-AI-Blocklist",
-		"filteriumNotice": "Some source rules require trusted-filter status and may be ignored by default. Filterium does not change the upstream trusted-list setting. Review the source documentation before enabling this list."
+		"filteriumNotice": "The current source includes a trusted-only network rule and one cosmetic rule rejected by the upstream parser on the 1.78.2 baseline. The rejected rule will not apply. Source contents can change as updates arrive. Filterium does not change trusted-list settings; review the source before enabling."
 	},
 	"easylist-newsletters": {
 		"content": "filters",

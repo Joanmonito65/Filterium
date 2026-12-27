@@ -2,12 +2,12 @@
   "name": "filterium",
   "version": "1.0.0",
   "filteriumStage": "",
-  "filteriumBuild": 5,
+  "filteriumBuild": 7,
   "description": "Development tools for Filterium, an independent uBlock Origin fork",
   "type": "module",
   "scripts": {
     "lint": "eslint --no-warn-ignored --ignore-pattern \"**/lib/\" --ignore-pattern \"**/npm/\" -- \"./src/js/*.js\" \"./src/js/**/*.js\" \"./**/*.json\" \"./platform/**/*.js\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/filterium-assets.test.js"
   },
   "repository": {
     "type": "git",

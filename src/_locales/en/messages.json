@@ -1022,6 +1022,14 @@
     "message": "uBlock Origin cloud-storage documentation",
     "description": "Link label for the upstream cloud storage documentation"
   },
+  "filteriumListUpdateRequested": {
+    "message": "Update requested. Per-list status will update as each list completes.",
+    "description": "Status shown after the user manually requests filter-list updates"
+  },
+  "filteriumListUpdateError": {
+    "message": "Could not start the filter-list update.",
+    "description": "Status shown when a manual filter-list update request fails to start"
+  },
   "settingsAdvancedUserPrompt": {
     "message": "I am an advanced user",
     "description": "Checkbox to let user access advanced, technical features"
