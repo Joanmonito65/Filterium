@@ -15,7 +15,7 @@
 
 <body>
 <header class="settings-hero">
-    <div class="settings-brand-mark" aria-hidden="true">F</div>
+    <div class="settings-brand-mark" aria-hidden="true"><img src="img/filterium-mark.svg" alt=""></div>
     <div>
         <p class="settings-eyebrow" data-i18n="filteriumSettingsEyebrow" data-i18n-fallback="FILTERIUM CONTROL CENTER">_</p>
         <h1 data-i18n="settingsPageName" data-i18n-fallback="Settings">_</h1>
@@ -26,8 +26,14 @@
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="collapseBlocked" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsCollapseBlockedPrompt">_</span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="showIconBadge" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsIconBadgePrompt">_</span></label></div>
     <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="contextMenuEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsContextMenuPrompt">_</span></label></div>
-    <div class="li"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cloudStorageEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsCloudStorageEnabledPrompt">_</span>&nbsp;<a class="fa-icon info" href="https://github.com/gorhill/uBlock/wiki/Cloud-storage" target="_blank">info-circle</a></span></label></div>
-    <div class="li filterium-cloud-sync-note" role="note" data-i18n="filteriumCloudSyncNotice" data-i18n-fallback="Cloud sync is off by default. When enabled, uBlock Origin shows user-initiated Push/Pull controls that use this browser’s sync storage.">_</div>
+    <div class="li filterium-cloud-sync-setting">
+        <label><span class="input checkbox"><input type="checkbox" data-setting-name="cloudStorageEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsCloudStorageEnabledPrompt">_</span></label>
+        <button id="filteriumCloudSyncInfo" class="fa-icon info filterium-cloud-sync-info" type="button" title="Cloud sync information" aria-label="Cloud sync information" aria-expanded="false" aria-controls="filteriumCloudSyncDetails">info-circle</button>
+        <div id="filteriumCloudSyncDetails" class="filterium-cloud-sync-details" role="note" hidden>
+            <p data-i18n="filteriumCloudSyncNotice" data-i18n-fallback="Cloud sync is off by default. When enabled, uBlock Origin shows user-initiated Push/Pull controls that use this browser’s sync storage.">_</p>
+            <a href="https://github.com/gorhill/uBlock/wiki/Cloud-storage" target="_blank" rel="noopener noreferrer" data-i18n="filteriumCloudSyncLearnMore" data-i18n-fallback="uBlock Origin cloud-storage documentation">_</a>
+        </div>
+    </div>
 </div>
 <hr>
 <div class="fieldset">

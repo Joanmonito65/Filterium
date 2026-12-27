@@ -49,13 +49,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--compat-accent);
     width: 40px;
     height: 40px;
     place-items: center;
-    border-radius: 13px;
-    background: var(--compat-accent);
-    color: #fff;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.08em;
 }
+.assistant-mark img { display: block; height: 100%; width: 100%; }
 .assistant-brand span:last-child { display: grid; }
 .assistant-brand small, .assistant-eyebrow { color: var(--compat-accent-strong); font-size: 0.67rem; font-weight: 750; letter-spacing: 0.12em; }
 .assistant-brand strong { font-size: 0.92rem; }

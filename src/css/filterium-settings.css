@@ -21,19 +21,11 @@ body {
     margin: 0.75rem var(--font-size) 1.25rem;
     }
 .settings-brand-mark {
-    align-items: center;
-    background: rgb(var(--primary-50));
-    border-radius: 18px;
-    box-shadow: 0 8px 18px rgb(18 65 56 / 20%);
-    color: white;
-    display: flex;
+    display: grid;
     flex: 0 0 52px;
-    font-size: 32px;
-    font-weight: 800;
     height: 52px;
-    justify-content: center;
-    letter-spacing: -0.08em;
     }
+.settings-brand-mark img { display: block; height: 100%; width: 100%; }
 .settings-eyebrow {
     color: rgb(var(--primary-40));
     font-size: 0.68rem;
@@ -101,15 +93,58 @@ body > .fieldset a.info { text-decoration: none; }
     min-height: auto !important;
     padding: 0.65rem 0.75rem !important;
     }
-.filterium-cloud-sync-note {
+.filterium-cloud-sync-setting {
+    align-items: center;
+    display: grid;
+    gap: 0.45rem 0.75rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    position: relative;
+    }
+.filterium-cloud-sync-setting > label { min-width: 0; }
+.filterium-cloud-sync-info {
+    align-items: center;
+    background: var(--surface-1);
+    border: 1px solid var(--settings-border);
+    border-radius: 50%;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    width: 34px;
+    }
+.filterium-cloud-sync-info:hover,
+.filterium-cloud-sync-info[aria-expanded="true"] {
+    background: var(--surface-2);
+    border-color: rgb(var(--primary-50));
+    color: var(--ink-1);
+    }
+.filterium-cloud-sync-info:focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: 2px;
+    }
+.filterium-cloud-sync-details {
     background: var(--surface-2);
     border-inline-start: 3px solid rgb(var(--primary-50));
-    border-radius: 8px;
+    border-radius: 9px;
     color: var(--ink-2);
     font-size: 0.82rem;
+    grid-column: 1 / -1;
     line-height: 1.5;
-    margin-top: 0.35rem !important;
-    padding: 0.65rem 0.75rem !important;
+    padding: 0.7rem 0.8rem;
+    }
+.filterium-cloud-sync-details[hidden] { display: none; }
+.filterium-cloud-sync-details p { margin: 0 0 0.35rem; }
+.filterium-cloud-sync-details a {
+    color: rgb(var(--primary-40));
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    }
+.filterium-cloud-sync-details a:focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: 2px;
     }
 .filterium-appearance { padding: 1rem 1.25rem; }
 .filterium-page-designs select { min-width: 11rem; }

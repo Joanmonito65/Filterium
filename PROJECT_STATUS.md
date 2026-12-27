@@ -33,6 +33,13 @@
 | 13. Privacy and performance | Complete | Audited Filterium-specific network, storage, permissions, dependencies, and background behavior. Kept uBlock Origin's `storage.sync` adapter and setting available as requested; sync remains off by default, with user-initiated Push/Pull controls. Added the Settings explanation and `PRIVACY.md`, and updated the README and Filterium-only wiki page. Chromium MV2 build, manifest/ZIP/CRX checks, and a Brave reload passed. In Brave, confirmed the sync control is available and unchecked by default and the filter-list explorer still shows list data and update controls. Did not modify settings or lists. |
 | 14. Testing and QA | In progress | Targeted ESLint, changed JavaScript syntax, locale JSON, Chromium MV2 build, generated manifest fields, ZIP contents, and CRX v3 header pass. In Brave, confirmed the reloaded Phase 12 modern popup shows the Filterium mark, real cumulative and per-page counts, controls, and all content in one view; opened Settings and About and verified the Filterium version, repo/wiki/license links, upstream/Raymond Hill credit, and source attribution. The About localization placeholders were corrected after finding doubled headings. The Statistics page displays real global/current-site data and filter-list status, while browser-internal pages show site data as unavailable. Previous Phase 9 backup testing remains limited by the native file chooser; no user configuration was exported or changed. A repository-wide `npm run lint` still reports 82 errors in unrelated upstream/platform files. |
 
+## Latest UI follow-up — 2026-12-27
+
+- Used the README's src/img/filterium-mark.svg as the canonical artwork for settings, filter lists, the compatibility page, the asset viewer, and the click-to-load page. Corrected Chromium PNG viewBox scaling, matched the SVG contours, and made active, inactive, and loading toolbar assets byte-identical per size.
+- Moved the cloud-sync explanation into an accessible, keyboard-operable info disclosure and kept its upstream documentation link. Did not change cloud sync, filter-list update, theme, or accent preferences.
+- Refined the modern Trusted sites controls and editor typography, spacing, and gutter.
+- Rebuilt the Chromium MV2 folder and ZIP. In Brave, reloaded the installed unpacked extension and checked its toolbar logo, filter-list branding, cloud-sync disclosure, and Trusted sites layout.
+
 ## Known issues and next tasks
 
 - Verify selection persistence across a full browser restart; switching and popup re-opening were confirmed in the current Brave session.

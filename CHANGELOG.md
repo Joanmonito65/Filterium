@@ -2,6 +2,11 @@
 
 ## Phase 13 privacy and performance — 2026-12-27
 
+- Matched every Filterium brand mark and Chromium toolbar icon to the exact SVG shown in the README. Corrected the icon renderer's viewBox scaling and made active, inactive, and loading variants retain the same artwork; existing badge text and status colors still communicate protection state.
+- Replaced the cloud-sync explanation card with a compact accessible info button that expands the same explanation and links to upstream cloud-storage documentation. Cloud sync remains opt-in and filter-list updates remain available.
+- Replaced remaining custom-page F tiles and upstream logo assets on Filterium-branded pages with the canonical mark. Refined the modern Trusted sites action row and editor spacing, gutter, and text readability.
+- Confirmed Settings is using the default System theme with its custom accent disabled. The green-teal accent is the built-in Filterium palette, so no user preference was changed.
+
 - Preserved uBlock Origin's Chromium cloud-storage adapter and Settings control. Cloud sync support remains off by default, with user-initiated Push/Pull actions; local configuration backup and restore remain available.
 - Added a Settings note and `PRIVACY.md`, linked from About. Updated the README and Filterium additions wiki to distinguish local storage and optional browser sync from the network requests required for enabled filter-list subscriptions and configured upstream assets.
 - Kept the upstream filter engine, list update path, permissions, and scheduled maintenance behavior. Added no runtime dependencies, telemetry, or Filterium background polling.

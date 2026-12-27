@@ -42,19 +42,17 @@ function New-FilteriumIcon {
         $graphics.Clear([System.Drawing.Color]::Transparent)
         $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
         $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-        $graphics.ScaleTransform($scale, $scale)
+        # SVG paths below use a 64 by 64 viewBox. Scale the design to the
+        # requested icon size, then apply the 4x supersampling factor.
+        $designScale = ($Size * $scale) / 64.0
+        $graphics.ScaleTransform($designScale, $designScale)
 
-        if ( $Variant -eq 'off' ) {
-            $background = [System.Drawing.ColorTranslator]::FromHtml('#202829')
-            $shield = [System.Drawing.ColorTranslator]::FromHtml('#758480')
-            $inset = [System.Drawing.ColorTranslator]::FromHtml('#30393A')
-            $letter = [System.Drawing.ColorTranslator]::FromHtml('#E6EEEC')
-        } else {
-            $background = [System.Drawing.ColorTranslator]::FromHtml('#172526')
-            $shield = [System.Drawing.ColorTranslator]::FromHtml('#35C7B2')
-            $inset = [System.Drawing.ColorTranslator]::FromHtml('#1B3838')
-            $letter = [System.Drawing.ColorTranslator]::FromHtml('#E8FFFB')
-        }
+        # All toolbar states use the exact README mark. Protection state is
+        # communicated by the existing badge/title, not by recoloring the logo.
+        $background = [System.Drawing.ColorTranslator]::FromHtml('#172526')
+        $shield = [System.Drawing.ColorTranslator]::FromHtml('#35C7B2')
+        $inset = [System.Drawing.ColorTranslator]::FromHtml('#1B3838')
+        $letter = [System.Drawing.ColorTranslator]::FromHtml('#E8FFFB')
 
         $backgroundBrush = [System.Drawing.SolidBrush]::new($background)
         $shieldBrush = [System.Drawing.SolidBrush]::new($shield)
@@ -62,42 +60,78 @@ function New-FilteriumIcon {
         $letterBrush = [System.Drawing.SolidBrush]::new($letter)
         $graphics.FillPath($backgroundBrush, $backgroundPath)
 
-        $shieldPoints = [System.Drawing.PointF[]]@(
+        # Match the canonical Filterium mark in src/img/filterium-mark.svg.
+        $shieldPath.StartFigure()
+        $shieldPath.AddLine(
             [System.Drawing.PointF]::new(32, 8),
+            [System.Drawing.PointF]::new(50, 15)
+        )
+        $shieldPath.AddLine(
             [System.Drawing.PointF]::new(50, 15),
+            [System.Drawing.PointF]::new(50, 30)
+        )
+        $shieldPath.AddBezier(
             [System.Drawing.PointF]::new(50, 30),
-            [System.Drawing.PointF]::new(45, 42),
+            [System.Drawing.PointF]::new(50, 42),
+            [System.Drawing.PointF]::new(43, 51),
+            [System.Drawing.PointF]::new(32, 57)
+        )
+        $shieldPath.AddBezier(
             [System.Drawing.PointF]::new(32, 57),
-            [System.Drawing.PointF]::new(19, 42),
+            [System.Drawing.PointF]::new(21, 51),
+            [System.Drawing.PointF]::new(14, 42),
+            [System.Drawing.PointF]::new(14, 30)
+        )
+        $shieldPath.AddLine(
             [System.Drawing.PointF]::new(14, 30),
             [System.Drawing.PointF]::new(14, 15)
         )
-        $insetPoints = [System.Drawing.PointF[]]@(
+        $shieldPath.CloseFigure()
+
+        $insetPath.StartFigure()
+        $insetPath.AddLine(
             [System.Drawing.PointF]::new(32, 14),
+            [System.Drawing.PointF]::new(44, 19)
+        )
+        $insetPath.AddLine(
             [System.Drawing.PointF]::new(44, 19),
+            [System.Drawing.PointF]::new(44, 30)
+        )
+        $insetPath.AddBezier(
             [System.Drawing.PointF]::new(44, 30),
-            [System.Drawing.PointF]::new(40, 39),
+            [System.Drawing.PointF]::new(44, 38),
+            [System.Drawing.PointF]::new(39.5, 44),
+            [System.Drawing.PointF]::new(32, 48)
+        )
+        $insetPath.AddBezier(
             [System.Drawing.PointF]::new(32, 48),
-            [System.Drawing.PointF]::new(24, 39),
+            [System.Drawing.PointF]::new(24.5, 44),
+            [System.Drawing.PointF]::new(20, 38),
+            [System.Drawing.PointF]::new(20, 30)
+        )
+        $insetPath.AddLine(
             [System.Drawing.PointF]::new(20, 30),
             [System.Drawing.PointF]::new(20, 19)
         )
-        $shieldPath.AddPolygon($shieldPoints)
-        $insetPath.AddPolygon($insetPoints)
+        $insetPath.CloseFigure()
         $graphics.FillPath($shieldBrush, $shieldPath)
         $graphics.FillPath($insetBrush, $insetPath)
 
-        $graphics.FillRectangle($letterBrush, 23, 22, 20, 5)
-        $graphics.FillRectangle($letterBrush, 23, 31, 14, 5)
-        $graphics.FillRectangle($letterBrush, 23, 31, 5, 17)
-
-        if ( $Variant -eq 'loading' ) {
-            $loadingBrush = [System.Drawing.SolidBrush]::new(
-                [System.Drawing.ColorTranslator]::FromHtml('#FFC857')
-            )
-            $graphics.FillEllipse($loadingBrush, 44, 12, 8, 8)
-            $loadingBrush.Dispose()
-        }
+        $letterPoints = [System.Drawing.PointF[]]@(
+            [System.Drawing.PointF]::new(23, 22),
+            [System.Drawing.PointF]::new(43, 22),
+            [System.Drawing.PointF]::new(43, 27),
+            [System.Drawing.PointF]::new(28, 27),
+            [System.Drawing.PointF]::new(28, 33),
+            [System.Drawing.PointF]::new(41, 33),
+            [System.Drawing.PointF]::new(41, 38),
+            [System.Drawing.PointF]::new(28, 38),
+            [System.Drawing.PointF]::new(28, 48),
+            [System.Drawing.PointF]::new(23, 48)
+        )
+        $letterPath = [System.Drawing.Drawing2D.GraphicsPath]::new()
+        $letterPath.AddPolygon($letterPoints)
+        $graphics.FillPath($letterBrush, $letterPath)
 
         $graphics.ResetTransform()
         $scaledGraphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
@@ -112,6 +146,7 @@ function New-FilteriumIcon {
         $backgroundPath.Dispose()
         $shieldPath.Dispose()
         $insetPath.Dispose()
+        if ( $letterPath ) { $letterPath.Dispose() }
         $scaledGraphics.Dispose()
         $graphics.Dispose()
         $bitmap.Dispose()

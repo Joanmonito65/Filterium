@@ -35,12 +35,8 @@
     width: 38px;
     height: 38px;
     place-items: center;
-    border-radius: 11px;
-    background: rgb(var(--primary-50));
-    color: white;
-    font-size: 21px;
-    font-weight: 750;
 }
+.filterium-explorer-mark img { display: block; height: 100%; width: 100%; }
 .filterium-list-categories {
     display: flex;
     flex-wrap: wrap;

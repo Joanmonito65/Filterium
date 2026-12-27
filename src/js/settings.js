@@ -153,6 +153,32 @@ function applySettingsDesign(value) {
 
 /******************************************************************************/
 
+function setupCloudSyncInfo() {
+    const button = qs$('#filteriumCloudSyncInfo');
+    const details = qs$('#filteriumCloudSyncDetails');
+    if ( button === null || details === null ) { return; }
+
+    const setExpanded = expanded => {
+        details.hidden = !expanded;
+        button.setAttribute('aria-expanded', String(expanded));
+    };
+
+    dom.on(button, 'click', () => {
+        setExpanded(details.hidden);
+    });
+    document.addEventListener('click', ev => {
+        if ( button.contains(ev.target) || details.contains(ev.target) ) { return; }
+        setExpanded(false);
+    });
+    document.addEventListener('keydown', ev => {
+        if ( ev.key !== 'Escape' || details.hidden ) { return; }
+        setExpanded(false);
+        button.focus();
+    });
+}
+
+/******************************************************************************/
+
 function onValueChanged(ev) {
     const input = ev.target;
     const name = dom.attr(input, 'data-setting-name');
@@ -229,6 +255,8 @@ vAPI.messaging.send('dashboard', { what: 'userSettings' }).then(result => {
 vAPI.messaging.send('dashboard', { what: 'getLocalData' }).then(result => {
     onLocalDataReceived(result);
 });
+
+setupCloudSyncInfo();
 
 // https://github.com/uBlockOrigin/uBlock-issues/issues/591
 dom.on(
