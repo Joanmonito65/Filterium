@@ -51,7 +51,7 @@ For local testing, open Chromium's extensions page, enable Developer mode, choos
 
 ## Privacy and scope
 
-The popup adds no telemetry or analytics. Filter-list updates continue to use their configured source URLs. Request counts, user rules, and settings use browser storage. The upstream cloud-storage control is still present and disabled by default in this phase; removing that path is part of the privacy phase.
+Filterium does not include telemetry, external analytics, advertising, accounts, or a browsing-history collection feature. Settings, rules, interface preferences, and available request counters stay in browser-local extension storage by default. The existing uBlock Origin cloud-storage option remains available in Settings and is off by default; if enabled, its dashboard offers user-initiated Push/Pull for configuration data using the browser's sync storage. Filter lists and other configured uBlock Origin assets may be fetched from their selected source URLs so subscriptions can update; these necessary requests are not analytics. Filterium adds no recurring background polling or runtime dependencies. See [PRIVACY.md](PRIVACY.md) for the data and network details.
 
 Filterium targets Chromium Manifest V2 and preserves the upstream MV2 filtering engine.
 

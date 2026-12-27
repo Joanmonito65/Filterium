@@ -1014,6 +1014,10 @@
     "message": "Enable cloud storage support",
     "description": ""
   },
+  "filteriumCloudSyncNotice": {
+    "message": "Cloud sync is off by default. When enabled, uBlock Origin shows user-initiated Push/Pull controls that use this browser’s sync storage.",
+    "description": "Filterium notice explaining that optional upstream cloud synchronization is disabled until the user enables it"
+  },
   "settingsAdvancedUserPrompt": {
     "message": "I am an advanced user",
     "description": "Checkbox to let user access advanced, technical features"

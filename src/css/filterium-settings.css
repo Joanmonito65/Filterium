@@ -101,6 +101,16 @@ body > .fieldset a.info { text-decoration: none; }
     min-height: auto !important;
     padding: 0.65rem 0.75rem !important;
     }
+.filterium-cloud-sync-note {
+    background: var(--surface-2);
+    border-inline-start: 3px solid rgb(var(--primary-50));
+    border-radius: 8px;
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 0.35rem !important;
+    padding: 0.65rem 0.75rem !important;
+    }
 .filterium-appearance { padding: 1rem 1.25rem; }
 .filterium-page-designs select { min-width: 11rem; }
 .filterium-backup-categories {

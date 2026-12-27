@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Phase 13 privacy and performance — 2026-12-27
+
+- Preserved uBlock Origin's Chromium cloud-storage adapter and Settings control. Cloud sync support remains off by default, with user-initiated Push/Pull actions; local configuration backup and restore remain available.
+- Added a Settings note and `PRIVACY.md`, linked from About. Updated the README and Filterium additions wiki to distinguish local storage and optional browser sync from the network requests required for enabled filter-list subscriptions and configured upstream assets.
+- Kept the upstream filter engine, list update path, permissions, and scheduled maintenance behavior. Added no runtime dependencies, telemetry, or Filterium background polling.
+
 ## Phase 12 branding and attribution — 2026-12-26
 
 - Replaced the flat blue F tile with a Filterium shield-and-F mark in the extension icon sizes, popup, dashboard, and About page. Added a PowerShell asset generator for consistent icon variants.
