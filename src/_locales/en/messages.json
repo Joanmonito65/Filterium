@@ -1026,6 +1026,10 @@
     "message": "Update requested. Per-list status will update as each list completes.",
     "description": "Status shown after the user manually requests filter-list updates"
   },
+  "filteriumListUpdateComplete": {
+    "message": "Update cycle finished. Review each list status below.",
+    "description": "Status shown when a filter-list update cycle completes"
+  },
   "filteriumListUpdateError": {
     "message": "Could not start the filter-list update.",
     "description": "Status shown when a manual filter-list update request fails to start"

@@ -39,10 +39,18 @@ onBroadcast(msg => {
     case 'assetUpdated':
         updateAssetStatus(msg);
         break;
-    case 'assetsUpdated':
+    case 'assetsUpdated': {
         dom.cl.remove(dom.body, 'updating');
         renderWidgets();
+        // This event ends an update cycle; it does not guarantee every asset
+        // succeeded. Per-list status remains the source of truth.
+        const updateStatus = qs$('#filteriumListActionStatus');
+        if ( updateStatus !== null && updateStatus.textContent !== '' ) {
+            updateStatus.textContent = i18n$('filteriumListUpdateComplete') ||
+                'Update cycle finished. Review each list status below.';
+        }
         break;
+    }
     case 'staticFilteringDataChanged':
         renderFilterLists();
         break;

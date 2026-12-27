@@ -3,8 +3,9 @@
 ## Phase 14 testing and quality assurance — 2026-12-27
 
 - Fixed Filterium optional-list registration so it is restored into the runtime registry after the upstream asset index refreshes. Rechecked that its metadata matches the packaged asset index and it remains disabled by default.
+- Fixed the filter-list page so its queued message advances after the upstream `assetsUpdated` event and directs users to each list's own status. Reloaded the existing Brave test install and verified the completion message. The Errors page showed only Chromium's expected Manifest V2 deprecation warning.
 - Fixed the website-specific category matcher so lists tagged for specific sites appear even when their upstream group is not Annoyances. Brave showed 73 available lists and one matching entry.
-- Enabled the manual Update action when no checked list is currently marked stale. Added accessible localized feedback for a queued update request and for an update request that cannot start; the live request state was visible, but successful list download completion was not verified.
+- Enabled the manual Update action when no checked list is currently marked stale. Added accessible localized feedback for queued, failed-to-start, and completed update cycles. In Brave, the manual action reached the completion event and Statistics showed 9 enabled lists, 9 cached, 0 missing, 0 due, and “Up to date.” This verifies the cycle and status path, not that every subscription fetched new data when no list was due.
 - Ran the current optional list through the upstream 1.78.2 filter parser. It accepted 2,342 of 2,344 filter lines; one needs trusted-source status and one cosmetic rule was rejected. Added that limitation to the list details warning.
 - Added a focused Node test for Filterium's optional list metadata and default-disabled state. Targeted ESLint and `npm test` passed.
 - Compared both saved project specifications. They agree Phase 14 is testing and quality assurance; the master specification adds explicit checks for the element picker and zapper, advanced mode, deduplication analysis, compatibility assistant, and statistics.
