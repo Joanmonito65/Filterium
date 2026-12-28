@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Unreleased
+
+- Reflow the expanded popup into two columns at short viewport heights while retaining descriptions and controls.
+- Add an all-page appearance preset alongside individual choices for the logger and dashboard navigation.
+- Add modern cosmetic styling for logger controls and dashboard navigation.
+
 ## Filterium 1.0.2x1.78.2 — Compact labeled popup — 2026-12-28
 
 - Refined the modern popup to keep the tall compact proportions of the upstream popup. The Filterium mark, site protection state, request counts, and action labels are visible without a large description block.

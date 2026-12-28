@@ -467,6 +467,24 @@
     "message": "uBlock Origin contributors",
     "description": "Link to upstream contributors on GitHub"
   },
+  "filteriumAppearancePreset": {
+    "message": "All page appearances"
+  },
+  "filteriumAppearanceIndividual": {
+    "message": "Individual choices"
+  },
+  "filteriumAppearanceAllModern": {
+    "message": "All modern"
+  },
+  "filteriumAppearanceAllClassic": {
+    "message": "All classic"
+  },
+  "filteriumDashboardAppearance": {
+    "message": "Dashboard navigation appearance"
+  },
+  "filteriumLoggerAppearance": {
+    "message": "Logger appearance"
+  },
   "filteriumDesignModern": {
     "message": "Filterium modern",
     "description": "Modern Filterium settings presentation"

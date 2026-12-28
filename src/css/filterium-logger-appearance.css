@@ -1,0 +1,28 @@
+/* Cosmetic styling for the modern appearance. */
+:root[data-filterium-logger-design="modern"] .permatoolbar {
+    border-bottom: 1px solid var(--border-1);
+    gap: 0.4rem;
+    padding: 0.4rem 0.65rem;
+}
+:root[data-filterium-logger-design="modern"] .filterium-logger-toolbar {
+    gap: 0.45rem 0.7rem;
+    padding: 0.55rem 0.7rem;
+}
+:root[data-filterium-logger-design="modern"] .permatoolbar button,
+:root[data-filterium-logger-design="modern"] .filterium-logger-toolbar button,
+:root[data-filterium-logger-design="modern"] .filterium-logger-toolbar input,
+:root[data-filterium-logger-design="modern"] .filterium-logger-toolbar select {
+    border-radius: 0.45rem;
+}
+:root[data-filterium-logger-design="modern"] #vwRenderer .logEntry > .fields > span {
+    line-height: 1.4;
+}
+:root[data-filterium-logger-design="modern"] #loggerSettingsDialog .filterium-logger-appearance {
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    background: var(--surface-2);
+}
+:root[data-filterium-logger-design="modern"] :is(button, input, select):focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: 2px;
+}

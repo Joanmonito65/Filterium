@@ -1,0 +1,25 @@
+/* Modern styling for the dashboard navigation. */
+:root[data-filterium-dashboard-shell="modern"] #dashboard-nav {
+    gap: 0.5rem;
+    padding: 0.35rem 0.65rem;
+    box-sizing: border-box;
+}
+:root[data-filterium-dashboard-shell="modern"] #dashboard-nav > span {
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+:root[data-filterium-dashboard-shell="modern"] .tabButton {
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    padding: 0.55rem 0.8rem;
+}
+:root[data-filterium-dashboard-shell="modern"] .tabButton.selected {
+    background: var(--dashboard-tab-active-surface);
+    border-color: var(--border-1);
+    color: var(--dashboard-tab-active-ink);
+}
+:root[data-filterium-dashboard-shell="modern"] .tabButton:focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: -2px;
+}

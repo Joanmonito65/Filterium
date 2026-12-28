@@ -352,3 +352,14 @@ body > .fieldset a.info { text-decoration: none; }
     #localData > div:last-of-type > button { flex: 1 1 100%; }
     .profile-preview { padding: 1rem; }
     }
+
+.filterium-appearance .filterium-appearance-choice {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.8rem;
+}
+.filterium-appearance-choice select {
+    margin-inline-start: auto;
+    max-width: 100%;
+}

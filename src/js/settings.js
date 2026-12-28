@@ -22,6 +22,7 @@
 import { dom, qs$, qsa$ } from './dom.js';
 import { setAccentColor, setTheme } from './theme.js';
 import { i18n$ } from './i18n.js';
+import { setupAppearanceControls } from './filterium-appearance.js';
 
 /******************************************************************************/
 
@@ -232,6 +233,8 @@ function onUserSettingsReceived(details) {
         elem.value = details[dom.attr(elem, 'data-setting-name')];
         dom.on(elem, 'change', onValueChanged);
     });
+
+    setupAppearanceControls();
 
     dom.on('#reset', 'click', resetUserData);
 

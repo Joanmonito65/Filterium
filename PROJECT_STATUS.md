@@ -98,3 +98,10 @@
 - The compact, medium, and large popup widths are 300, 340, and 400 pixels. Expanded shortcuts show a label and a distinct short description. Localized labels use a single text placeholder.
 - All 12 Node tests passed and the Chromium MV2 ZIP built successfully. In Brave, the three popup sizes were visually checked on the extensions page and returned to compact. No duplicate visible labels or popup scrollbar appeared in that check.
 - Browser-internal pages do not expose all site actions. This visual check did not test those actions or verify layout on every website or display scale.
+
+## Visual layout and appearance pass
+
+- Added a shared appearance preset and individual logger and dashboard navigation styling preferences. Existing page-specific choices remain available.
+- Three focused appearance tests passed. A static local preview of the compact, medium, and constrained expanded popup showed no scrollbars at 300×440, 340×520, and 600×420 respectively.
+- The preview uses sample content and the actual popup stylesheet. Installed-extension behavior, browser restart persistence, alternate locales, and very small viewports remain unverified.
+- Filtering warning diagnosis and inline network logger integration remain unresolved.

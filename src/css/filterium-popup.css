@@ -64,6 +64,7 @@ button:disabled { cursor: not-allowed; opacity: .42; }
 }
 
 .popup-shell { padding: 9px 10px; }
+.popup-overview, .popup-tools { display: flow-root; min-width: 0; }
 .topbar, .brand, .topbar-actions, .compact-status, .site-line, .lifetime-row, .lifetime-count, .popup-footer {
     display: flex;
     align-items: center;
@@ -329,65 +330,57 @@ h1, h2, p { margin: 0; }
     :root .popup-rule-controls .tool-button { height: 28px; }
 }
 
-/* Keep the controls visible in a tighter popup. Descriptions remain available
-   through the existing tooltips and accessible names. */
+/* Reflow expanded controls without removing their descriptions. */
 @media (max-height: 520px) {
-    :root[data-filterium-popup-level="large"] .action-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    :root[data-filterium-popup-level="large"] .action-grid .tool-button {
-        flex-direction: column;
-        justify-content: center;
-        gap: 2px;
-    }
-    :root[data-filterium-popup-level="large"] .action-grid .tool-copy {
-        align-items: center;
-    }
-    :root[data-filterium-popup-level="large"] .action-grid .tool-label {
-        text-align: center;
-    }
-    :root[data-filterium-popup-level="large"] .action-grid .tool-description {
-        display: none;
-    }
-}
-
-@media (max-height: 420px) {
-    :root[data-filterium-popup-level="medium"] .action-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    :root[data-filterium-popup-level="medium"] .action-grid .tool-button {
-        flex-direction: column;
-        justify-content: center;
-        gap: 2px;
-    }
-    :root[data-filterium-popup-level="medium"] .action-grid .tool-copy {
-        align-items: center;
-    }
-    :root[data-filterium-popup-level="medium"] .action-grid .tool-label {
-        text-align: center;
-    }
-    :root[data-filterium-popup-level="medium"] .action-grid .tool-description {
-        display: none;
-    }
     :root[data-filterium-popup-level="large"] .site-switch-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
     }
     :root[data-filterium-popup-level="large"] .site-switch {
-        height: 34px;
+        height: auto;
+        min-height: 34px;
         flex-direction: column;
-        gap: 1px;
-    }
-    :root[data-filterium-popup-level="large"] .site-switch svg {
-        width: 14px;
-        height: 14px;
+        gap: 2px;
+        padding: 3px;
     }
     :root[data-filterium-popup-level="large"] .switch-label {
-        font-size: 9px;
+        max-width: 100%;
+        font-size: 10px;
+        line-height: 1.1;
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: center;
     }
-    :root[data-filterium-popup-level="large"] .popup-shell {
-        zoom: .9;
+    :root[data-filterium-popup-level="large"] .action-grid .tool-button,
+    :root[data-filterium-popup-level="medium"] .action-grid .tool-button {
+        min-height: 36px;
+        padding: 3px 6px;
     }
+    :root .tool-description { line-height: 1.15; }
 }
+
+/* Use the extra horizontal space of the expanded popup when height is limited. */
+@media (max-height: 520px) {
+    :root[data-filterium-popup-level="large"] { width: 600px; }
+    :root[data-filterium-popup-level="large"] .popup-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 10px;
+    }
+    :root[data-filterium-popup-level="large"] .topbar,
+    :root[data-filterium-popup-level="large"] .popup-footer,
+    :root[data-filterium-popup-level="large"] .load-error { grid-column: 1 / -1; }
+    :root[data-filterium-popup-level="large"] .popup-overview { grid-column: 1; }
+    :root[data-filterium-popup-level="large"] .popup-tools {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    :root[data-filterium-popup-level="large"] .popup-tools .action-grid { margin-top: 0; }
+    :root[data-filterium-popup-level="large"] .popup-footer { margin-top: 4px; }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
