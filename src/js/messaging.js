@@ -350,6 +350,7 @@ function popupDataFromTabId(tabId, tabTitle) {
         filteriumPopupShowActivity: µbus.filteriumPopupShowActivity,
         filteriumPopupShowLifetime: µbus.filteriumPopupShowLifetime,
         filteriumPopupShowQuickLinks: µbus.filteriumPopupShowQuickLinks,
+        filteriumPopupLevel: µbus.filteriumPopupLevel,
         filteriumDensity: µbus.filteriumDensity,
         filteriumAnimations: µbus.filteriumAnimations,
         popupPanelDisabledSections: µbhs.popupPanelDisabledSections,

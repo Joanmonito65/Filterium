@@ -125,6 +125,7 @@ const userSettingsDefault = {
     filteriumPopupShowActivity: true,
     filteriumPopupShowLifetime: true,
     filteriumPopupShowQuickLinks: true,
+    filteriumPopupLevel: 'small',
     filteriumLoggerModernTools: true,
     uiAccentCustom: false,
     uiAccentCustom0: '#aca0f7',

@@ -111,6 +111,111 @@
     "message": "Since install",
     "description": "Heading for cumulative request counts"
   },
+  "filteriumPopupSiteShort": {
+    "message": "Site",
+    "description": "Short visible label for the current-site protection button"
+  },
+  "filteriumPopupAllShort": {
+    "message": "All sites",
+    "description": "Short visible label for the global protection button"
+  },
+  "filteriumBlockingRateShort": {
+    "message": "blocked",
+    "description": "Short visible label for the percentage of requests blocked"
+  },
+  "filteriumPopupZapperDescription": {
+    "message": "Remove an element temporarily"
+  },
+  "filteriumPopupPickerDescription": {
+    "message": "Choose an element to filter"
+  },
+  "filteriumPopupReportDescription": {
+    "message": "Report a website issue"
+  },
+  "filteriumPopupLoggerDescription": {
+    "message": "View live request details"
+  },
+  "filteriumPopupDashboardDescription": {
+    "message": "Open all settings"
+  },
+  "filteriumPopupRulesDescription": {
+    "message": "View and edit rules"
+  },
+  "filteriumPopupHelpDescription": {
+    "message": "Troubleshoot this website"
+  },
+  "filteriumPopupZapperShort": {
+    "message": "Zapper",
+    "description": "Short visible label for the element zapper button"
+  },
+  "filteriumPopupPickerShort": {
+    "message": "Picker",
+    "description": "Short visible label for the element picker button"
+  },
+  "filteriumPopupReportShort": {
+    "message": "Report",
+    "description": "Short visible label for the issue reporter button"
+  },
+  "filteriumPopupLoggerShort": {
+    "message": "Logger",
+    "description": "Short visible label for the logger button"
+  },
+  "filteriumPopupDashboardShort": {
+    "message": "Dashboard",
+    "description": "Short visible label for the dashboard button"
+  },
+  "filteriumPopupRulesShort": {
+    "message": "Rules",
+    "description": "Short visible label for the advanced rules button"
+  },
+  "filteriumPopupHelpShort": {
+    "message": "Help",
+    "description": "Short visible label for the compatibility assistant button"
+  },
+  "filteriumPopupClassicShort": {
+    "message": "Classic",
+    "description": "Short visible label for the classic popup switch"
+  },
+  "filteriumPopupPopupsShort": {
+    "message": "Pop-ups",
+    "description": "Short visible label for the site pop-up switch"
+  },
+  "filteriumPopupMediaShort": {
+    "message": "Media",
+    "description": "Short visible label for the site large-media switch"
+  },
+  "filteriumPopupCosmeticShort": {
+    "message": "Cosmetic",
+    "description": "Short visible label for the site cosmetic-filtering switch"
+  },
+  "filteriumPopupFontsShort": {
+    "message": "Fonts",
+    "description": "Short visible label for the site remote-font switch"
+  },
+  "filteriumPopupScriptsShort": {
+    "message": "Scripts",
+    "description": "Short visible label for the site JavaScript switch"
+  },
+  "filteriumPopupSiteControls": {
+    "message": "Site controls",
+    "description": "Heading for the expanded per-site controls in the popup"
+  },
+  "filteriumPopupRuleActions": {
+    "message": "Rule actions",
+    "description": "Heading for the expanded dynamic rule controls in the popup"
+  },
+  "filteriumPopupReloadShort": {
+    "message": "Reload",
+    "description": "Short visible label for reloading the current page"
+  },
+  "filteriumPopupSaveRulesShort": {
+    "message": "Save rules",
+    "description": "Short visible label for saving dynamic rules"
+  },
+  "filteriumPopupRevertRulesShort": {
+    "message": "Revert",
+    "description": "Short visible label for reverting dynamic rules"
+  },
   "filteriumSettings": {
     "message": "Settings",
     "description": "Popup shortcut to settings"
@@ -394,6 +499,14 @@
     "message": "Show logger, advanced rules, and site help shortcuts",
     "description": "Show or hide quick navigation links in the modern popup"
   },
+  "filteriumPopupGrow": {
+    "message": "Show more popup controls",
+    "description": "Tooltip for the modern popup size increase button"
+  },
+  "filteriumPopupShrink": {
+    "message": "Show fewer popup controls",
+    "description": "Tooltip for the modern popup size decrease button"
+  },
   "filteriumLoggerModernTools": {
     "message": "Show Filterium logger filters and explanations",
     "description": "Show or hide Filterium-specific logger controls and plain-language details"
@@ -411,7 +524,7 @@
     "description": "Modern popup menu for the upstream element picker and zapper"
   },
   "filteriumLoggerPopupHint": {
-    "message": "Open the live logger in a compact window. Shift-click to switch between a window and tab.",
+    "message": "Open the live logger in its compact popup window beside Filterium. Shift-click to switch between the popup and a tab.",
     "description": "Tooltip for the modern popup logger shortcut"
   },
   "filteriumZapElement": {

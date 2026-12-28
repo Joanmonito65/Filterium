@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current Filterium release: `1.0.1x1.78.2`; see [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium development build: `1.0.2x1.78.2` (last published release: `1.0.1x1.78.2`); see [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
@@ -71,7 +71,7 @@
 - Phase 4 explorer and popup launch-warning/switch fixes pass the Chromium MV2 build, targeted ESLint, and JavaScript syntax check. Custom URL installation, update, and removal were subsequently verified in Brave. Semantic overlap and conflict detection plus the broader vetted list catalog remain incomplete. Exact-line overlap results are limited to enabled cached lists and do not establish semantic equivalence or conflicts.
 - Rechecked the optional Stevo's AI Blocklist against the upstream EasyList AI Widgets snapshot using uBO's Chromium parser settings and default untrusted-list policy: 2,300 distinct accepted candidate lines (14 rejected), 301 accepted existing lines, and 36 exact shared lines (2,264 candidate-only; 265 existing-only). These counts describe source snapshots, not semantic coverage or compatibility; see `FILTERIUM_FILTER_LISTS.md`.
 - Both user-provided specifications are saved under `project-specifications/`. Popup classic/modern choice is independent of the Settings presentation. The Settings page can use Filterium styling or the original uBlock layout; modern popup site identity, request stats, totals, and shortcuts are independently configurable; Filterium logger additions can be hidden while upstream logger tools remain available. Per-widget visual customization across every dashboard page remains future work.
-- The current Filterium release label is `1.0.1x1.78.2`; the previous stable release remains `1.0.0x1.78.2`. Chromium packages use a numeric update key generated from the upstream base plus `filteriumBuild`; the human-readable label is placed in `manifest.version_name`. See [VERSIONING.md](VERSIONING.md).
+- The current Filterium development build is `1.0.2x1.78.2`; the last published release remains `1.0.1x1.78.2`. Chromium packages use a numeric update key generated from the upstream base plus `filteriumBuild`; the human-readable label is placed in `manifest.version_name`. See [VERSIONING.md](VERSIONING.md).
 - The Phase 9 UI pass confirmed the six independent dashboard page selectors and backup controls in Brave. A synthetic settings-only import preview correctly reported one setting change and was canceled. Applying a restore and checking the restart remain unverified.
 - Phase 11 was smoke-checked in Brave. Real cumulative request totals and filter-list cache data rendered, advanced diagnostics were available, and the local section-visibility setting hid and restored all-site totals. Brave exposed the popup, dashboard, logger, Statistics, and site-protection commands in its native shortcut manager. It assigned suggested defaults only to popup and logger in this install; the other three can be assigned there. Site-protection command execution and full browser-restart persistence remain unverified.
 - Phase 7 live-data limitation: the current Google tab had no matching dynamic firewall cells and no request URLs in the 15-second blocked-request cache at the time of review. The assistant displayed those as unavailable; a site with fresh cached requests and known dynamic rules remains to be checked.
@@ -92,3 +92,9 @@
 - Live Brave smoke checks confirmed both Page tools open the upstream picker/zapper and can be canceled without changing rules, the Logger opens in a compact separate window, and Modern → Classic → Modern switching works. The popup fit on screen without a vertical scrollbar.
 - Rebuilt the final Chromium MV2 package: `manifest_version=2`, numeric version `1.78.2.8`, `version_name=1.0.1x1.78.2`, ZIP integrity passed with 700 entries. SHA-256: `A9DB1925E4C9076CE94A82FF2EE1953BC7FE3E9C83D00EDB16A025C5782A9F95`.
 - Live backup restore, full browser-restart persistence, advanced-rules interactions, logger export/preference persistence, page-console coverage, and performance benchmarking remain unverified.
+
+## Filterium 1.0.2 popup presentation check
+
+- The compact, medium, and large popup widths are 300, 340, and 400 pixels. Expanded shortcuts show a label and a distinct short description. Localized labels use a single text placeholder.
+- All 12 Node tests passed and the Chromium MV2 ZIP built successfully. In Brave, the three popup sizes were visually checked on the extensions page and returned to compact. No duplicate visible labels or popup scrollbar appeared in that check.
+- Browser-internal pages do not expose all site actions. This visual check did not test those actions or verify layout on every website or display scale.

@@ -1,7 +1,13 @@
 import {
     elementToolRequest,
+    hostnameSwitchRequest,
+    issueReportRequest,
     loggerLaunchRequest,
+    nextPopupLevel,
     pageToolAvailability,
+    reloadPageRequest,
+    revertFirewallRulesRequest,
+    saveFirewallRulesRequest,
 } from './filterium-popup-tools.js';
 import { i18n$ } from './i18n.js';
 
@@ -11,11 +17,12 @@ const message = (key, fallback) => i18n$(key) || fallback;
 const protectionButton = qs('#protection-toggle');
 const globalProtectionButton = qs('#global-protection-toggle');
 const loggerLink = qs('#logger-link');
-const pageToolsMenu = qs('.page-tools-menu');
-const pageToolsToggle = qs('#page-tools-toggle');
-const pageToolsPanel = qs('#page-tools-panel');
 const zapElementButton = qs('#zap-element');
 const blockElementButton = qs('#block-element');
+const reportIssueButton = qs('#report-issue');
+const siteSwitchButtons = Array.from(document.querySelectorAll('[data-site-switch]'));
+const popupGrowButton = qs('#popup-grow');
+const popupShrinkButton = qs('#popup-shrink');
 let popupData;
 
 function pageCounts(data) {
@@ -26,48 +33,61 @@ function pageCounts(data) {
     };
 }
 
+function setButtonDescription(button, text) {
+    button.setAttribute('aria-label', text);
+    button.title = text;
+}
+
 function render(data) {
     popupData = data;
-    const assistantLink = qs('#compatibility-assistant');
+
+    const level = [ 'small', 'medium', 'large' ].includes(data.filteriumPopupLevel)
+        ? data.filteriumPopupLevel
+        : 'small';
+    document.documentElement.dataset.filteriumPopupLevel = level;
+    popupShrinkButton.disabled = level === 'small';
+    popupGrowButton.disabled = level === 'large';
+
     const tabId = Number(data.tabId);
-    assistantLink.href = Number.isInteger(tabId) && tabId > 0
+    const validTabId = Number.isInteger(tabId) && tabId > 0;
+    const assistantLink = qs('#compatibility-assistant');
+    assistantLink.href = validTabId
         ? `compatibility.html?tabId=${encodeURIComponent(tabId)}`
         : 'compatibility.html';
     const statisticsLink = qs('#statistics-link');
-    statisticsLink.href = Number.isInteger(tabId) && tabId > 0
+    statisticsLink.href = validTabId
         ? `statistics.html?tabId=${encodeURIComponent(tabId)}`
         : 'statistics.html';
-    qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
-    const density = [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
-        ? data.filteriumDensity
-        : 'compact';
-    document.documentElement.dataset.filteriumDensity = density;
-    document.documentElement.dataset.filteriumAnimations = data.filteriumAnimations === false
-        ? 'false'
-        : 'true';
+
+    const isWebPage = /^https?:\/\//i.test(data.rawURL || data.pageURL || '');
+    const pageStoreAvailable = data.pageStoreAvailable === true;
+    const globalProtectionEnabled = data.filteriumGlobalProtectionEnabled !== false;
+    const protectedSite = data.isTrustedSite !== true;
+    const canToggle = isWebPage && pageStoreAvailable && globalProtectionEnabled;
+    const pageTools = pageToolAvailability(data);
+
     qs('#site-identity').hidden = data.filteriumPopupShowSiteIdentity === false;
     qs('#activity-card').hidden = data.filteriumPopupShowActivity === false;
     qs('#lifetime-row').hidden = data.filteriumPopupShowLifetime === false;
     qs('#quick-links').hidden = data.filteriumPopupShowQuickLinks === false;
-    const pageTools = pageToolAvailability(data);
-    pageToolsMenu.hidden = !pageTools.zap;
-    pageToolsToggle.hidden = !pageTools.zap;
-    pageToolsToggle.setAttribute('aria-label', message('filteriumPageTools', 'Page tools'));
-    pageToolsToggle.setAttribute('aria-expanded', 'false');
-    pageToolsPanel.hidden = true;
-    zapElementButton.hidden = !pageTools.zap;
-    blockElementButton.hidden = !pageTools.pick;
-    const pageURL = data.rawURL || data.pageURL || '';
-    const isWebPage = /^https?:\/\//i.test(pageURL);
+    qs('#site-switches').hidden = level !== 'large' || !pageStoreAvailable;
+    qs('#popup-rule-controls').hidden = level !== 'large' || !pageStoreAvailable;
+    qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
+
+    document.documentElement.dataset.filteriumDensity =
+        [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
+            ? data.filteriumDensity
+            : 'compact';
+    document.documentElement.dataset.filteriumAnimations = data.filteriumAnimations === false
+        ? 'false'
+        : 'true';
+
     const host = data.pageHostname || '';
     const domain = data.pageDomain || host || message('filteriumCurrentSite', 'Current website');
-    const globalProtectionEnabled = data.filteriumGlobalProtectionEnabled !== false;
-    const protectedSite = data.isTrustedSite !== true;
-    const canToggle = isWebPage && data.pageStoreAvailable === true && globalProtectionEnabled;
-
     qs('#site-heading').textContent = domain;
-    qs('#site-host').textContent = host && host !== domain ? host : (data.tabTitle || ' ');
-    qs('#protection-status').textContent = globalProtectionEnabled === false
+    qs('#site-host').textContent = host && host !== domain ? host : '';
+
+    const protectionStatus = globalProtectionEnabled === false
         ? message('filteriumProtectionPausedGlobally', 'Protection paused everywhere')
         : isWebPage
             ? canToggle
@@ -77,9 +97,12 @@ function render(data) {
                 )
                 : message('filteriumWaitingForSite', 'Waiting for site protection data…')
             : message('filteriumUnavailableSite', 'This browser page cannot be filtered.');
+    qs('#protection-status').textContent = protectionStatus;
     qs('#protection-description').textContent = globalProtectionEnabled === false
-        ? message('filteriumProtectionPausedGloballyDescription',
-            'Filtering is paused on all websites. Turn global protection on to use the site control.')
+        ? message(
+            'filteriumProtectionPausedGloballyDescription',
+            'Filtering is paused on all websites. Turn global protection on to use the site control.'
+        )
         : isWebPage && canToggle
             ? message(
                 protectedSite ? 'filteriumProtectionOnDescription' : 'filteriumProtectionPausedDescription',
@@ -91,9 +114,10 @@ function render(data) {
 
     const dot = qs('#status-dot');
     dot.classList.toggle('paused', !globalProtectionEnabled || !protectedSite || !canToggle);
+    dot.title = protectionStatus;
     protectionButton.disabled = !canToggle;
     protectionButton.setAttribute('aria-pressed', String(protectedSite));
-    protectionButton.setAttribute('aria-label', message(
+    setButtonDescription(protectionButton, message(
         globalProtectionEnabled === false
             ? 'filteriumGlobalProtectionRequired'
             : protectedSite ? 'filteriumTurnOffProtection' : 'filteriumTurnOnProtection',
@@ -103,11 +127,7 @@ function render(data) {
     ));
 
     globalProtectionButton.setAttribute('aria-pressed', String(globalProtectionEnabled));
-    globalProtectionButton.textContent = message(
-        globalProtectionEnabled ? 'filteriumPauseEverywhere' : 'filteriumResumeEverywhere',
-        globalProtectionEnabled ? 'Pause everywhere' : 'Resume everywhere'
-    );
-    globalProtectionButton.setAttribute('aria-label', message(
+    setButtonDescription(globalProtectionButton, message(
         globalProtectionEnabled ? 'filteriumPauseEverywhereLabel' : 'filteriumResumeEverywhereLabel',
         globalProtectionEnabled ? 'Pause filtering on every website' : 'Resume filtering on every website'
     ));
@@ -119,15 +139,40 @@ function render(data) {
     qs('#page-blocked').textContent = formatNumber(current.blocked);
     qs('#page-allowed').textContent = formatNumber(current.allowed);
     qs('#blocking-rate').textContent = rate === null ? '—' : `${rate}%`;
-    qs('#no-requests').hidden = total !== 0 || data.pageStoreAvailable !== true;
+    qs('#no-requests').hidden = total !== 0 || !pageStoreAvailable;
     qs('.rate-track').setAttribute('aria-valuenow', String(rate ?? 0));
     qs('.rate-track').setAttribute('aria-valuetext', rate === null
         ? message('filteriumNoRequests', 'No requests counted for this page yet.')
         : `${rate}% ${message('filteriumBlockingRate', 'Blocking rate')}`);
     qs('#rate-bar').style.width = `${rate ?? 0}%`;
-
+    qs('#blocked-count-tile').title = `${formatNumber(current.blocked)} ${message('filteriumBlocked', 'blocked requests on this page')}`;
+    qs('#allowed-count-tile').title = `${formatNumber(current.allowed)} ${message('filteriumAllowed', 'allowed requests on this page')}`;
     qs('#total-blocked').textContent = formatNumber(data.globalBlockedRequestCount);
     qs('#total-allowed').textContent = formatNumber(data.globalAllowedRequestCount);
+
+    zapElementButton.hidden = !pageTools.zap;
+    blockElementButton.hidden = !pageTools.pick;
+    reportIssueButton.hidden = !pageTools.zap || level === 'small';
+    qs('#compatibility-assistant').hidden = level === 'small';
+
+    for ( const button of siteSwitchButtons ) {
+        const key = button.dataset.stateKey;
+        const active = data[key] === true;
+        const tooltipKey = button.dataset.tooltip;
+        const tooltip = message(
+            `${tooltipKey}${active ? '2' : '1'}`,
+            active ? 'Click to turn this site control off' : 'Click to turn this site control on'
+        );
+        button.disabled = !pageStoreAvailable || host === '';
+        button.classList.toggle('is-on', active);
+        button.setAttribute('aria-pressed', String(active));
+        setButtonDescription(button, tooltip);
+    }
+
+    const rulesChanged = data.matrixIsDirty === true;
+    qs('#save-rules').disabled = !rulesChanged;
+    qs('#revert-rules').disabled = !rulesChanged;
+    qs('#reload-current-page').disabled = !isWebPage || !validTabId;
 }
 
 async function load() {
@@ -177,6 +222,26 @@ globalProtectionButton.addEventListener('click', async () => {
     }
 });
 
+async function setPopupLevel(direction) {
+    if ( !popupData ) { return; }
+    const level = nextPopupLevel(popupData.filteriumPopupLevel, direction);
+    if ( level === popupData.filteriumPopupLevel ) { return; }
+    popupData.filteriumPopupLevel = level;
+    render(popupData);
+    try {
+        await vAPI.messaging.send('dashboard', {
+            what: 'userSettings',
+            name: 'filteriumPopupLevel',
+            value: level,
+        });
+    } catch {
+        qs('#load-error').hidden = false;
+        await load();
+    }
+}
+
+popupGrowButton.addEventListener('click', () => setPopupLevel(1));
+popupShrinkButton.addEventListener('click', () => setPopupLevel(-1));
 qs('#retry').addEventListener('click', load);
 
 loggerLink.addEventListener('click', ev => {
@@ -186,25 +251,6 @@ loggerLink.addEventListener('click', ev => {
     ev.preventDefault();
     vAPI.messaging.send('popupPanel', request);
     vAPI.closePopup();
-});
-
-pageToolsToggle.addEventListener('click', () => {
-    const open = pageToolsPanel.hidden;
-    pageToolsPanel.hidden = !open;
-    pageToolsToggle.setAttribute('aria-expanded', String(open));
-});
-
-document.addEventListener('click', ev => {
-    if ( ev.target.closest('.page-tools-menu') ) { return; }
-    pageToolsPanel.hidden = true;
-    pageToolsToggle.setAttribute('aria-expanded', 'false');
-});
-
-document.addEventListener('keydown', ev => {
-    if ( ev.key !== 'Escape' || pageToolsPanel.hidden ) { return; }
-    pageToolsPanel.hidden = true;
-    pageToolsToggle.setAttribute('aria-expanded', 'false');
-    pageToolsToggle.focus();
 });
 
 async function launchElementTool(button, zap) {
@@ -219,13 +265,79 @@ async function launchElementTool(button, zap) {
     }
 }
 
-zapElementButton.addEventListener('click', () => {
-    launchElementTool(zapElementButton, true);
+zapElementButton.addEventListener('click', () => launchElementTool(zapElementButton, true));
+blockElementButton.addEventListener('click', () => launchElementTool(blockElementButton, false));
+
+for ( const button of siteSwitchButtons ) {
+    button.addEventListener('click', async ev => {
+        if ( !popupData || button.disabled ) { return; }
+        const name = button.dataset.siteSwitch;
+        const state = popupData[button.dataset.stateKey] !== true;
+        const request = hostnameSwitchRequest(
+            popupData,
+            name,
+            state,
+            ev.ctrlKey || ev.metaKey
+        );
+        if ( request === undefined ) { return; }
+        button.disabled = true;
+        try {
+            await vAPI.messaging.send('popupPanel', request);
+            await load();
+        } catch {
+            button.disabled = false;
+            qs('#load-error').hidden = false;
+        }
+    });
+}
+
+qs('#save-rules').addEventListener('click', async () => {
+    const request = saveFirewallRulesRequest(popupData);
+    if ( request === undefined ) { return; }
+    try {
+        await vAPI.messaging.send('popupPanel', request);
+        await load();
+    } catch {
+        qs('#load-error').hidden = false;
+    }
 });
 
-blockElementButton.addEventListener('click', () => {
-    launchElementTool(blockElementButton, false);
+qs('#revert-rules').addEventListener('click', async () => {
+    const request = revertFirewallRulesRequest(popupData);
+    if ( request === undefined ) { return; }
+    try {
+        await vAPI.messaging.send('popupPanel', request);
+        await load();
+    } catch {
+        qs('#load-error').hidden = false;
+    }
 });
+
+async function reloadPage(ev, dismissWarning = false) {
+    if ( !popupData ) { return; }
+    const request = reloadPageRequest(
+        popupData,
+        ev.ctrlKey || ev.metaKey || ev.shiftKey
+    );
+    if ( request === undefined ) { return; }
+    const button = ev.currentTarget;
+    button.disabled = true;
+    try {
+        if ( dismissWarning && popupData.hasUnprocessedRequest === true ) {
+            await vAPI.messaging.send('popupPanel', {
+                what: 'dismissUnprocessedRequest',
+                tabId: popupData.tabId,
+            });
+        }
+        await vAPI.messaging.send('popupPanel', request);
+    } catch {
+        button.disabled = false;
+        qs('#load-error').hidden = false;
+    }
+}
+
+qs('#reload-page').addEventListener('click', ev => reloadPage(ev, true));
+qs('#reload-current-page').addEventListener('click', ev => reloadPage(ev));
 
 qs('#dismiss-warning').addEventListener('click', async () => {
     if ( !popupData || popupData.hasUnprocessedRequest !== true ) { return; }
@@ -241,24 +353,13 @@ qs('#dismiss-warning').addEventListener('click', async () => {
     }
 });
 
-qs('#reload-page').addEventListener('click', async ev => {
-    if ( !popupData || popupData.hasUnprocessedRequest !== true ) { return; }
-    const button = ev.currentTarget;
-    button.disabled = true;
+reportIssueButton.addEventListener('click', async () => {
+    const request = issueReportRequest(popupData);
+    if ( request === undefined ) { return; }
     try {
-        await vAPI.messaging.send('popupPanel', {
-            what: 'dismissUnprocessedRequest',
-            tabId: popupData.tabId,
-        });
-        await vAPI.messaging.send('popupPanel', {
-            what: 'reloadTab',
-            tabId: popupData.tabId,
-            url: popupData.rawURL,
-            select: false,
-            bypassCache: false,
-        });
+        await vAPI.messaging.send('popupPanel', request);
+        vAPI.closePopup();
     } catch {
-        button.disabled = false;
         qs('#load-error').hidden = false;
     }
 });

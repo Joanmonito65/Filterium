@@ -1,5 +1,15 @@
 # Filterium changes
 
+## Filterium 1.0.2x1.78.2 — Compact labeled popup — 2026-12-28
+
+- Refined the modern popup to keep the tall compact proportions of the upstream popup. The Filterium mark, site protection state, request counts, and action labels are visible without a large description block.
+- Added short visible descriptions in the expanded views, with hover tooltips and accessibility labels available in the compact view. The plus control progressively reveals the rest of the shortcuts, then five labeled upstream per-site switches and labeled reload/save/revert actions.
+- The Logger button opens uBlock Origin's existing detached logger popup by default; Shift-click retains uBlock Origin's window/tab preference toggle.
+- Corrected the localization placeholders so each visible label appears once rather than twice.
+- Set the popup width on the root document so Brave doesn't shrink the compact view to the intrinsic width of its icons.
+- Wired these controls to uBlock Origin's existing popup messages for the element zapper and picker, logger, issue reporter, per-site switches, page reload, and dynamic firewall rules. Filtering engine behavior is unchanged.
+- Added focused tests for size steps, request payloads, original popup control coverage, labels, and tooltips. Chromium build and live Brave size interaction are recorded in the project status.
+
 ## Filterium 1.0.1x1.78.2 — Popup tools and logger — 2026-12-28
 
 - Added a compact Page tools menu to the modern popup with direct access to uBlock Origin's existing element zapper and element picker.
