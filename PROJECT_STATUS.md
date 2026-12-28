@@ -64,6 +64,12 @@
 - Applied these values through a shared presentation module to Filterium's modern popup, dashboard pages, settings, statistics, logger, and compatibility assistant.
 - Verified the controls and popup propagation live in Brave after reloading the unpacked MV2 build. The values are presentation-only and do not alter filtering, rules, lists, or protection state.
 
+## Settings persistence hardening — 2026-12-29
+
+- Serialized shared user-setting writes and returned the storage promise through the dashboard message path. Existing logger and dashboard navigation appearance storage remains unchanged.
+- In the installed Brave build, changed Interface scale from Compact to Large and verified Large after reloading Filterium. Restored Compact and confirmed it after another reload. Changed popup size from Large to Medium, verified Medium after reload, then restored Large and confirmed it after reload.
+- `npm test`: 17 passed. Targeted ESLint passed for changed JavaScript files. Chromium MV2 build completed. Full browser process restart persistence remains unverified.
+
 ## Known issues and next tasks
 
 - Verify selection persistence across a full browser restart; switching and popup re-opening were confirmed in the current Brave session.

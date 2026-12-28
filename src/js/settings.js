@@ -117,7 +117,7 @@ function synchronizeDOM() {
 /******************************************************************************/
 
 function changeUserSettings(name, value) {
-    vAPI.messaging.send('dashboard', {
+    const save = vAPI.messaging.send('dashboard', {
         what: 'userSettings',
         name,
         value,
@@ -142,6 +142,7 @@ function changeUserSettings(name, value) {
     default:
         break;
     }
+    return save;
 }
 
 function applySettingsDesign(value) {

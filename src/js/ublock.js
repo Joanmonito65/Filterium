@@ -183,7 +183,7 @@ import µb from './background.js';
     }
 
     if ( mustSave ) {
-        this.saveUserSettings();
+        return this.saveUserSettings();
     }
 };
 

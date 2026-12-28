@@ -214,7 +214,7 @@ async function onMessage(request, sender) {
 
     case 'userSettings': {
         const response = µb.changeUserSettings(request.name, request.value);
-        if ( response instanceof Object ) {
+        if ( response instanceof Object && typeof response.then !== 'function' ) {
             if ( vAPI.net.canUncloakCnames !== true ) {
                 response.cnameUncloakEnabled = undefined;
             }

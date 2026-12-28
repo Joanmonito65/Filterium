@@ -198,6 +198,8 @@ import µb from './background.js';
     return usUser;
 };
 
+let userSettingsSaveQueue = Promise.resolve();
+
 µb.saveUserSettings = function() {
     // `externalLists` will be deprecated in some future, it is kept around
     // for forward compatibility purpose, and should reflect the content of
@@ -208,21 +210,26 @@ import µb from './background.js';
     this.userSettings.externalLists =
         this.userSettings.importedLists.join('\n');
 
-    const toSave = this.getModifiedSettings(
-        this.userSettings,
-        this.userSettingsDefault
-    );
+    // Serialize writes so rapid UI changes cannot finish out of order. The
+    // caller can await this promise before closing or navigating away.
+    userSettingsSaveQueue = userSettingsSaveQueue.catch(( ) => {}).then(async ( ) => {
+        const toSave = this.getModifiedSettings(
+            this.userSettings,
+            this.userSettingsDefault
+        );
 
-    const toRemove = [];
-    for ( const key in this.userSettings ) {
-        if ( Object.hasOwn(this.userSettings, key) === false ) { continue; }
-        if ( Object.hasOwn(toSave, key) ) { continue; }
-        toRemove.push(key);
-    }
-    if ( toRemove.length !== 0 ) {
-        vAPI.storage.remove(toRemove);
-    }
-    vAPI.storage.set(toSave);
+        const toRemove = [];
+        for ( const key in this.userSettings ) {
+            if ( Object.hasOwn(this.userSettings, key) === false ) { continue; }
+            if ( Object.hasOwn(toSave, key) ) { continue; }
+            toRemove.push(key);
+        }
+        if ( toRemove.length !== 0 ) {
+            await vAPI.storage.remove(toRemove);
+        }
+        await vAPI.storage.set(toSave);
+    });
+    return userSettingsSaveQueue;
 };
 
 /******************************************************************************/

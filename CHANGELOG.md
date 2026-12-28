@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Settings persistence hardening — 2026-12-29
+
+- Serialized user-setting writes and made the background wait for storage completion before acknowledging changes, so rapid settings changes cannot race each other.
+- In Brave, changed Interface scale from Compact to Large, reloaded Filterium, and confirmed Large persisted. Restored Compact and confirmed it after another extension reload. Changed the popup from Large to Medium, confirmed Medium after reload, then restored and confirmed Large.
+- `npm test` passed all 17 tests, targeted ESLint passed for the changed JavaScript files, and the Chromium Manifest V2 package built successfully. A full Brave process restart was not performed.
+
 ## Filterium 1.1.0x1.78.2 — Shared UI customization
 
 - Added persistent interface scale, corner style, surface style, and contrast controls to the Appearance section.
