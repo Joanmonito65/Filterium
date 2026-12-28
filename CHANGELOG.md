@@ -1,8 +1,14 @@
 # Filterium changes
 
+## Filterium 1.0.4x1.78.2 — Popup context and version label
+
+- Show the current Filterium version next to the canonical Filterium mark in the modern popup header.
+- Keep the compact popup concise while adding page counts in the medium view and a “blocked since install” context line in the large view.
+- Build and verify the Chromium Manifest V2 package and the three live popup sizes in Brave.
+
 ## Unreleased
 
-- Prepare `1.0.3x1.78.2` as a release candidate without creating a GitHub release.
+- The previous `1.0.3x1.78.2` build is published as the first GitHub release; the popup metadata follow-up is tracked as `1.0.4x1.78.2`.
 - Embed the complete upstream logger beside the modern popup when Logger is clicked; keep a separate-window fallback inside the inline logger toolbar.
 - Make the largest popup vertical and place it directly beside the inline logger instead of using the previous wide two-column layout.
 - Fix the modern popup launch-warning message so its explanation is visible and is assigned from the same warning state that controls the indicator.

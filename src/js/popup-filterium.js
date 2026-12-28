@@ -31,6 +31,22 @@ const inlineLoggerDetachButton = qs('#inline-logger-detach');
 let popupData;
 let inlineLoggerPreviousLevel;
 
+function extensionVersion() {
+    try {
+        const manifest = globalThis.browser?.runtime?.getManifest?.();
+        return manifest?.version_name || manifest?.version || '';
+    } catch {
+        return '';
+    }
+}
+
+const versionNode = qs('#filterium-version');
+const version = extensionVersion();
+if ( versionNode && version ) {
+    versionNode.textContent = version;
+    versionNode.title = `Filterium version ${version}`;
+}
+
 function pageCounts(data) {
     const counts = data.pageCounts || {};
     return {
@@ -149,6 +165,18 @@ function render(data) {
     const current = pageCounts(data);
     const total = current.blocked + current.allowed;
     const rate = total === 0 ? null : Math.floor(current.blocked * 100 / total);
+    const siteDetail = qs('#site-detail');
+    if ( siteDetail ) {
+        if ( level === 'small' ) {
+            siteDetail.hidden = true;
+            siteDetail.textContent = '';
+        } else {
+            siteDetail.hidden = false;
+            siteDetail.textContent = level === 'large'
+                ? `${formatNumber(current.blocked)} blocked · ${formatNumber(current.allowed)} allowed on this page · ${formatNumber(data.globalBlockedRequestCount)} blocked since install`
+                : `${formatNumber(current.blocked)} blocked · ${formatNumber(current.allowed)} allowed on this page`;
+        }
+    }
     qs('#page-blocked').textContent = formatNumber(current.blocked);
     qs('#page-allowed').textContent = formatNumber(current.allowed);
     qs('#blocking-rate').textContent = rate === null ? '—' : `${rate}%`;

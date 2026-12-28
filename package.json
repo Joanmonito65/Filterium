@@ -1,8 +1,8 @@
 {
   "name": "filterium",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "filteriumStage": "",
-  "filteriumBuild": 9,
+  "filteriumBuild": 10,
   "description": "Development tools for Filterium, an independent uBlock Origin fork",
   "type": "module",
   "scripts": {

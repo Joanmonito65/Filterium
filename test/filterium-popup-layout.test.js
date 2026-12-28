@@ -14,4 +14,8 @@ test('expanded popup stays vertical and supports an adjacent inline logger', asy
     assert.match(markup, /class="popup-tools"/);
     assert.match(markup, /id="inline-logger-panel"/);
     assert.match(markup, /id="inline-logger-frame"/);
+    assert.match(markup, /id="filterium-version"/);
+    assert.match(markup, /id="site-detail"/);
+    assert.match(css, /\.brand-version\s*\{/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.site-detail/);
 });
