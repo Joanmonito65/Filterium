@@ -1,3 +1,8 @@
+import {
+    elementToolRequest,
+    loggerLaunchRequest,
+    pageToolAvailability,
+} from './filterium-popup-tools.js';
 import { i18n$ } from './i18n.js';
 
 const qs = selector => document.querySelector(selector);
@@ -5,6 +10,12 @@ const formatNumber = value => Math.max(0, Number(value) || 0).toLocaleString();
 const message = (key, fallback) => i18n$(key) || fallback;
 const protectionButton = qs('#protection-toggle');
 const globalProtectionButton = qs('#global-protection-toggle');
+const loggerLink = qs('#logger-link');
+const pageToolsMenu = qs('.page-tools-menu');
+const pageToolsToggle = qs('#page-tools-toggle');
+const pageToolsPanel = qs('#page-tools-panel');
+const zapElementButton = qs('#zap-element');
+const blockElementButton = qs('#block-element');
 let popupData;
 
 function pageCounts(data) {
@@ -38,6 +49,14 @@ function render(data) {
     qs('#activity-card').hidden = data.filteriumPopupShowActivity === false;
     qs('#lifetime-row').hidden = data.filteriumPopupShowLifetime === false;
     qs('#quick-links').hidden = data.filteriumPopupShowQuickLinks === false;
+    const pageTools = pageToolAvailability(data);
+    pageToolsMenu.hidden = !pageTools.zap;
+    pageToolsToggle.hidden = !pageTools.zap;
+    pageToolsToggle.setAttribute('aria-label', message('filteriumPageTools', 'Page tools'));
+    pageToolsToggle.setAttribute('aria-expanded', 'false');
+    pageToolsPanel.hidden = true;
+    zapElementButton.hidden = !pageTools.zap;
+    blockElementButton.hidden = !pageTools.pick;
     const pageURL = data.rawURL || data.pageURL || '';
     const isWebPage = /^https?:\/\//i.test(pageURL);
     const host = data.pageHostname || '';
@@ -159,6 +178,54 @@ globalProtectionButton.addEventListener('click', async () => {
 });
 
 qs('#retry').addEventListener('click', load);
+
+loggerLink.addEventListener('click', ev => {
+    if ( !popupData ) { return; }
+    const request = loggerLaunchRequest(Number(popupData.tabId), ev.shiftKey);
+    if ( request === undefined ) { return; }
+    ev.preventDefault();
+    vAPI.messaging.send('popupPanel', request);
+    vAPI.closePopup();
+});
+
+pageToolsToggle.addEventListener('click', () => {
+    const open = pageToolsPanel.hidden;
+    pageToolsPanel.hidden = !open;
+    pageToolsToggle.setAttribute('aria-expanded', String(open));
+});
+
+document.addEventListener('click', ev => {
+    if ( ev.target.closest('.page-tools-menu') ) { return; }
+    pageToolsPanel.hidden = true;
+    pageToolsToggle.setAttribute('aria-expanded', 'false');
+});
+
+document.addEventListener('keydown', ev => {
+    if ( ev.key !== 'Escape' || pageToolsPanel.hidden ) { return; }
+    pageToolsPanel.hidden = true;
+    pageToolsToggle.setAttribute('aria-expanded', 'false');
+    pageToolsToggle.focus();
+});
+
+async function launchElementTool(button, zap) {
+    if ( !popupData || button.hidden || button.disabled ) { return; }
+    button.disabled = true;
+    try {
+        await vAPI.messaging.send('popupPanel', elementToolRequest(popupData.tabId, zap));
+        vAPI.closePopup();
+    } catch {
+        button.disabled = false;
+        qs('#load-error').hidden = false;
+    }
+}
+
+zapElementButton.addEventListener('click', () => {
+    launchElementTool(zapElementButton, true);
+});
+
+blockElementButton.addEventListener('click', () => {
+    launchElementTool(blockElementButton, false);
+});
 
 qs('#dismiss-warning').addEventListener('click', async () => {
     if ( !popupData || popupData.hasUnprocessedRequest !== true ) { return; }

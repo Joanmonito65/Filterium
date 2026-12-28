@@ -96,7 +96,7 @@
     </div>
 
     <nav id="quick-links" class="quick-links" aria-label="Filterium tools">
-        <a class="quick-link" href="logger-ui.html#_" target="FilteriumLogger">
+        <a id="logger-link" class="quick-link" href="logger-ui.html#_" data-i18n-title="filteriumLoggerPopupHint" data-i18n-title-fallback="Open the live logger in a compact window. Shift-click to switch between a window and tab.">
             <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h13M7 9h13M7 13h13M7 17h8M4 5h.01M4 9h.01M4 13h.01M4 17h.01"/></svg></span>
             <span data-i18n="filteriumLogger" data-i18n-fallback="Logger">_</span>
         </a>
@@ -108,6 +108,22 @@
             <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6.2v5.3c0 4.1-2.8 7.5-8 9.5-5.2-2-8-5.4-8-9.5V6.2L12 3Zm-3.1 9.1 2 2 4.3-4.4"/></svg></span>
             <span data-i18n="filteriumCompatibilityShort" data-i18n-fallback="Site help">_</span>
         </a>
+        <div class="page-tools-menu">
+            <button id="page-tools-toggle" class="quick-link" type="button" aria-expanded="false" aria-controls="page-tools-panel" data-i18n-title="filteriumPageTools" data-i18n-title-fallback="Page element tools" hidden>
+                <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></span>
+                <span data-i18n="filteriumPageTools" data-i18n-fallback="Page tools">_</span>
+            </button>
+            <div id="page-tools-panel" class="page-tools-panel" role="group" aria-label="Page element tools" hidden>
+                <button id="zap-element" class="page-tool-action" type="button" data-i18n-title="popupTipZapper" data-i18n-title-fallback="Enter element zapper mode" aria-label="Zap element" hidden>
+                    <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l0-8Z"/></svg></span>
+                    <span class="page-tool-copy"><strong data-i18n="filteriumZapElement" data-i18n-fallback="Zap element">_</strong><small data-i18n="filteriumZapElementHint" data-i18n-fallback="Remove only until you reload the page">_</small></span>
+                </button>
+                <button id="block-element" class="page-tool-action" type="button" data-i18n-title="popupTipPicker" data-i18n-title-fallback="Enter element picker mode" aria-label="Block element" hidden>
+                    <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m14.5 4.5 5 5M4 20l4.2-1 11-11a2.1 2.1 0 0 0-3-3l-11 11L4 20Zm5.5-1H20"/></svg></span>
+                    <span class="page-tool-copy"><strong data-i18n="filteriumBlockElement" data-i18n-fallback="Block element">_</strong><small data-i18n="filteriumBlockElementHint" data-i18n-fallback="Create a saved cosmetic filter">_</small></span>
+                </button>
+            </div>
+        </div>
     </nav>
 
     <footer class="popup-footer">

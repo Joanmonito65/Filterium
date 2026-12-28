@@ -16,7 +16,7 @@
 
 ## Current Filterium release
 
-- Filterium version: `1.0.0x1.78.2`.
+- Filterium version: `1.0.1x1.78.2`.
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
@@ -31,6 +31,8 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 ## Filterium-specific changes
 
 - Added the modern popup, with persisted modern/classic selection through the existing settings and messaging path.
+- Added a modern popup Page tools menu for uBlock Origin's existing element zapper and element picker. Eligibility follows the upstream popup rules and the actions use the existing `launchElementPicker` message; no second element-removal or filtering engine was added.
+- Routed the modern popup's Logger shortcut through uBlock Origin's existing detached logger behavior, including its Shift-click switch between compact window and tab.
 - Kept the original popup available as the classic interface.
 - Displayed per-page blocked and allowed counts, global counts, and the blocking rate calculated from the real per-page counts.
 - Added original Filterium shield-and-F branding, generated toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation. Package, Chromium manifest author/homepage, build outputs, and release metadata use Filterium identity while retaining upstream credit.

@@ -406,6 +406,30 @@
     "message": "Site help",
     "description": "Compact popup link to the compatibility assistant"
   },
+  "filteriumPageTools": {
+    "message": "Page tools",
+    "description": "Modern popup menu for the upstream element picker and zapper"
+  },
+  "filteriumLoggerPopupHint": {
+    "message": "Open the live logger in a compact window. Shift-click to switch between a window and tab.",
+    "description": "Tooltip for the modern popup logger shortcut"
+  },
+  "filteriumZapElement": {
+    "message": "Zap element",
+    "description": "One-time removal action using the upstream element zapper"
+  },
+  "filteriumZapElementHint": {
+    "message": "Remove only until you reload the page",
+    "description": "Explains that the element zapper does not save a filter"
+  },
+  "filteriumBlockElement": {
+    "message": "Block element",
+    "description": "Launch the upstream element picker to create a cosmetic filter"
+  },
+  "filteriumBlockElementHint": {
+    "message": "Create a saved cosmetic filter",
+    "description": "Explains that the element picker can save a user filter"
+  },
   "filteriumAppearanceNote": {
     "message": "Appearance preferences change only the interface. They do not change filtering or protection.",
     "description": "Clarifies that visual preferences do not affect filtering behavior"

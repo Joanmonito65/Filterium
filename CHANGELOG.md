@@ -1,5 +1,13 @@
 # Filterium changes
 
+## Filterium 1.0.1x1.78.2 — Popup tools and logger — 2026-12-28
+
+- Added a compact Page tools menu to the modern popup with direct access to uBlock Origin's existing element zapper and element picker.
+- The zapper is available only on supported, non-trusted web pages. The saved element picker appears only when the upstream user-filter capability is enabled. Both controls call the existing `launchElementPicker` message.
+- Added labels that explain one-time zap versus a saved cosmetic filter, keyboard-operable menu dismissal, responsive menu styling, and automated tests for eligibility, message parameters, and popup wiring.
+- Routed the modern Logger shortcut through uBlock Origin's existing detached logger window. Its existing Shift-click behavior still switches between a compact window and a tab.
+- Built and validated the Chromium Manifest V2 package. In Brave, both Page tools opened the existing uBlock Origin zapper and picker and were canceled without changing the page or saving a rule. The modern Logger link opened the existing compact logger window. Switching Modern → Classic → Modern worked in both directions, and the popup fit on screen without a vertical scrollbar. All nine Node tests and targeted ESLint pass; the full repository lint still reports 82 errors in unmodified upstream/platform files.
+
 ## First Filterium release — 2026-12-28
 
 - Filterium `1.0.0x1.78.2` is an independent Chromium Manifest V2 fork based on the stable full uBlock Origin 1.78.2 source. It preserves upstream attribution and GPL-3.0-or-later licensing.
