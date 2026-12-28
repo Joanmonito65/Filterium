@@ -302,6 +302,93 @@ h1, h2, p { margin: 0; }
     .action-grid { gap: 3px; }
 }
 
+
+/* Tighten spacing when the browser gives the popup a shorter viewport. */
+@media (max-height: 600px) {
+    :root .popup-shell,
+    :root[data-filterium-density] .popup-shell { padding: 8px 10px; }
+    :root .topbar { margin-bottom: 5px; }
+    :root .site-card,
+    :root[data-filterium-density] .site-card { padding: 6px 8px; }
+    :root .compact-status { margin-top: 5px; padding-top: 4px; }
+    :root .activity-card,
+    :root[data-filterium-density] .activity-card { margin-top: 5px; padding: 6px 8px; }
+    :root .lifetime-row,
+    :root .action-grid,
+    :root .site-switch-grid,
+    :root .popup-rule-controls,
+    :root .popup-footer { margin-top: 4px; }
+    :root .action-grid,
+    :root .site-switch-grid,
+    :root .popup-rule-controls { gap: 4px; }
+    :root[data-filterium-popup-level] .action-grid .tool-button {
+        min-height: 40px;
+        padding: 4px 6px;
+    }
+    :root .site-switch { height: 29px; }
+    :root .popup-rule-controls .tool-button { height: 28px; }
+}
+
+/* Keep the controls visible in a tighter popup. Descriptions remain available
+   through the existing tooltips and accessible names. */
+@media (max-height: 520px) {
+    :root[data-filterium-popup-level="large"] .action-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    :root[data-filterium-popup-level="large"] .action-grid .tool-button {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+    }
+    :root[data-filterium-popup-level="large"] .action-grid .tool-copy {
+        align-items: center;
+    }
+    :root[data-filterium-popup-level="large"] .action-grid .tool-label {
+        text-align: center;
+    }
+    :root[data-filterium-popup-level="large"] .action-grid .tool-description {
+        display: none;
+    }
+}
+
+@media (max-height: 420px) {
+    :root[data-filterium-popup-level="medium"] .action-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    :root[data-filterium-popup-level="medium"] .action-grid .tool-button {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+    }
+    :root[data-filterium-popup-level="medium"] .action-grid .tool-copy {
+        align-items: center;
+    }
+    :root[data-filterium-popup-level="medium"] .action-grid .tool-label {
+        text-align: center;
+    }
+    :root[data-filterium-popup-level="medium"] .action-grid .tool-description {
+        display: none;
+    }
+    :root[data-filterium-popup-level="large"] .site-switch-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    :root[data-filterium-popup-level="large"] .site-switch {
+        height: 34px;
+        flex-direction: column;
+        gap: 1px;
+    }
+    :root[data-filterium-popup-level="large"] .site-switch svg {
+        width: 14px;
+        height: 14px;
+    }
+    :root[data-filterium-popup-level="large"] .switch-label {
+        font-size: 9px;
+    }
+    :root[data-filterium-popup-level="large"] .popup-shell {
+        zoom: .9;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
