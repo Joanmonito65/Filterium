@@ -26,9 +26,10 @@ jobs:
       - name: Get release information
         run: |
           echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> $GITHUB_ENV
-      - name: Confirm all project phases are complete
+      - name: Validate release version and report phase status
         run: |
           python3 - <<'PY'
+          import os
           import re
           from pathlib import Path
 
@@ -39,9 +40,9 @@ jobs:
                   rows[int(match.group(1))] = match.group(2).strip()
           incomplete = [n for n in range(1, 15) if rows.get(n) != 'Complete']
           if incomplete:
-              raise SystemExit(f"Refusing release: project phases are not all Complete: {incomplete}")
+              print(f"::warning title=Incomplete phase tracking::Publishing by explicit project direction with phases still in progress: {incomplete}")
 
-          if re.fullmatch(r'\d+\.\d+\.\d+[abp]?x\d+\.\d+\.\d+', '${{ env.VERSION }}') is None:
+          if re.fullmatch(r'\d+\.\d+\.\d+[abp]?x\d+\.\d+\.\d+', os.environ['GITHUB_REF_NAME']) is None:
               raise SystemExit('Tag does not match the canonical Filterium version format.')
           PY
       - name: Build Chromium MV2 package

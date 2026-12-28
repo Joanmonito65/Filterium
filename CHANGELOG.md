@@ -1,5 +1,12 @@
 # Filterium changes
 
+## First Filterium release — 2026-12-28
+
+- Filterium `1.0.0x1.78.2` is an independent Chromium Manifest V2 fork based on the stable full uBlock Origin 1.78.2 source. It preserves upstream attribution and GPL-3.0-or-later licensing.
+- Includes the upstream filtering engine and classic interface alongside Filterium's modern popup, dashboard, list explorer, profiles, compatibility assistant, statistics, backup controls, branding, and local customization.
+- Five focused Node tests pass. Targeted ESLint and JavaScript syntax checks pass. The Chromium Manifest V2 ZIP builds and passes archive, manifest, version, and required-module checks. Earlier Brave checks verified the popup modes, filtering controls, list update workflow, custom-list install/remove, logger rows, profiles, and statistics.
+- Verification is incomplete: live backup restore, full browser-restart persistence, advanced rules, logger export and preference persistence, picker/zapper, page-console coverage, and performance benchmarking remain unchecked. The list overlap report compares exact parsed rules and does not claim semantic overlap or conflicts. This release does not claim that every feature is complete or that no bugs remain.
+
 ## Backup and restore test coverage — 2026-12-28
 
 - Extracted backup import validation and category merging into a small pure module, then added regression tests for settings-only category isolation, preserving unselected settings and data, legacy filter-list selection parsing, and malformed backup rejection.
