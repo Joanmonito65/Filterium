@@ -7,6 +7,7 @@ const {
     hostnameSwitchRequest,
     issueReportRequest,
     loggerLaunchRequest,
+    loggerURL,
     nextPopupLevel,
     pageToolAvailability,
     reloadPageRequest,
@@ -57,6 +58,9 @@ test('element actions use the existing upstream launch message', () => {
 });
 
 test('logger shortcut uses the existing detached-window route and Shift-click flag', () => {
+    assert.equal(loggerURL(42), 'logger-ui.html#_+42');
+    assert.equal(loggerURL(42, true), 'logger-ui.html?filteriumInline=1#_+42');
+    assert.equal(loggerURL(0), undefined);
     assert.deepEqual(loggerLaunchRequest(42, true), {
         what: 'gotoURL',
         details: {
@@ -181,6 +185,12 @@ test('compact popup progressively reveals the original controls with readable sh
     assert.match(css, /data-filterium-popup-level="medium"/);
     assert.match(css, /data-filterium-popup-level="large"/);
     assert.match(markup, /filteriumLoggerPopupHint/);
+    assert.match(markup, /id="inline-logger-panel"/);
+    assert.match(markup, /id="inline-logger-frame"/);
+    assert.match(script, /document.documentElement.dataset.filteriumInlineLogger = 'true'/);
+    assert.match(script, /inlineLoggerFrame.src = url/);
+    assert.match(css, /grid-template-columns: 420px 360px/);
+    assert.match(css, /inline-logger-panel/);
     assert.match(markup, /class="warning-message"(?![^>]*sr-only)/);
     assert.doesNotMatch(markup, /class="warning-message sr-only"/);
     assert.match(script, /const warningText = message\(/);

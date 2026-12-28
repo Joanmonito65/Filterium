@@ -45,7 +45,7 @@ body {
 }
 
 :root[data-filterium-popup-level="medium"] { width: 340px; }
-:root[data-filterium-popup-level="large"] { width: 600px; }
+:root[data-filterium-popup-level="large"] { width: 360px; }
 
 button, a { font: inherit; }
 a { color: inherit; text-decoration: none; }
@@ -368,25 +368,84 @@ h1, h2, p { margin: 0; }
     :root .tool-description { line-height: 1.15; }
 }
 
-/* Chromium sizes action popups to their content until its own height limit.
-   Keep the expanded layout wide by default so the height limit cannot prevent
-   the two-column layout from taking effect. */
+/* Keep the largest popup vertical so an inline logger can sit beside it. */
 :root[data-filterium-popup-level="large"] .popup-shell {
+    display: block;
+    width: 360px;
+}
+:root[data-filterium-popup-level="large"] .popup-tools .action-grid { margin-top: 7px; }
+
+/* The logger is an extension page embedded beside the popup. This avoids a
+   separate browser window while retaining the complete upstream logger UI. */
+:root[data-filterium-inline-logger="true"] { width: 780px; }
+body.inline-logger-open {
     display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-    align-items: start;
-    column-gap: 10px;
+    grid-template-columns: 420px 360px;
+    align-items: stretch;
+    gap: 0;
+    min-height: 600px;
+    overflow: hidden;
 }
-:root[data-filterium-popup-level="large"] .topbar,
-:root[data-filterium-popup-level="large"] .popup-footer,
-:root[data-filterium-popup-level="large"] .load-error { grid-column: 1 / -1; }
-:root[data-filterium-popup-level="large"] .popup-overview { grid-column: 1; }
-:root[data-filterium-popup-level="large"] .popup-tools {
+.inline-logger-panel {
+    display: flex;
+    min-width: 0;
+    height: 600px;
+    flex-direction: column;
+    border-right: 1px solid var(--f-border);
+    background: var(--f-bg);
+}
+.inline-logger-header {
+    display: flex;
+    height: 38px;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 9px;
+    border-bottom: 1px solid var(--f-border);
+    background: var(--f-surface);
+    color: var(--f-ink);
+}
+.inline-logger-title {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+}
+.inline-logger-title img { width: 22px; height: 22px; }
+.inline-logger-actions { display: flex; align-items: center; gap: 4px; }
+.inline-logger-action {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--f-border);
+    border-radius: 7px;
+    background: var(--f-card);
+    color: var(--f-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+}
+.inline-logger-action:hover { border-color: var(--f-accent); color: var(--f-accent-strong); }
+#inline-logger-frame {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: calc(100% - 38px);
+    flex: 1 1 auto;
+    border: 0;
+    background: var(--f-bg);
+}
+body.inline-logger-open .popup-shell {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 1;
+    width: 360px;
+    max-height: 600px;
+    overflow-y: auto;
 }
-:root[data-filterium-popup-level="large"] .popup-tools .action-grid { margin-top: 0; }
-:root[data-filterium-popup-level="large"] .popup-footer { margin-top: 4px; }
 
 
 @media (prefers-reduced-motion: reduce) {

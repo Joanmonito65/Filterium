@@ -29,12 +29,20 @@ export function elementToolRequest(tabId, zap) {
     };
 }
 
-export function loggerLaunchRequest(tabId, shiftKey = false) {
+export function loggerURL(tabId, inline = false) {
     if ( Number.isInteger(tabId) === false || tabId <= 0 ) { return; }
+    return inline
+        ? `logger-ui.html?filteriumInline=1#_+${tabId}`
+        : `logger-ui.html#_+${tabId}`;
+}
+
+export function loggerLaunchRequest(tabId, shiftKey = false) {
+    const url = loggerURL(tabId);
+    if ( url === undefined ) { return; }
     return {
         what: 'gotoURL',
         details: {
-            url: `logger-ui.html#_+${tabId}`,
+            url,
             select: true,
             index: -1,
             shiftKey: shiftKey === true,

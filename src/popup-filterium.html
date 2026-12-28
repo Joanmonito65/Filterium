@@ -10,6 +10,19 @@
 <title data-i18n="extName">Filterium</title>
 </head>
 <body>
+<aside id="inline-logger-panel" class="inline-logger-panel" hidden aria-label="Filterium live logger">
+    <header class="inline-logger-header">
+        <div class="inline-logger-title">
+            <img src="img/filterium-mark.svg" alt="" aria-hidden="true">
+            <strong data-i18n="filteriumPopupLoggerShort" data-i18n-fallback="Logger">_</strong>
+        </div>
+        <div class="inline-logger-actions">
+            <button id="inline-logger-detach" class="inline-logger-action" type="button" data-i18n-title="filteriumLoggerDetach" data-i18n-title-fallback="Open logger in a separate window" aria-label="Open logger in a separate window">↗</button>
+            <button id="inline-logger-close" class="inline-logger-action" type="button" data-i18n-title="filteriumLoggerClose" data-i18n-title-fallback="Close logger" aria-label="Close logger">×</button>
+        </div>
+    </header>
+    <iframe id="inline-logger-frame" title="Filterium live logger" loading="lazy"></iframe>
+</aside>
 <main class="popup-shell">
     <header class="topbar">
         <div class="brand" aria-label="Filterium">
@@ -125,7 +138,7 @@
                 <span class="tool-description" data-i18n="filteriumPopupReportDescription" data-i18n-fallback="Report a website issue">_</span>
             </span>
         </button>
-        <a id="logger-link" class="icon-button tool-button" href="logger-ui.html#_" data-i18n-title="filteriumLoggerPopupHint" data-i18n-title-fallback="Open the live logger in a compact window. Shift-click to switch between a window and tab." aria-label="Logger">
+        <a id="logger-link" class="icon-button tool-button" href="logger-ui.html#_" data-i18n-title="filteriumLoggerPopupHint" data-i18n-title-fallback="Open the live logger beside the Filterium popup" aria-label="Logger" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h13M7 9h13M7 13h13M7 17h8M4 5h.01M4 9h.01M4 13h.01M4 17h.01"/></svg>
             <span class="tool-copy">
                 <span class="tool-label" data-i18n="filteriumPopupLoggerShort" data-i18n-fallback="Logger">_</span>

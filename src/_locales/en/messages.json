@@ -542,8 +542,16 @@
     "description": "Modern popup menu for the upstream element picker and zapper"
   },
   "filteriumLoggerPopupHint": {
-    "message": "Open the live logger in its compact popup window beside Filterium. Shift-click to switch between the popup and a tab.",
+    "message": "Open the live logger beside the Filterium popup. Use the separate-window control inside the logger when needed.",
     "description": "Tooltip for the modern popup logger shortcut"
+  },
+  "filteriumLoggerDetach": {
+    "message": "Open logger in a separate window",
+    "description": "Tooltip for the inline logger detach action"
+  },
+  "filteriumLoggerClose": {
+    "message": "Close logger",
+    "description": "Tooltip for the inline logger close action"
   },
   "filteriumZapElement": {
     "message": "Zap element",

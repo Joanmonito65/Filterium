@@ -3,13 +3,12 @@
 ## Unreleased
 
 - Prepare `1.0.3x1.78.2` as a release candidate without creating a GitHub release.
+- Embed the complete upstream logger beside the modern popup when Logger is clicked; keep a separate-window fallback inside the inline logger toolbar.
+- Make the largest popup vertical and place it directly beside the inline logger instead of using the previous wide two-column layout.
 - Fix the modern popup launch-warning message so its explanation is visible and is assigned from the same warning state that controls the indicator.
 - Verify the installed popup at compact, medium, and expanded sizes in Brave without an internal scrollbar.
 - Smoke-test the modern Filterium logger launch and preserve uBlock Origin's existing detached logger behavior.
 
-- Make the expanded popup use its two-column layout at normal popup heights, preventing the height breakpoint from blocking reflow.
-
-- Reflow the expanded popup into two columns at short viewport heights while retaining descriptions and controls.
 - Add an all-page appearance preset alongside individual choices for the logger and dashboard navigation.
 - Add modern cosmetic styling for logger controls and dashboard navigation.
 

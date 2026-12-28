@@ -2,14 +2,16 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-test('expanded popup uses the two-column layout without a height breakpoint', async () => {
+test('expanded popup stays vertical and supports an adjacent inline logger', async () => {
     const css = await readFile(new URL('../src/css/filterium-popup.css', import.meta.url), 'utf8');
     const markup = await readFile(new URL('../src/popup-filterium.html', import.meta.url), 'utf8');
-    assert.match(css, /:root\[data-filterium-popup-level="large"\] \{ width: 600px; \}/);
-    const layout = css.slice(css.indexOf('/* Chromium sizes action popups'));
-    assert.match(layout, /^\/\*[\s\S]*?\*\/\s*:root\[data-filterium-popup-level="large"\] \.popup-shell \{\s*display: grid;/);
-    assert.match(layout, /\.popup-overview \{ grid-column: 1; \}/);
-    assert.match(layout, /\.popup-tools \{\s*grid-column: 2;/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \{ width: 360px; \}/);
+    const layout = css.slice(css.indexOf('/* Keep the largest popup vertical'));
+    assert.match(layout, /:root\[data-filterium-popup-level="large"\] \.popup-shell \{\s*display: block;/);
+    assert.match(layout, /:root\[data-filterium-inline-logger="true"\] \{ width: 780px; \}/);
+    assert.match(layout, /grid-template-columns: 420px 360px/);
     assert.match(markup, /class="popup-overview"/);
     assert.match(markup, /class="popup-tools"/);
+    assert.match(markup, /id="inline-logger-panel"/);
+    assert.match(markup, /id="inline-logger-frame"/);
 });

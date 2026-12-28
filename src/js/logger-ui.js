@@ -28,6 +28,10 @@ import { hostnameFromURI } from './uri-utils.js';
 
 /******************************************************************************/
 
+if ( self.location.search.includes('filteriumInline=1') ) {
+    document.documentElement.dataset.filteriumInlineLogger = 'true';
+}
+
 // TODO: fix the inconsistencies re. realm vs. filter source which have
 //       accumulated over time.
 

@@ -3,6 +3,7 @@ import {
     hostnameSwitchRequest,
     issueReportRequest,
     loggerLaunchRequest,
+    loggerURL,
     nextPopupLevel,
     pageToolAvailability,
     reloadPageRequest,
@@ -23,7 +24,12 @@ const reportIssueButton = qs('#report-issue');
 const siteSwitchButtons = Array.from(document.querySelectorAll('[data-site-switch]'));
 const popupGrowButton = qs('#popup-grow');
 const popupShrinkButton = qs('#popup-shrink');
+const inlineLoggerPanel = qs('#inline-logger-panel');
+const inlineLoggerFrame = qs('#inline-logger-frame');
+const inlineLoggerCloseButton = qs('#inline-logger-close');
+const inlineLoggerDetachButton = qs('#inline-logger-detach');
 let popupData;
+let inlineLoggerPreviousLevel;
 
 function pageCounts(data) {
     const counts = data.pageCounts || {};
@@ -251,11 +257,57 @@ popupGrowButton.addEventListener('click', () => setPopupLevel(1));
 popupShrinkButton.addEventListener('click', () => setPopupLevel(-1));
 qs('#retry').addEventListener('click', load);
 
+function closeInlineLogger() {
+    if ( inlineLoggerPanel.hidden ) { return; }
+    inlineLoggerFrame.src = 'about:blank';
+    inlineLoggerPanel.hidden = true;
+    document.body.classList.remove('inline-logger-open');
+    document.documentElement.removeAttribute('data-filterium-inline-logger');
+    const level = inlineLoggerPreviousLevel || popupData?.filteriumPopupLevel || 'small';
+    document.documentElement.dataset.filteriumPopupLevel = level;
+    popupShrinkButton.disabled = level === 'small';
+    popupGrowButton.disabled = level === 'large';
+    inlineLoggerPreviousLevel = undefined;
+    loggerLink.setAttribute('aria-expanded', 'false');
+    loggerLink.focus();
+}
+
+function openInlineLogger() {
+    if ( !popupData ) { return false; }
+    const url = loggerURL(Number(popupData.tabId), true);
+    if ( url === undefined ) { return false; }
+    if ( inlineLoggerPanel.hidden === false ) {
+        closeInlineLogger();
+        return true;
+    }
+    inlineLoggerPreviousLevel = document.documentElement.dataset.filteriumPopupLevel || 'small';
+    document.documentElement.dataset.filteriumPopupLevel = 'large';
+    document.documentElement.dataset.filteriumInlineLogger = 'true';
+    document.body.classList.add('inline-logger-open');
+    inlineLoggerFrame.src = url;
+    inlineLoggerPanel.hidden = false;
+    loggerLink.setAttribute('aria-expanded', 'true');
+    return true;
+}
+
 loggerLink.addEventListener('click', ev => {
     if ( !popupData ) { return; }
+    if ( openInlineLogger() ) {
+        ev.preventDefault();
+        return;
+    }
     const request = loggerLaunchRequest(Number(popupData.tabId), ev.shiftKey);
     if ( request === undefined ) { return; }
     ev.preventDefault();
+    vAPI.messaging.send('popupPanel', request);
+    vAPI.closePopup();
+});
+
+inlineLoggerCloseButton.addEventListener('click', closeInlineLogger);
+inlineLoggerDetachButton.addEventListener('click', () => {
+    if ( !popupData ) { return; }
+    const request = loggerLaunchRequest(Number(popupData.tabId));
+    if ( request === undefined ) { return; }
     vAPI.messaging.send('popupPanel', request);
     vAPI.closePopup();
 });
