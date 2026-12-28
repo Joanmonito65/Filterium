@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint --no-warn-ignored --ignore-pattern \"**/lib/\" --ignore-pattern \"**/npm/\" -- \"./src/js/*.js\" \"./src/js/**/*.js\" \"./**/*.json\" \"./platform/**/*.js\"",
-    "test": "node --test test/filterium-assets.test.js"
+    "test": "node --test test/*.test.js"
   },
   "repository": {
     "type": "git",

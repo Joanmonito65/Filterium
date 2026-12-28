@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Backup and restore test coverage — 2026-12-28
+
+- Extracted backup import validation and category merging into a small pure module, then added regression tests for settings-only category isolation, preserving unselected settings and data, legacy filter-list selection parsing, and malformed backup rejection.
+- Verified the temporary custom filter URL install, cached update details, and removal workflow in Brave; the explorer and counts returned to their previous state.
+- Rebuilt the Chromium Manifest V2 ZIP. The archive integrity, manifest version, and new helper module were verified. Live application of backup restore and its extension restart remain unverified.
+
 ## Phase 14 testing and quality assurance — 2026-12-27
 
 - Fixed Filterium optional-list registration so it is restored into the runtime registry after the upstream asset index refreshes. Rechecked that its metadata matches the packaged asset index and it remains disabled by default.
