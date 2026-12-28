@@ -1,3 +1,4 @@
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { i18n$ } from './i18n.js';
 
 const qs = selector => document.querySelector(selector);
@@ -248,6 +249,7 @@ async function load() {
             qs('#diagnostic-manifest').textContent =
                 `Manifest V${appData.manifestVersion ?? '—'} · ${appData.numericVersion ?? '—'}`;
         }
+        applyUiPreferences(userSettings);
         qs('#diagnostic-time').textContent = new Date().toLocaleString();
         applyDesign(userSettings?.filteriumDesignStatistics);
         if (

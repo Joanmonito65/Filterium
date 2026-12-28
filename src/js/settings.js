@@ -21,6 +21,7 @@
 
 import { dom, qs$, qsa$ } from './dom.js';
 import { setAccentColor, setTheme } from './theme.js';
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { i18n$ } from './i18n.js';
 import { setupAppearanceControls } from './filterium-appearance.js';
 
@@ -204,6 +205,7 @@ function onValueChanged(ev) {
 // TODO: use data-* to declare simple settings
 
 function onUserSettingsReceived(details) {
+    applyUiPreferences(details);
     applySettingsDesign(details.filteriumSettingsDesign);
     const checkboxes = qsa$('[data-setting-type="bool"]');
     const onchange = ev => {

@@ -1,3 +1,5 @@
+import { applyUiPreferences } from './filterium-ui-preferences.js';
+
 const qs = selector => document.querySelector(selector);
 const number = value => Math.max(0, Number(value) || 0).toLocaleString();
 const actions = {
@@ -204,6 +206,7 @@ function renderSuggestions(data) {
 
 function render(data) {
     snapshot = data;
+    applyUiPreferences(data);
     document.documentElement.dataset.filteriumDensity =
         [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)
             ? data.filteriumDensity

@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Filterium 1.1.0x1.78.2 — Shared UI customization
+
+- Added persistent interface scale, corner style, surface style, and contrast controls to the Appearance section.
+- Applied those presentation preferences across the modern popup, logger, dashboard pages, settings, statistics, and compatibility assistant.
+- Kept every preference presentation-only; the uBlock Origin filtering engine, lists, rules, and protection state are unchanged.
+
 ## Filterium 1.0.4x1.78.2 — Popup context and version label
 
 - Show the current Filterium version next to the canonical Filterium mark in the modern popup header.

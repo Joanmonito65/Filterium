@@ -23,6 +23,7 @@ import './logger-ui-inspector.js';
 
 import { dom, qs$, qsa$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { broadcast } from './broadcast.js';
 import { hostnameFromURI } from './uri-utils.js';
 
@@ -38,6 +39,7 @@ if ( self.location.search.includes('filteriumInline=1') ) {
 const messaging = vAPI.messaging;
 const filteriumExplanationText = (key, fallback) => i18n$(key) || fallback;
 messaging.send('dashboard', { what: 'userSettings' }).then(settings => {
+    applyUiPreferences(settings);
     document.documentElement.dataset.filteriumLoggerExtras =
         settings?.filteriumLoggerModernTools === false ? 'off' : 'on';
 });

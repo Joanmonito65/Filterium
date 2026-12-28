@@ -1,0 +1,49 @@
+/* Shared Filterium visual customization. Presentation only; filtering is untouched. */
+:root {
+    --filterium-ui-radius: 14px;
+    --filterium-ui-shadow: 0 14px 34px rgb(14 28 45 / 12%);
+    --filterium-ui-border-width: 1px;
+}
+:root[data-filterium-corner-style="soft"] { --filterium-ui-radius: 8px; }
+:root[data-filterium-corner-style="square"] { --filterium-ui-radius: 3px; }
+:root[data-filterium-surface-style="flat"] { --filterium-ui-shadow: none; }
+:root[data-filterium-surface-style="solid"] { --filterium-ui-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%); }
+:root[data-filterium-contrast="high"] { --filterium-ui-border-width: 2px; }
+
+:root[data-filterium-corner-style] .filterium-appearance,
+:root[data-filterium-corner-style] .filterium-backup-preview,
+:root[data-filterium-corner-style] .profile-card,
+:root[data-filterium-corner-style] .profile-preview,
+:root[data-filterium-corner-style] .assistant-card,
+:root[data-filterium-corner-style] .statistics-section,
+:root[data-filterium-corner-style] .statistics-disclosure {
+    border-radius: var(--filterium-ui-radius);
+}
+:root[data-filterium-surface-style="flat"] .filterium-appearance,
+:root[data-filterium-surface-style="flat"] .profile-card,
+:root[data-filterium-surface-style="flat"] .assistant-card,
+:root[data-filterium-surface-style="flat"] .statistics-section,
+:root[data-filterium-surface-style="flat"] .statistics-disclosure,
+:root[data-filterium-surface-style="flat"] .site-card,
+:root[data-filterium-surface-style="flat"] .activity-card,
+:root[data-filterium-surface-style="flat"] .tool-button { box-shadow: none; }
+:root[data-filterium-surface-style="raised"] .filterium-appearance,
+:root[data-filterium-surface-style="raised"] .profile-card,
+:root[data-filterium-surface-style="raised"] .assistant-card,
+:root[data-filterium-surface-style="raised"] .statistics-section,
+:root[data-filterium-surface-style="raised"] .statistics-disclosure { box-shadow: var(--filterium-ui-shadow); }
+:root[data-filterium-contrast="high"] .filterium-appearance,
+:root[data-filterium-contrast="high"] .profile-card,
+:root[data-filterium-contrast="high"] .assistant-card,
+:root[data-filterium-contrast="high"] .statistics-section,
+:root[data-filterium-contrast="high"] .statistics-disclosure { border-width: var(--filterium-ui-border-width); }
+:root[data-filterium-corner-style="soft"] .site-card,
+:root[data-filterium-corner-style="soft"] .activity-card,
+:root[data-filterium-corner-style="soft"] .tool-button,
+:root[data-filterium-corner-style="soft"] .site-switch { border-radius: 8px; }
+:root[data-filterium-corner-style="square"] .site-card,
+:root[data-filterium-corner-style="square"] .activity-card,
+:root[data-filterium-corner-style="square"] .tool-button,
+:root[data-filterium-corner-style="square"] .site-switch { border-radius: 3px; }
+:root[data-filterium-ui-scale="compact"] .popup-shell { font-size: 12px; }
+:root[data-filterium-ui-scale="large"] .popup-shell { font-size: 14px; }

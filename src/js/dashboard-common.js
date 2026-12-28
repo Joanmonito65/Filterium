@@ -19,6 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { dom } from './dom.js';
 
 /******************************************************************************/
@@ -234,6 +235,7 @@ if ( filteriumDesignSetting ) {
     document.head.append(style);
     document.documentElement.dataset.filteriumDashboardDesign = 'modern';
     vAPI.messaging.send('dashboard', { what: 'userSettings' }).then(settings => {
+        applyUiPreferences(settings);
         const design = settings?.[filteriumDesignSetting] === 'classic'
             ? 'classic'
             : 'modern';

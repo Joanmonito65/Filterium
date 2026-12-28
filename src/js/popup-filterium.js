@@ -10,6 +10,7 @@ import {
     revertFirewallRulesRequest,
     saveFirewallRulesRequest,
 } from './filterium-popup-tools.js';
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { i18n$ } from './i18n.js';
 
 const qs = selector => document.querySelector(selector);
@@ -110,6 +111,7 @@ function render(data) {
     document.documentElement.dataset.filteriumAnimations = data.filteriumAnimations === false
         ? 'false'
         : 'true';
+    applyUiPreferences(data);
 
     const host = data.pageHostname || '';
     const domain = data.pageDomain || host || message('filteriumCurrentSite', 'Current website');

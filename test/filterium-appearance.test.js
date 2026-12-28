@@ -3,6 +3,7 @@ import {
     normalizeAppearance,
     setupAppearanceControls,
 } from '../src/js/filterium-appearance.js';
+import { applyUiPreferences, normalizeUiPreferences } from '../src/js/filterium-ui-preferences.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -14,6 +15,32 @@ test('appearance values and mixed selections are normalized', () => {
     assert.equal(appearancePresetFor(['modern', 'modern']), 'modern');
     assert.equal(appearancePresetFor(['classic', 'modern']), 'mixed');
     assert.equal(appearancePresetFor(['invalid']), 'mixed');
+});
+
+test('shared UI preferences normalize safely and apply only data attributes', () => {
+    assert.deepEqual(normalizeUiPreferences({
+        filteriumUiScale: 'large',
+        filteriumCornerStyle: 'square',
+        filteriumSurfaceStyle: 'flat',
+        filteriumContrast: 'high',
+    }), {
+        filteriumUiScale: 'large',
+        filteriumCornerStyle: 'square',
+        filteriumSurfaceStyle: 'flat',
+        filteriumContrast: 'high',
+    });
+    assert.deepEqual(normalizeUiPreferences({ filteriumUiScale: 'bad' }), {
+        filteriumUiScale: 'standard',
+        filteriumCornerStyle: 'rounded',
+        filteriumSurfaceStyle: 'raised',
+        filteriumContrast: 'standard',
+    });
+    const oldDocument = globalThis.document;
+    globalThis.document = { documentElement: { dataset: {} } };
+    assert.equal(applyUiPreferences({ filteriumCornerStyle: 'soft' }).filteriumCornerStyle, 'soft');
+    assert.equal(globalThis.document.documentElement.dataset.filteriumCornerStyle, 'soft');
+    if ( oldDocument === undefined ) { delete globalThis.document; }
+    else { globalThis.document = oldDocument; }
 });
 
 test('preset changes only appearance controls and individual choices remain available', t => {
@@ -88,4 +115,8 @@ test('appearance controls and stylesheet are wired into their pages', async () =
     assert.match(logger, /js\/filterium-appearance\.js/);
     assert.match(logger, /id="filteriumLoggerDesign"/);
     assert.match(loggerScript, /filteriumLoggerDesignKey/);
+    assert.match(settings, /data-setting-name="filteriumUiScale"/);
+    assert.match(settings, /data-setting-name="filteriumCornerStyle"/);
+    assert.match(settings, /data-setting-name="filteriumSurfaceStyle"/);
+    assert.match(settings, /data-setting-name="filteriumContrast"/);
 });

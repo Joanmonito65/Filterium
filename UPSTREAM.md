@@ -16,7 +16,7 @@
 
 ## Current Filterium development build
 
-- Filterium version: `1.0.4x1.78.2` (popup metadata and context update; release preparation).
+- Filterium version: `1.1.0x1.78.2` (shared UI customization update; release preparation).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
@@ -43,6 +43,7 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based exact-line overlap reporting using only enabled cached subscriptions. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
 - Extended the existing logger UI with local quick filters, sort/group controls, selected-request copy, display preferences, and all request columns while retaining the upstream request pipeline, detail lookup, and virtualized rendering.
 - Added Filterium protection profiles on top of uBO's existing list selection and global no-scripting switch. Presets and local custom snapshots show exact list and script-setting changes before applying; they leave site exceptions, advanced rules, appearance, and the global Filterium pause unchanged.
+- Added shared presentation-only UI preferences for scale, corner shape, surface treatment, and contrast. These preferences are applied across Filterium-owned pages and the modern popup without changing the upstream engine or user protection settings.
 - Added a separate persistent global filtering pause and retained the per-site trusted-site switch as a distinct control in both popup modes. The pause does not disable the extension itself or erase site exceptions.
 - Applied a consistent Filterium card layout, typography, spacing, and theme-aware styling to the settings page while keeping all upstream settings controls and bindings.
 - Added a toggle between the Filterium settings presentation and the original uBlock settings layout without removing upstream settings or changing their bindings. Added independent visibility controls for modern popup sections and for Filterium-specific logger controls.
