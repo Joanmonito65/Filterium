@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Make the expanded popup use its two-column layout at normal popup heights, preventing the height breakpoint from blocking reflow.
+
 - Reflow the expanded popup into two columns at short viewport heights while retaining descriptions and controls.
 - Add an all-page appearance preset alongside individual choices for the logger and dashboard navigation.
 - Add modern cosmetic styling for logger controls and dashboard navigation.

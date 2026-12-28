@@ -105,3 +105,10 @@
 - Three focused appearance tests passed. A static local preview of the compact, medium, and constrained expanded popup showed no scrollbars at 300×440, 340×520, and 600×420 respectively.
 - The preview uses sample content and the actual popup stylesheet. Installed-extension behavior, browser restart persistence, alternate locales, and very small viewports remain unverified.
 - Filtering warning diagnosis and inline network logger integration remain unresolved.
+
+## Installed popup layout verification
+
+- Reproduced a scrollbar in the installed expanded popup on a normal page in Brave. The height breakpoint did not activate at the browser's popup height.
+- Changed the expanded layout to use two columns at its normal size. Copied the visual files into the existing unpacked build and reloaded it.
+- Visually checked compact, medium, and expanded views on the same page. All three showed their footer without a popup scrollbar. The expanded view was restored afterward.
+- Other display scales, locales, and smaller browser windows remain unverified. The filtering-warning issue remains unresolved.
