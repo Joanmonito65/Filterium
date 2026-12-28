@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Prepare `1.0.3x1.78.2` as a release candidate without creating a GitHub release.
+- Fix the modern popup launch-warning message so its explanation is visible and is assigned from the same warning state that controls the indicator.
+- Verify the installed popup at compact, medium, and expanded sizes in Brave without an internal scrollbar.
+- Smoke-test the modern Filterium logger launch and preserve uBlock Origin's existing detached logger behavior.
+
 - Make the expanded popup use its two-column layout at normal popup heights, preventing the height breakpoint from blocking reflow.
 
 - Reflow the expanded popup into two columns at short viewport heights while retaining descriptions and controls.

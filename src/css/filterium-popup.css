@@ -166,6 +166,14 @@ h1, h2, p { margin: 0; }
     background: #fff3c9;
     color: #4a3500;
 }
+.warning-message {
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    font-size: 10px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
 .warning-icon { width: 17px; flex: 0 0 17px; font-size: 14px; font-weight: 800; text-align: center; }
 .warning-action {
     display: grid;

@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current Filterium development build: `1.0.2x1.78.2` (last published release: `1.0.1x1.78.2`); see [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium release candidate: `1.0.3x1.78.2` (GitHub release held for user review); see [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
@@ -61,7 +61,7 @@
 ## Known issues and next tasks
 
 - Verify selection persistence across a full browser restart; switching and popup re-opening were confirmed in the current Brave session.
-- Exercise the popup's three density values, all themes, accent color, and animation preference in Brave; verify launch-warning fit and a full browser restart.
+- Exercise the popup's three density values, all themes, accent color, and animation preference in Brave; verify a full browser restart. The launch-warning render path is covered by source regression checks, but a live launch-failure state was not generated.
 - Test the updater's merge path when a later stable upstream release is available; the no-change stable check, build, lint, ZIP creation, and GitHub push were exercised.
 - The root `npm test` now runs nine focused Filterium regressions, including backup validation, category-preserving merge behavior, popup element-tool eligibility, and logger routing; the separate upstream test harness remains unavailable because Mocha and esm-world are absent.
 - The current Filterium build uses uBlock Origin 1.78.2.
@@ -71,7 +71,7 @@
 - Phase 4 explorer and popup launch-warning/switch fixes pass the Chromium MV2 build, targeted ESLint, and JavaScript syntax check. Custom URL installation, update, and removal were subsequently verified in Brave. Semantic overlap and conflict detection plus the broader vetted list catalog remain incomplete. Exact-line overlap results are limited to enabled cached lists and do not establish semantic equivalence or conflicts.
 - Rechecked the optional Stevo's AI Blocklist against the upstream EasyList AI Widgets snapshot using uBO's Chromium parser settings and default untrusted-list policy: 2,300 distinct accepted candidate lines (14 rejected), 301 accepted existing lines, and 36 exact shared lines (2,264 candidate-only; 265 existing-only). These counts describe source snapshots, not semantic coverage or compatibility; see `FILTERIUM_FILTER_LISTS.md`.
 - Both user-provided specifications are saved under `project-specifications/`. Popup classic/modern choice is independent of the Settings presentation. The Settings page can use Filterium styling or the original uBlock layout; modern popup site identity, request stats, totals, and shortcuts are independently configurable; Filterium logger additions can be hidden while upstream logger tools remain available. Per-widget visual customization across every dashboard page remains future work.
-- The current Filterium development build is `1.0.2x1.78.2`; the last published release remains `1.0.1x1.78.2`. Chromium packages use a numeric update key generated from the upstream base plus `filteriumBuild`; the human-readable label is placed in `manifest.version_name`. See [VERSIONING.md](VERSIONING.md).
+- The current Filterium release candidate is `1.0.3x1.78.2`; no GitHub release is being created until the user reviews the final bug-fix report. Chromium packages use a numeric update key generated from the upstream base plus `filteriumBuild`; the human-readable label is placed in `manifest.version_name`. See [VERSIONING.md](VERSIONING.md).
 - The Phase 9 UI pass confirmed the six independent dashboard page selectors and backup controls in Brave. A synthetic settings-only import preview correctly reported one setting change and was canceled. Applying a restore and checking the restart remain unverified.
 - Phase 11 was smoke-checked in Brave. Real cumulative request totals and filter-list cache data rendered, advanced diagnostics were available, and the local section-visibility setting hid and restored all-site totals. Brave exposed the popup, dashboard, logger, Statistics, and site-protection commands in its native shortcut manager. It assigned suggested defaults only to popup and logger in this install; the other three can be assigned there. Site-protection command execution and full browser-restart persistence remain unverified.
 - Phase 7 live-data limitation: the current Google tab had no matching dynamic firewall cells and no request URLs in the 15-second blocked-request cache at the time of review. The assistant displayed those as unavailable; a site with fresh cached requests and known dynamic rules remains to be checked.
@@ -104,11 +104,11 @@
 - Added a shared appearance preset and individual logger and dashboard navigation styling preferences. Existing page-specific choices remain available.
 - Three focused appearance tests passed. A static local preview of the compact, medium, and constrained expanded popup showed no scrollbars at 300×440, 340×520, and 600×420 respectively.
 - The preview uses sample content and the actual popup stylesheet. Installed-extension behavior, browser restart persistence, alternate locales, and very small viewports remain unverified.
-- Filtering warning diagnosis and inline network logger integration remain unresolved.
+- The launch-warning explanation is now visible in the modern popup and receives the same localized fallback text that drives its accessible label. A live browser-launch failure was not deliberately induced, so end-to-end state generation remains unverified. Inline logger embedding beside the popup remains intentionally unchanged; Chromium uses uBO's detached logger route in this build.
 
 ## Installed popup layout verification
 
 - Reproduced a scrollbar in the installed expanded popup on a normal page in Brave. The height breakpoint did not activate at the browser's popup height.
 - Changed the expanded layout to use two columns at its normal size. Copied the visual files into the existing unpacked build and reloaded it.
 - Visually checked compact, medium, and expanded views on the same page. All three showed their footer without a popup scrollbar. The expanded view was restored afterward.
-- Other display scales, locales, and smaller browser windows remain unverified. The filtering-warning issue remains unresolved.
+- Other display scales, locales, and smaller browser windows remain unverified. The warning rendering fix is verified in source tests and in the rebuilt package, but a live launch-failure trigger was not induced.

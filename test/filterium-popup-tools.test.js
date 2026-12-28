@@ -181,4 +181,8 @@ test('compact popup progressively reveals the original controls with readable sh
     assert.match(css, /data-filterium-popup-level="medium"/);
     assert.match(css, /data-filterium-popup-level="large"/);
     assert.match(markup, /filteriumLoggerPopupHint/);
+    assert.match(markup, /class="warning-message"(?![^>]*sr-only)/);
+    assert.doesNotMatch(markup, /class="warning-message sr-only"/);
+    assert.match(script, /const warningText = message\(/);
+    assert.match(script, /qs\('\.warning-message'\)\.textContent = warningText/);
 });

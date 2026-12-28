@@ -72,7 +72,14 @@ function render(data) {
     qs('#quick-links').hidden = data.filteriumPopupShowQuickLinks === false;
     qs('#site-switches').hidden = level !== 'large' || !pageStoreAvailable;
     qs('#popup-rule-controls').hidden = level !== 'large' || !pageStoreAvailable;
-    qs('#launch-warning').hidden = data.hasUnprocessedRequest !== true;
+    const warningText = message(
+        'unprocessedRequestTooltip',
+        'Could not filter properly at browser launch. Reload the page to ensure proper filtering.'
+    );
+    const warning = qs('#launch-warning');
+    warning.hidden = data.hasUnprocessedRequest !== true;
+    qs('.warning-message').textContent = warningText;
+    warning.setAttribute('aria-label', warningText);
 
     document.documentElement.dataset.filteriumDensity =
         [ 'compact', 'standard', 'comfortable' ].includes(data.filteriumDensity)

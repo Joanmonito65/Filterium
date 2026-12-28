@@ -16,7 +16,7 @@
 
 ## Current Filterium development build
 
-- Filterium version: `1.0.2x1.78.2` (last published release: `1.0.1x1.78.2`).
+- Filterium version: `1.0.3x1.78.2` (release preparation; no GitHub release has been created for this build).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
