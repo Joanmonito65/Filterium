@@ -78,6 +78,7 @@ test('preset changes only appearance controls and individual choices remain avai
 test('appearance controls and stylesheet are wired into their pages', async () => {
     const settings = await readFile(new URL('../src/settings.html', import.meta.url), 'utf8');
     const logger = await readFile(new URL('../src/logger-ui.html', import.meta.url), 'utf8');
+    const loggerScript = await readFile(new URL('../src/js/logger-ui.js', import.meta.url), 'utf8');
     const settingsScript = await readFile(new URL('../src/js/settings.js', import.meta.url), 'utf8');
     assert.match(settings, /id="filterium-appearance-preset"/);
     assert.match(settings, /id="filterium-logger-design"/);
@@ -85,4 +86,6 @@ test('appearance controls and stylesheet are wired into their pages', async () =
     assert.match(settingsScript, /setupAppearanceControls\(\)/);
     assert.match(logger, /css\/filterium-logger-appearance\.css/);
     assert.match(logger, /js\/filterium-appearance\.js/);
+    assert.match(logger, /id="filteriumLoggerDesign"/);
+    assert.match(loggerScript, /filteriumLoggerDesignKey/);
 });

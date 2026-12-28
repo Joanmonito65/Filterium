@@ -58,6 +58,17 @@ const filteriumLoggerPreferences = {
     statusColors: true,
 };
 
+const filteriumLoggerDesignKey = 'filterium.appearance.logger.v1';
+const setFilteriumLoggerDesign = value => {
+    const design = value === 'classic' ? 'classic' : 'modern';
+    document.documentElement.dataset.filteriumLoggerDesign = design;
+    try {
+        localStorage.setItem(filteriumLoggerDesignKey, design);
+    } catch {
+        // The current logger view still uses the selected appearance.
+    }
+};
+
 let persistLoggerSettings = () => {};
 
 for ( const element of qsa$('[data-filterium-i18n]') ) {
@@ -3338,6 +3349,13 @@ const loggerSettings = (( ) => {
         }
 
         const density = qs$(dialog, '#filteriumLoggerDensity');
+        const design = qs$(dialog, '#filteriumLoggerDesign');
+        design.value = document.documentElement.dataset.filteriumLoggerDesign === 'classic'
+            ? 'classic'
+            : 'modern';
+        dom.on(design, 'change', ev => {
+            setFilteriumLoggerDesign(ev.target.value);
+        });
         density.value = settings.filterium.density;
         dom.on(density, 'change', ev => {
             settings.filterium.density = ev.target.value;
