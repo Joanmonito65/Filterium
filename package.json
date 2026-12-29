@@ -1,8 +1,8 @@
 {
   "name": "filterium",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "filteriumStage": "",
-  "filteriumBuild": 14,
+  "filteriumBuild": 15,
   "description": "A modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use.",
   "type": "module",
   "scripts": {
@@ -18,7 +18,7 @@
   "bugs": {
     "url": "https://github.com/Joanmonito65/Filterium/issues"
   },
-  "homepage": "https://github.com/Joanmonito65/Filterium#readme",
+  "homepage": "https://joanmonito65.github.io/Filterium/",
   "engines": {
     "node": ">=22",
     "npm": ">=11"

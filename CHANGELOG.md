@@ -1,9 +1,15 @@
 # Filterium changes
 
-# Unreleased
+## Filterium 1.2.2x1.78.2 — Desktop Chromium download site — 2026-12-29
 
+- Added a responsive Filterium download site with the canonical project mark, theme switch, download link, install steps, compatibility details, feature overview, and upstream credit.
+- Stated the current platform limit clearly: desktop Chromium with Manifest V2 support only. Linked Chrome's official Manifest V2 support timeline and noted that other Chromium browser policies vary.
+- Added a GitHub Pages deployment workflow and linked the site from the extension About page, README, and project status.
+- Fixed release automation to normalize the existing `v`-prefixed Git tag before validating and packaging the canonical version.
+- Added a stable `Filterium-Chromium-MV2.zip` alias alongside the versioned ZIP so the download button always points at the latest release.
 - Changed Filterium's short description to call it a modern, lightweight content blocker, and expanded the wiki to document Filterium-specific additions and their limits.
 - Strengthened the stable-upstream PowerShell updater with dry-run planning, stricter repository and release checks, full lint/tests, validated versioned ZIP output, run logs, and a clear success/failure report. Its managed version-record checks support both LF and CRLF files.
+- Upstream baseline remains stable uBlock Origin `1.78.2`; the filtering engine is unchanged.
 
 ## Filterium 1.2.1x1.78.2 — Release description and ZIP update path — 2026-12-29
 
@@ -35,18 +41,6 @@
 - Show the current Filterium version next to the canonical Filterium mark in the modern popup header.
 - Keep the compact popup concise while adding page counts in the medium view and a “blocked since install” context line in the large view.
 - Build and verify the Chromium Manifest V2 package and the three live popup sizes in Brave.
-
-## Unreleased
-
-- The previous `1.0.3x1.78.2` build is published as the first GitHub release; the popup metadata follow-up is tracked as `1.0.4x1.78.2`.
-- Embed the complete upstream logger beside the modern popup when Logger is clicked; keep a separate-window fallback inside the inline logger toolbar.
-- Make the largest popup vertical and place it directly beside the inline logger instead of using the previous wide two-column layout.
-- Fix the modern popup launch-warning message so its explanation is visible and is assigned from the same warning state that controls the indicator.
-- Verify the installed popup at compact, medium, and expanded sizes in Brave without an internal scrollbar.
-- Smoke-test the modern Filterium logger launch and preserve uBlock Origin's existing detached logger behavior.
-
-- Add an all-page appearance preset alongside individual choices for the logger and dashboard navigation.
-- Add modern cosmetic styling for logger controls and dashboard navigation.
 
 ## Filterium 1.0.2x1.78.2 — Compact labeled popup — 2026-12-28
 

@@ -3,7 +3,7 @@ name: Filterium release
 on:
   push:
     tags:
-      - '*x*'
+      - 'v*x*'
 
 permissions:
   contents: read
@@ -25,7 +25,8 @@ jobs:
           tools/pull-assets.sh
       - name: Get release information
         run: |
-          echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> $GITHUB_ENV
+          echo "TAG=${GITHUB_REF_NAME}" >> $GITHUB_ENV
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
       - name: Validate release version and report phase status
         run: |
           python3 - <<'PY'
@@ -42,12 +43,12 @@ jobs:
           if incomplete:
               print(f"::warning title=Incomplete phase tracking::Publishing by explicit project direction with phases still in progress: {incomplete}")
 
-          if re.fullmatch(r'\d+\.\d+\.\d+[abp]?x\d+\.\d+\.\d+', os.environ['GITHUB_REF_NAME']) is None:
+          if re.fullmatch(r'\d+\.\d+\.\d+[abp]?x\d+\.\d+\.\d+', os.environ['VERSION']) is None:
               raise SystemExit('Tag does not match the canonical Filterium version format.')
           PY
       - name: Build Chromium MV2 package
         run: |
-          tools/make-chromium.sh ${{ env.VERSION }}
+          tools/make-chromium.sh "$VERSION"
       - name: Assemble release notes
         run: |
           > release.body.txt
@@ -62,9 +63,11 @@ jobs:
           if [[ "$VERSION" =~ [abp]x ]]; then
             release_args+=(--prerelease)
           fi
-          gh release create "$VERSION" \
-            --title "$VERSION" \
+          gh release create "$TAG" \
+            --title "Filterium $VERSION" \
             "${release_args[@]}" \
             --notes-file release.body.txt
-          gh release upload "$VERSION" \
-            "dist/build/Filterium_${VERSION}.chromium.zip"
+          cp "dist/build/Filterium_${VERSION}.chromium.zip" dist/build/Filterium-Chromium-MV2.zip
+          gh release upload "$TAG" \
+            "dist/build/Filterium_${VERSION}.chromium.zip" \
+            dist/build/Filterium-Chromium-MV2.zip
