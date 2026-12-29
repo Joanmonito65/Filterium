@@ -196,7 +196,7 @@ function Write-UpstreamRecord {
         $contents.Substring($match.Index + $match.Length)
     Write-Utf8FileAtomically -Path $path -Contents $updated
     Replace-ExactlyOneLine -Path $path `
-        -Pattern '(?m)^- Filterium version: `[^`]+`.*$' `
+        -Pattern '(?m)^- Filterium version: `[^`]+`[^\r\n]*(?=\r?$)' `
         -Replacement ("- Filterium version: ``$FilteriumVersion`` (based on the stable upstream release recorded above).") `
         -Label 'Filterium release line'
 }
@@ -221,11 +221,11 @@ function Write-ProjectStatus {
         $contents.Substring($match.Index + $match.Length)
     Write-Utf8FileAtomically -Path $path -Contents $contents
     Replace-ExactlyOneLine -Path $path `
-        -Pattern '(?m)^- Current Filterium release: `[^`]+`; see \[VERSIONING\.md\]\(VERSIONING\.md\) before changing any version\.$' `
+        -Pattern '(?m)^- Current Filterium release: `[^`]+`; see \[VERSIONING\.md\]\(VERSIONING\.md\) before changing any version\.(?=\r?$)' `
         -Replacement ("- Current Filterium release: ``$FilteriumVersion``; see [VERSIONING.md](VERSIONING.md) before changing any version.") `
         -Label 'Current Filterium release line'
     Replace-ExactlyOneLine -Path $path `
-        -Pattern '(?m)^- The current Filterium build uses uBlock Origin \d+\.\d+\.\d+\.$' `
+        -Pattern '(?m)^- The current Filterium build uses uBlock Origin \d+\.\d+\.\d+\.(?=\r?$)' `
         -Replacement ("- The current Filterium build uses uBlock Origin $Tag.") `
         -Label 'Current upstream version line'
 }
@@ -506,8 +506,8 @@ try {
 
     $versionInfo = Get-CurrentFilteriumVersion
     $upstreamDoc = Read-Utf8File -Path (Join-Path $script:RepoRoot 'UPSTREAM.md')
-    $tagMatch = [regex]::Match($upstreamDoc, '(?m)^- Stable tag: `([^`]+)`$')
-    $commitMatch = [regex]::Match($upstreamDoc, '(?m)^- Exact commit: `([0-9a-f]{40})`$')
+    $tagMatch = [regex]::Match($upstreamDoc, '(?m)^- Stable tag: `([^`]+)`(?=\r?$)')
+    $commitMatch = [regex]::Match($upstreamDoc, '(?m)^- Exact commit: `([0-9a-f]{40})`(?=\r?$)')
     if (-not $tagMatch.Success -or -not $commitMatch.Success) {
         throw 'UPSTREAM.md does not contain a stable tag and exact commit in the expected record. Refusing to guess the baseline.'
     }

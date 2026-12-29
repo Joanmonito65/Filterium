@@ -3,7 +3,7 @@
 # Unreleased
 
 - Changed Filterium's short description to call it a modern, lightweight content blocker, and expanded the wiki to document Filterium-specific additions and their limits.
-- Strengthened the stable-upstream PowerShell updater with dry-run planning, stricter repository and release checks, full lint/tests, validated versioned ZIP output, run logs, and a clear success/failure report.
+- Strengthened the stable-upstream PowerShell updater with dry-run planning, stricter repository and release checks, full lint/tests, validated versioned ZIP output, run logs, and a clear success/failure report. Its managed version-record checks support both LF and CRLF files.
 
 ## Filterium 1.2.1x1.78.2 — Release description and ZIP update path — 2026-12-29
 
