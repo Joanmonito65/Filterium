@@ -357,6 +357,7 @@ function popupDataFromTabId(tabId, tabTitle) {
         filteriumCornerStyle: µbus.filteriumCornerStyle,
         filteriumSurfaceStyle: µbus.filteriumSurfaceStyle,
         filteriumContrast: µbus.filteriumContrast,
+        filteriumCustomCSS: µbus.filteriumCustomCSS,
         popupPanelDisabledSections: µbhs.popupPanelDisabledSections,
         popupPanelLockedSections: µbhs.popupPanelLockedSections,
         popupPanelHeightMode: µbhs.popupPanelHeightMode,

@@ -218,6 +218,62 @@ body > .fieldset a.info { text-decoration: none; }
     width: 52px;
     }
 .filterium-profiles .filterium-section-copy { margin: 0.2rem 0 0.9rem; }
+.filterium-custom-css {
+    border-top: 1px solid var(--settings-border);
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+}
+.filterium-custom-css > label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+.filterium-custom-css textarea {
+    background: var(--surface-1);
+    border: 1px solid var(--settings-border);
+    border-radius: 10px;
+    box-sizing: border-box;
+    color: var(--ink-1);
+    font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    margin-top: 0.65rem;
+    max-width: 100%;
+    min-height: 11rem;
+    padding: 0.8rem;
+    resize: vertical;
+    width: 100%;
+}
+.filterium-custom-css textarea:focus-visible {
+    border-color: rgb(var(--primary-50));
+    outline: 2px solid rgb(var(--primary-50) / 28%);
+    outline-offset: 1px;
+}
+.filterium-custom-css-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.45rem;
+}
+.filterium-custom-css-actions button {
+    background: var(--surface-1);
+    border: 1px solid var(--settings-border);
+    border-radius: 9px;
+    color: var(--ink-1);
+    min-height: 34px;
+    padding: 0.35rem 0.7rem;
+}
+.filterium-custom-css-status {
+    color: var(--ink-2);
+    margin: 0;
+    min-height: 1.25em;
+}
+.filterium-custom-css-status[data-state="error"] { color: #b33a2b; }
+.filterium-custom-css-status[data-state="saved"] { color: #2f7e50; }
+.filterium-custom-css-scope {
+    color: var(--ink-3);
+    font-size: 0.8rem;
+    margin: 0.55rem 0 0;
+}
 .profile-cards {
     display: grid;
     gap: 0.65rem;

@@ -227,6 +227,12 @@ const filteriumPageDesigns = {
 };
 const filteriumPane = location.pathname.split('/').pop();
 const filteriumDesignSetting = filteriumPageDesigns[filteriumPane];
+const filteriumSettingsPromise = vAPI.messaging.send('dashboard', {
+    what: 'userSettings',
+}).then(settings => {
+    applyUiPreferences(settings);
+    return settings;
+});
 if ( filteriumDesignSetting ) {
     const style = document.createElement('link');
     style.id = 'filterium-dashboard-page-style';
@@ -234,8 +240,7 @@ if ( filteriumDesignSetting ) {
     style.href = 'css/filterium-dashboard-pages.css';
     document.head.append(style);
     document.documentElement.dataset.filteriumDashboardDesign = 'modern';
-    vAPI.messaging.send('dashboard', { what: 'userSettings' }).then(settings => {
-        applyUiPreferences(settings);
+    filteriumSettingsPromise.then(settings => {
         const design = settings?.[filteriumDesignSetting] === 'classic'
             ? 'classic'
             : 'modern';

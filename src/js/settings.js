@@ -19,9 +19,13 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import {
+    applyCustomUiCss,
+    applyUiPreferences,
+    validateCustomUiCss,
+} from './filterium-ui-preferences.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { setAccentColor, setTheme } from './theme.js';
-import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { i18n$ } from './i18n.js';
 import { setupAppearanceControls } from './filterium-appearance.js';
 
@@ -139,6 +143,9 @@ function changeUserSettings(name, value) {
     case 'filteriumSettingsDesign':
         applySettingsDesign(value);
         break;
+    case 'filteriumCustomCSS':
+        applyCustomUiCss(value);
+        break;
     default:
         break;
     }
@@ -191,6 +198,23 @@ function onValueChanged(ev) {
     case 'largeMediaSize':
         value = Math.min(Math.max(Math.floor(parseInt(value, 10) || 0), 0), 1000000);
         break;
+    case 'filteriumCustomCSS': {
+        const result = validateCustomUiCss(value);
+        if ( result.valid === false ) {
+            const status = qs$('#filteriumCustomCSSStatus');
+            if ( status ) {
+                status.textContent = result.reason === 'length'
+                    ? i18n$('filteriumCustomCssTooLong') || 'Custom CSS is too long. Shorten it and try again.'
+                    : result.reason === 'network'
+                        ? i18n$('filteriumCustomCssNetworkBlocked') || 'Remote CSS imports and URLs are blocked to keep this setting local.'
+                        : i18n$('filteriumCustomCssInvalid') || 'Enter CSS text to preview and save.';
+                status.dataset.state = 'error';
+            }
+            return;
+        }
+        value = result.value;
+        break;
+    }
     default:
         break;
     }
@@ -198,7 +222,53 @@ function onValueChanged(ev) {
         input.value = value;
     }
 
-    changeUserSettings(name, value);
+    const save = changeUserSettings(name, value);
+    if ( name === 'filteriumCustomCSS' ) {
+        const status = qs$('#filteriumCustomCSSStatus');
+        if ( status ) {
+            status.textContent = i18n$('filteriumCustomCssSaving') || 'Saving custom appearance…';
+            status.dataset.state = 'saving';
+        }
+        Promise.resolve(save).then(( ) => {
+            if ( status && input.value === value ) {
+                status.textContent = i18n$('filteriumCustomCssSaved') || 'Custom appearance saved.';
+                status.dataset.state = 'saved';
+            }
+        }, ( ) => {
+            if ( status ) {
+                status.textContent = i18n$('filteriumCustomCssSaveFailed') || 'Could not save custom appearance.';
+                status.dataset.state = 'error';
+            }
+        });
+    }
+}
+
+function setupCustomCssEditor() {
+    const input = qs$('#filteriumCustomCSS');
+    const status = qs$('#filteriumCustomCSSStatus');
+    const reset = qs$('#filteriumCustomCSSReset');
+    if ( !input || !status ) { return; }
+
+    dom.on(input, 'input', ( ) => {
+        const result = validateCustomUiCss(input.value);
+        if ( result.valid === false ) {
+            status.textContent = result.reason === 'length'
+                ? i18n$('filteriumCustomCssTooLong') || 'Custom CSS is too long. Shorten it and try again.'
+                : result.reason === 'network'
+                    ? i18n$('filteriumCustomCssNetworkBlocked') || 'Remote CSS imports and URLs are blocked to keep this setting local.'
+                    : i18n$('filteriumCustomCssInvalid') || 'Enter CSS text to preview and save.';
+            status.dataset.state = 'error';
+            return;
+        }
+        applyCustomUiCss(result.value);
+        status.textContent = i18n$('filteriumCustomCssPreview') || 'Preview active. Changes save when you leave this field.';
+        status.dataset.state = 'preview';
+    });
+    dom.on(reset, 'click', ( ) => {
+        input.value = '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
 }
 
 /******************************************************************************/
@@ -238,6 +308,7 @@ function onUserSettingsReceived(details) {
     });
 
     setupAppearanceControls();
+    setupCustomCssEditor();
 
     dom.on('#reset', 'click', resetUserData);
 

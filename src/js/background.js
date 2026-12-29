@@ -125,6 +125,7 @@ const userSettingsDefault = {
     filteriumCornerStyle: 'rounded',
     filteriumSurfaceStyle: 'raised',
     filteriumContrast: 'standard',
+    filteriumCustomCSS: '',
     filteriumPopupShowSiteIdentity: true,
     filteriumPopupShowActivity: true,
     filteriumPopupShowLifetime: true,

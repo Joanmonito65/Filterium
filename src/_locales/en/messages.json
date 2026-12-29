@@ -485,6 +485,43 @@
   "filteriumLoggerAppearance": {
     "message": "Logger appearance"
   },
+  "filteriumCustomCssTitle": {
+    "message": "Custom CSS for every Filterium page",
+    "description": "Heading for the local custom appearance editor"
+  },
+  "filteriumCustomCssHelp": {
+    "message": "Style any extension page, popup, logger, or dashboard element with CSS. Preview is immediate and saved locally when you leave the editor. Remote imports and URLs are blocked.",
+    "description": "Explains the custom appearance editor"
+  },
+  "filteriumCustomCssScope": {
+    "message": "Surface scopes: popup, settings, dashboard, filter-lists, my-filters, rules, trusted-sites, support, about, logger, statistics, compatibility, advanced-settings, asset-viewer, code-viewer, devtools, blocked-page, and no-dashboard. CSS changes only extension pages, not websites you visit.",
+    "description": "Lists the page scope identifiers for custom CSS"
+  },
+  "filteriumCustomCssReset": {
+    "message": "Clear custom CSS",
+    "description": "Clears saved custom CSS"
+  },
+  "filteriumCustomCssTooLong": {
+    "message": "Custom CSS is too long. Shorten it and try again."
+  },
+  "filteriumCustomCssNetworkBlocked": {
+    "message": "Remote CSS imports and URLs are blocked to keep this setting local."
+  },
+  "filteriumCustomCssInvalid": {
+    "message": "Enter CSS text to preview and save."
+  },
+  "filteriumCustomCssSaving": {
+    "message": "Saving custom appearance…"
+  },
+  "filteriumCustomCssSaved": {
+    "message": "Custom appearance saved."
+  },
+  "filteriumCustomCssSaveFailed": {
+    "message": "Could not save custom appearance."
+  },
+  "filteriumCustomCssPreview": {
+    "message": "Preview active. Changes save when you leave this field."
+  },
   "filteriumDesignModern": {
     "message": "Filterium modern",
     "description": "Modern Filterium settings presentation"

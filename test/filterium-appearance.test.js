@@ -3,7 +3,12 @@ import {
     normalizeAppearance,
     setupAppearanceControls,
 } from '../src/js/filterium-appearance.js';
-import { applyUiPreferences, normalizeUiPreferences } from '../src/js/filterium-ui-preferences.js';
+import {
+    applyCustomUiCss,
+    applyUiPreferences,
+    normalizeUiPreferences,
+    validateCustomUiCss,
+} from '../src/js/filterium-ui-preferences.js';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -41,6 +46,70 @@ test('shared UI preferences normalize safely and apply only data attributes', ()
     assert.equal(globalThis.document.documentElement.dataset.filteriumCornerStyle, 'soft');
     if ( oldDocument === undefined ) { delete globalThis.document; }
     else { globalThis.document = oldDocument; }
+});
+
+test('custom CSS is normalized, bounded, and cannot request remote resources', () => {
+    assert.deepEqual(validateCustomUiCss(':root {\r\n color: teal;\r\n}'), {
+        valid: true,
+        value: ':root {\n color: teal;\n}',
+    });
+    for ( const css of [
+        '@import "https://example.test/theme.css";',
+        'body { background-image: url(https://example.test/image.png); }',
+        'body { background-image: image-set("https://example.test/image.png" 1x); }',
+        'body { background-image: u\\72l(https://example.test/image.png); }',
+        'body { width: expression(alert(1)); }',
+        'body { behavior: url(x.htc); }',
+    ] ) {
+        assert.equal(validateCustomUiCss(css).valid, false);
+    }
+    assert.equal(validateCustomUiCss('/* @import url(https://example.test) */ .card { color: teal; }').valid, true);
+    assert.deepEqual(validateCustomUiCss('x'.repeat(16385)), {
+        valid: false,
+        reason: 'length',
+    });
+});
+
+test('custom CSS applies to a named extension surface and can be cleared', () => {
+    const oldDocument = globalThis.document;
+    const oldLocation = globalThis.location;
+    const root = { dataset: {}, append() {} };
+    let style = null;
+    globalThis.location = { pathname: '/settings.html' };
+    globalThis.document = {
+        documentElement: root,
+        head: {
+            append(node) { style = node; },
+        },
+        getElementById() { return style; },
+        createElement(tagName) {
+            assert.equal(tagName, 'style');
+            return { dataset: {}, remove() { style = null; } };
+        },
+    };
+    try {
+        assert.equal(applyCustomUiCss('.filterium-appearance { padding: 2rem; }').valid, true);
+        assert.equal(root.dataset.filteriumUiSurface, 'settings');
+        assert.equal(style.textContent, '.filterium-appearance { padding: 2rem; }');
+        applyCustomUiCss('');
+        assert.equal(style, null);
+        for ( const [pathname, surface] of [
+            [ '/asset-viewer.html', 'asset-viewer' ],
+            [ '/code-viewer.html', 'code-viewer' ],
+            [ '/devtools.html', 'devtools' ],
+            [ '/document-blocked.html', 'blocked-page' ],
+            [ '/no-dashboard.html', 'no-dashboard' ],
+        ] ) {
+            globalThis.location.pathname = pathname;
+            applyCustomUiCss('');
+            assert.equal(root.dataset.filteriumUiSurface, surface);
+        }
+    } finally {
+        if ( oldDocument === undefined ) { delete globalThis.document; }
+        else { globalThis.document = oldDocument; }
+        if ( oldLocation === undefined ) { delete globalThis.location; }
+        else { globalThis.location = oldLocation; }
+    }
 });
 
 test('preset changes only appearance controls and individual choices remain available', t => {
@@ -119,4 +188,7 @@ test('appearance controls and stylesheet are wired into their pages', async () =
     assert.match(settings, /data-setting-name="filteriumCornerStyle"/);
     assert.match(settings, /data-setting-name="filteriumSurfaceStyle"/);
     assert.match(settings, /data-setting-name="filteriumContrast"/);
+    assert.match(settings, /id="filteriumCustomCSS"/);
+    assert.match(settings, /id="filteriumCustomCSSReset"/);
+    assert.match(settingsScript, /validateCustomUiCss/);
 });

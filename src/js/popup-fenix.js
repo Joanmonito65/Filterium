@@ -20,6 +20,7 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import { applyUiPreferences } from './filterium-ui-preferences.js';
 import { i18n$ } from './i18n.js';
 import punycode from '../lib/punycode.js';
 
@@ -596,6 +597,7 @@ const updateHnSwitches = function() {
 // Assume everything has to be done incrementally.
 
 const renderPopup = function() {
+    applyUiPreferences(popupData);
     if ( popupData.tabTitle ) {
         document.title = popupData.appName + ' - ' + popupData.tabTitle;
     }

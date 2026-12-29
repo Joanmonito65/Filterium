@@ -1,5 +1,11 @@
 # Filterium changes
 
+## Unreleased — Customization workbench
+
+- Added a saved custom CSS editor for Filterium's popup, settings, dashboard, logger, statistics, and compatibility pages. CSS can target individual extension surfaces, previews as it is edited, and is included in settings backups.
+- Blocked CSS imports, URL functions, image-set resources, escaped CSS tokens, and remote URL schemes in custom styles to keep the appearance editor local.
+- Reused the existing My Filters file import/export and custom filter-list URL workflows; no filter engine or rule semantics changed.
+
 ## Filterium 1.1.1x1.78.2 — Settings persistence — 2026-12-29
 
 - Serialized user-setting writes and made the background wait for storage completion before acknowledging changes, so rapid settings changes cannot race each other.

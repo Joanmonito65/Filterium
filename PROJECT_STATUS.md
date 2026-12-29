@@ -70,6 +70,13 @@
 - In the installed Brave build, changed Interface scale from Compact to Large and verified Large after reloading Filterium. Restored Compact and confirmed it after another reload. Changed popup size from Large to Medium, verified Medium after reload, then restored Large and confirmed it after reload.
 - `npm test`: 17 passed. Targeted ESLint passed for changed JavaScript files. Chromium MV2 build completed. Full browser process restart persistence remains unverified.
 
+## Customization workbench — in progress
+
+- Added a persisted, local custom CSS editor with per-page surface scopes, live preview, a clear action, and validation against external imports and URL-based CSS resources.
+- Preserved the existing My Filters local file import/export and custom filter-list URL controls; no duplicate filter workflow was added.
+- `npm test`: 19 passed. Targeted ESLint passed for changed JavaScript. The Chromium MV2 development build completed. Full-repository `npm run lint` still reports 82 existing errors in upstream/platform files; none are in the changed files.
+- In Brave, verified a scoped custom rule previews in Settings, survives a settings-page reload, and styles the modern popup. Cleared the temporary test rule afterward. Full browser process restart and every page scope remain unverified.
+
 ## Known issues and next tasks
 
 - Verify selection persistence across a full browser restart; switching and popup re-opening were confirmed in the current Brave session.
