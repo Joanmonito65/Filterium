@@ -4,7 +4,7 @@
     "description": "extension name."
   },
   "extShortDesc": {
-    "message": "A modern, lightweight ad blocker inspired by uBlock Origin, designed for low CPU and memory use.",
+    "message": "A modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use.",
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "filteriumPopupSubtitle": {

@@ -3,7 +3,7 @@
   "version": "1.2.1",
   "filteriumStage": "",
   "filteriumBuild": 14,
-  "description": "A modern, lightweight ad blocker inspired by uBlock Origin, designed for low CPU and memory use.",
+  "description": "A modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use.",
   "type": "module",
   "scripts": {
     "lint": "eslint --no-warn-ignored --ignore-pattern \"**/lib/\" --ignore-pattern \"**/npm/\" -- \"./src/js/*.js\" \"./src/js/**/*.js\" \"./**/*.json\" \"./platform/**/*.js\"",

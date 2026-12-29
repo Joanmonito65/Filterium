@@ -1,5 +1,9 @@
 # Filterium changes
 
+# Unreleased
+
+- Changed Filterium's short description to call it a modern, lightweight content blocker, and expanded the wiki to document Filterium-specific additions and their limits.
+
 ## Filterium 1.2.1x1.78.2 — Release description and ZIP update path — 2026-12-29
 
 - Shortened the GitHub repository, package, and extension descriptions to “A modern, lightweight ad blocker inspired by uBlock Origin, designed for low CPU and memory use.” Upstream credit and GPL notices remain in the About page and project documentation.

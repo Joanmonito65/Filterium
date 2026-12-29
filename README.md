@@ -2,7 +2,7 @@
 
 ![Filterium logo](src/img/filterium-mark.svg)
 
-Filterium is a modern, lightweight ad blocker inspired by uBlock Origin, designed for low CPU and memory use. It is an independent Chromium fork that retains the upstream Manifest V2 filtering engine and its rule formats while adding an independently branded interface. Filterium is not an official uBlock Origin release.
+Filterium is a modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use. It is an independent Chromium fork that retains the upstream Manifest V2 filtering engine and its rule formats while adding an independently branded interface. Filterium is not an official uBlock Origin release.
 
 > Developers and AI coding agents: consult [VERSIONING.md](VERSIONING.md) before changing, generating, displaying, or documenting any version number.
 
