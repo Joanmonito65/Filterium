@@ -4,7 +4,7 @@
     "description": "extension name."
   },
   "extShortDesc": {
-    "message": "Filterium is an independent fork of uBlock Origin, built for efficient local content blocking.",
+    "message": "A lightweight ad blocker inspired by uBlock Origin.",
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "filteriumPopupSubtitle": {

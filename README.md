@@ -43,11 +43,11 @@ Filterium uses its own name, mark, extension icons, and page branding. The About
 
 ## Current Chromium build
 
-The current Filterium version is `1.2.0x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
+The current Filterium version is `1.2.1x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
 
 Build the Chromium extension with `make chromium` in an environment with GNU Make, Bash, Python 3, and the required asset sources. The unpacked extension is created at `dist/build/Filterium.chromium`. The PowerShell updater is `tools/Update-Filterium.ps1`; on the maintainer's Windows desktop, the **Update Filterium** shortcut runs it. It checks the official latest stable release, merges that exact tag, validates the build, creates a ZIP, and pushes the result to the configured Filterium GitHub remote. It stops if the working tree has local changes or if the stable release cannot be verified.
 
-For local testing, open Chromium's extensions page, enable Developer mode, choose **Load unpacked**, and select the generated directory. The downloadable ZIP contains the unpacked extension files. Brave's **Pack extension** control can also produce a locally signed CRX and a private PEM key. Keep that key private and reuse it for later CRX builds so the extension keeps the same identity. This local key is not a browser store signature.
+For local testing, open Chromium's extensions page, enable Developer mode, choose **Load unpacked**, and select the generated directory. The About page links to the latest GitHub release ZIP. To update an unpacked install, extract the downloaded ZIP over its existing folder and click **Reload** on the extensions page; Chromium does not allow an extension to replace its own installed files. Brave's **Pack extension** control can also produce a locally signed CRX and a private PEM key. Keep that key private and reuse it for later CRX builds so the extension keeps the same identity. This local key is not a browser store signature.
 
 ## Privacy and scope
 

@@ -1,5 +1,10 @@
 # Filterium changes
 
+## Filterium 1.2.1x1.78.2 — Release description and ZIP update path — 2026-12-29
+
+- Shortened the GitHub repository, package, and extension descriptions to “A lightweight ad blocker inspired by uBlock Origin.” Upstream credit and GPL notices remain in the About page and project documentation.
+- Added an About page link to the latest GitHub release ZIP and concise instructions for updating an unpacked Chromium install. Chromium does not provide an extension API for self-replacing installed files; no background update polling or additional permissions were added.
+
 ## Filterium 1.2.0x1.78.2 — UI customization workbench — 2026-12-29
 
 - Added a saved custom CSS editor for Filterium's popup, settings, dashboard, logger, statistics, compatibility, developer, and blocked-page interfaces. Styles can target individual extension surfaces, preview immediately, and travel with settings backups.
