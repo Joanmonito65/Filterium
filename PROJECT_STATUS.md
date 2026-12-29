@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current Filterium release candidate: `1.1.0x1.78.2`; see [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium release candidate: `1.1.1x1.78.2`; see [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.

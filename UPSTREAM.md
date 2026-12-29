@@ -14,9 +14,9 @@
 - Chromium manifest: Manifest V2, background page `background.html`, minimum Chromium 119.
 <!-- END FILTERIUM UPSTREAM BASELINE -->
 
-## Current Filterium development build
+## Current Filterium release
 
-- Filterium version: `1.1.0x1.78.2` (shared UI customization update; release preparation).
+- Filterium version: `1.1.1x1.78.2` (settings persistence patch release).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 

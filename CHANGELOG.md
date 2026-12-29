@@ -1,6 +1,6 @@
 # Filterium changes
 
-## Settings persistence hardening — 2026-12-29
+## Filterium 1.1.1x1.78.2 — Settings persistence — 2026-12-29
 
 - Serialized user-setting writes and made the background wait for storage completion before acknowledging changes, so rapid settings changes cannot race each other.
 - In Brave, changed Interface scale from Compact to Large, reloaded Filterium, and confirmed Large persisted. Restored Compact and confirmed it after another extension reload. Changed the popup from Large to Medium, confirmed Medium after reload, then restored and confirmed Large.
