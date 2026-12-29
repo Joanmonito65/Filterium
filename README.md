@@ -43,7 +43,7 @@ Filterium uses its own name, mark, extension icons, and page branding. The About
 
 ## Current Chromium build
 
-The current Filterium version is `1.1.1x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
+The current Filterium version is `1.2.0x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
 
 Build the Chromium extension with `make chromium` in an environment with GNU Make, Bash, Python 3, and the required asset sources. The unpacked extension is created at `dist/build/Filterium.chromium`. The PowerShell updater is `tools/Update-Filterium.ps1`; on the maintainer's Windows desktop, the **Update Filterium** shortcut runs it. It checks the official latest stable release, merges that exact tag, validates the build, creates a ZIP, and pushes the result to the configured Filterium GitHub remote. It stops if the working tree has local changes or if the stable release cannot be verified.
 

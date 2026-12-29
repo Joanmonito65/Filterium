@@ -16,7 +16,7 @@
 
 ## Current Filterium release
 
-- Filterium version: `1.1.1x1.78.2` (settings persistence patch release).
+- Filterium version: `1.2.0x1.78.2` (UI customization workbench release).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
@@ -39,6 +39,7 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added Filterium appearance preferences for popup density and optional motion, using the existing uBO theme and accent configuration without changing filtering behavior.
 - Added an English fallback for Filterium interface strings in locale packs that do not yet include Filterium translations.
 - Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded exact-line overlap analysis over locally cached enabled lists; it does not change upstream list content or infer semantic conflicts.
+- Added a local custom CSS workbench for the popup and documented extension UI surfaces. Its validation blocks external resource loading, and the setting remains separate from filtering rules and protection behavior.
 - Added the classic-popup launch warning and a persistent return control to the modern popup, with the same existing filtering engine and settings.
 - Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based exact-line overlap reporting using only enabled cached subscriptions. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
 - Extended the existing logger UI with local quick filters, sort/group controls, selected-request copy, display preferences, and all request columns while retaining the upstream request pipeline, detail lookup, and virtualized rendering.

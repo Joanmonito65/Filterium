@@ -1,10 +1,12 @@
 # Filterium changes
 
-## Unreleased — Customization workbench
+## Filterium 1.2.0x1.78.2 — UI customization workbench — 2026-12-29
 
-- Added a saved custom CSS editor for Filterium's popup, settings, dashboard, logger, statistics, and compatibility pages. CSS can target individual extension surfaces, previews as it is edited, and is included in settings backups.
-- Blocked CSS imports, URL functions, image-set resources, escaped CSS tokens, and remote URL schemes in custom styles to keep the appearance editor local.
-- Reused the existing My Filters file import/export and custom filter-list URL workflows; no filter engine or rule semantics changed.
+- Added a saved custom CSS editor for Filterium's popup, settings, dashboard, logger, statistics, compatibility, developer, and blocked-page interfaces. Styles can target individual extension surfaces, preview immediately, and travel with settings backups.
+- Blocked CSS imports, URL functions, image-set resources, escaped CSS tokens, and remote URL schemes so custom styles do not load remote resources.
+- Kept the existing My Filters file import/export and custom filter-list URL workflows. No filter engine or rule semantics changed.
+- `npm test`: 19 passed. Targeted ESLint passed for changed JavaScript. The Chromium Manifest V2 build and version checks passed. In Brave, verified a custom style persisted after reloading Settings and applied to the modern popup; cleared the temporary test style afterward.
+- Full-repository `npm run lint` still reports 82 findings in unchanged upstream/platform files. A full browser process restart and every individual page scope were not tested.
 
 ## Filterium 1.1.1x1.78.2 — Settings persistence — 2026-12-29
 
