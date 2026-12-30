@@ -53,7 +53,7 @@ jobs:
         run: |
           > release.body.txt
           awk '/^## / { if (seen) exit; seen=1 } { print }' CHANGELOG.md >> release.body.txt
-          sed -e 's/%version%/${{ env.VERSION }}/g' .github/workflows/RELEASE.HEAD.md >> release.body.txt
+          sed -e "s/%version%/${VERSION}/g" .github/workflows/RELEASE.HEAD.md >> release.body.txt
       - name: Create GitHub release
         id: create_release
         env:
