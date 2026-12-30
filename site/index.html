@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Download Filterium, a modern, lightweight content blocker for compatible desktop Chromium browsers.">
+  <meta name="description" content="Get Filterium for a compatible desktop Chromium browser. Read the browser compatibility guide, installation steps, and Filterium handbook.">
   <meta property="og:title" content="Filterium — a calmer, more controlled web">
   <meta property="og:description" content="The full uBlock Origin filtering engine, with a modern Filterium interface, for compatible desktop Chromium browsers.">
   <meta property="og:type" content="website">
@@ -22,10 +22,10 @@
       <span class="version">1.3.2x1.78.2</span>
     </a>
     <nav class="primary-nav" aria-label="Main navigation">
-      <a href="#features">What it does</a>
+      <a href="#features">Features</a>
       <a href="#install">Install</a>
-      <a href="#compatibility">Compatibility</a>
-      <a href="https://github.com/Joanmonito65/Filterium/wiki">Wiki</a>
+      <a href="#compatibility">Browser support</a>
+      <a href="handbook.html">Handbook</a>
     </nav>
     <button class="theme-button" type="button" data-theme-toggle aria-label="Switch color theme">Light theme</button>
   </header>
@@ -33,17 +33,17 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> Desktop Chromium · Manifest V2</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT uBLOCK ORIGIN FORK</p>
         <h1 id="hero-title">A quieter web,<br><span>with more control.</span></h1>
-        <p class="hero-lead">Filterium brings the full uBlock Origin filtering engine to compatible desktop Chromium browsers, with a modern interface and optional tools for making it your own.</p>
+        <p class="hero-lead">Filterium keeps the full uBlock Origin filtering engine and adds a modern interface with local customization and optional tools. It is built for desktop Chromium browsers that still permit its Manifest V2 package.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/Joanmonito65/Filterium/releases/latest/download/Filterium-Chromium-MV2.zip" download>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
-            Download for Chromium
+            Get the Chromium ZIP
           </a>
-          <a class="button button-secondary" href="https://github.com/Joanmonito65/Filterium/releases/latest">View release notes <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#compatibility">Check my browser <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-footnote">Latest stable: <strong>1.3.2x1.78.2</strong> <span aria-hidden="true">·</span> ZIP package <span aria-hidden="true">·</span> no store signature</p>
+        <p class="hero-footnote">Latest stable <strong>1.3.2x1.78.2</strong><span aria-hidden="true"> · </span>Manual install<span aria-hidden="true"> · </span>Not store-signed</p>
       </div>
 
       <aside class="hero-card" aria-label="Filterium at a glance">
@@ -51,26 +51,83 @@
         <div class="hero-logo-wrap"><img src="assets/filterium-mark.svg" width="104" height="104" alt="Filterium shield and F mark"></div>
         <p class="hero-card-title">Protection, on your terms.</p>
         <p class="hero-card-copy">Keep the original filtering engine. Choose a modern or classic interface. Customize the details locally.</p>
-        <div class="card-tags"><span>Private by design</span><span>Open source</span></div>
+        <div class="card-tags"><span>Open source</span><span>Local controls</span></div>
         <div class="card-rule"></div>
         <div class="card-baseline"><span>Upstream base</span><strong>uBlock Origin 1.78.2</strong></div>
       </aside>
       <div class="hero-glow" aria-hidden="true"></div>
     </section>
 
-    <section class="notice compatibility-notice" id="compatibility" aria-labelledby="compat-title">
-      <div class="notice-icon" aria-hidden="true">i</div>
-      <div>
-        <h2 id="compat-title">Check Manifest V2 support in your browser</h2>
-        <p>Filterium is a Manifest V2 extension. Current Google Chrome releases have disabled Manifest V2 extensions; other Chromium-based browsers set their own rules, which can change between versions. Install only if your desktop browser still permits this extension type. <a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline">Read Chrome’s official support timeline</a>.</p>
+    <section class="section compatibility-section" id="compatibility" aria-labelledby="compat-title">
+      <div class="compatibility-heading">
+        <div>
+          <p class="eyebrow">CHECK BEFORE YOU DOWNLOAD</p>
+          <h2 id="compat-title">Manifest V2 support<br><span>depends on your browser.</span></h2>
+          <p>Filterium is not a Manifest V3 extension. Browser vendors now apply different MV2 restrictions, and the package is not listed in an official extension store.</p>
+        </div>
+        <label class="browser-picker" for="browser-select">
+          <span>Choose your browser</span>
+          <select id="browser-select" aria-describedby="browser-guidance">
+            <option value="">Select a browser…</option>
+            <option value="brave">Brave desktop</option>
+            <option value="chrome">Google Chrome desktop</option>
+            <option value="edge">Microsoft Edge desktop</option>
+            <option value="other">Another Chromium browser</option>
+            <option value="firefox">Firefox desktop</option>
+            <option value="safari">Safari on Mac</option>
+            <option value="mobile">Mobile browser</option>
+          </select>
+        </label>
       </div>
+      <div class="browser-guidance" id="browser-guidance" role="status" aria-live="polite">
+        <span class="guidance-icon" aria-hidden="true">i</span>
+        <div><h3>Pick a browser for current guidance</h3><p>The browser cards below summarize what is currently available. This page does not try to bypass browser extension policies.</p></div>
+      </div>
+      <div class="browser-grid" aria-label="Filterium browser availability">
+        <article class="browser-card browser-card-caution" data-browser-card="brave">
+          <span class="browser-status">Limited / not listed</span><h3>Brave desktop</h3>
+          <p>Brave’s published MV2 support names selected extensions; Filterium is not on that list. An existing local install may still run, but Brave does not promise compatibility for Filterium, and a new unpacked install may be blocked. Check current Brave guidance.</p>
+          <a href="https://brave.com/blog/brave-shields-manifest-v3/">Brave’s MV2 guidance <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="browser-card browser-card-off" data-browser-card="chrome">
+          <span class="browser-status">Not supported in current Chrome</span><h3>Google Chrome</h3>
+          <p>Chrome 139 and later do not run Manifest V2 extensions. Chrome 138 and earlier are obsolete for current use; Filterium does not recommend downgrading or staying on an outdated browser.</p>
+          <a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline">Chrome’s official timeline <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="browser-card browser-card-off" data-browser-card="edge">
+          <span class="browser-status">Consumer support retired</span><h3>Microsoft Edge</h3>
+          <p>Microsoft says consumer Edge users can no longer re-enable Manifest V2 as of November 2026. Filterium has no Edge Add-ons listing.</p>
+          <a href="https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/manifest-v3">Microsoft’s migration timeline <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="browser-card browser-card-check" data-browser-card="other">
+          <span class="browser-status">Check with the vendor</span><h3>Other Chromium browsers</h3>
+          <p>Policies differ by browser and release. Use the manual steps only if the browser’s own documentation confirms that it can load unpacked Manifest V2 extensions.</p>
+          <a href="#manual-install">See the manual install steps <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="browser-card browser-card-off" data-browser-card="firefox">
+          <span class="browser-status">No Filterium build</span><h3>Firefox desktop</h3>
+          <p>Filterium does not currently publish a Firefox edition. The Chromium ZIP is not a Firefox package.</p>
+          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="browser-card browser-card-off" data-browser-card="safari">
+          <span class="browser-status">No Filterium build</span><h3>Safari on Mac</h3>
+          <p>Filterium does not currently publish a Safari app extension or Safari-compatible package.</p>
+          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="browser-card browser-card-off" data-browser-card="mobile">
+          <span class="browser-status">No mobile build</span><h3>Android and iPhone</h3>
+          <p>There is no Filterium mobile package. Desktop Chromium instructions do not install an extension on a phone or tablet.</p>
+          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="compatibility-source-note">Policy can change after a browser update. Filterium does not provide registry edits, flags, or other workarounds to restore retired browser support.</p>
     </section>
 
     <section class="section features-section" id="features" aria-labelledby="features-title">
       <div class="section-heading">
         <p class="eyebrow">BUILT ON A PROVEN ENGINE</p>
         <h2 id="features-title">The parts that matter.<br><span>Organized your way.</span></h2>
-        <p>Filterium keeps the uBlock Origin engine and adds a separate, optional layer of interface and workflow improvements.</p>
+        <p>Filterium keeps uBlock Origin’s upstream filtering system and adds an independently branded layer of interface and workflow improvements.</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
@@ -83,42 +140,64 @@
           <span class="feature-index">02 / INTERFACE</span>
           <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/></svg></div>
           <h3>Modern, or classic</h3>
-          <p>Use Filterium’s redesigned surfaces or return to the original uBlock Origin interface where available.</p>
+          <p>Use Filterium’s redesigned surfaces or switch individual interfaces back to the original uBlock Origin appearance.</p>
         </article>
         <article class="feature-card">
           <span class="feature-index">03 / CUSTOMIZE</span>
           <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="5"/></svg></div>
-          <h3>Local customization</h3>
-          <p>Adjust appearance and optional Filterium tools in browser storage. No account or analytics service is involved.</p>
+          <h3>Settings that stay local</h3>
+          <p>Adjust themes, page appearance, layout density, and optional tools. Preferences are saved in the browser.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">04 / INSPECT</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M7 9h4m-4 4h8"/></svg></div>
+          <h3>Logger and statistics</h3>
+          <p>Inspect request activity and real available counters. Filterium does not draw made-up historical charts.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">05 / FILTER LISTS</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="11" cy="19" r="1"/></svg></div>
+          <h3>Explore optional lists</h3>
+          <p>Keep the upstream subscription workflow and inspect conservative, on-demand overlap signals before choosing lists.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-index">06 / YOUR CHOICE</span>
+          <div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18m0-18 6 6m-6-6L6 9m6 12 6-6m-6 6-6-6"/></svg></div>
+          <h3>Profiles and backups</h3>
+          <p>Preview profile changes, troubleshoot a site with reversible choices, and export selected configuration.</p>
         </article>
       </div>
     </section>
 
     <section class="install-section" id="install" aria-labelledby="install-title">
       <div class="install-intro">
-        <p class="eyebrow">GETTING STARTED</p>
+        <p class="eyebrow">MANUAL INSTALLATION</p>
         <h2 id="install-title">Install it yourself.<br><span>Keep it in your hands.</span></h2>
-        <p>Filterium is distributed as a ZIP for manual installation. It is not listed in an official browser extension store and this package is not store-signed.</p>
-        <a class="text-link" href="https://github.com/Joanmonito65/Filterium">Inspect the source on GitHub <span aria-hidden="true">↗</span></a>
+        <p>Use these steps only in a desktop Chromium browser that currently permits unpacked Manifest V2 extensions. This ZIP is not signed by an official extension store.</p>
+        <div class="install-download-card">
+          <span class="download-label">CURRENT PACKAGE</span>
+          <strong>Filterium 1.3.2x1.78.2</strong>
+          <a class="button button-primary" href="https://github.com/Joanmonito65/Filterium/releases/latest/download/Filterium-Chromium-MV2.zip" download>Download the ZIP</a>
+          <a class="text-link" href="https://github.com/Joanmonito65/Filterium/releases/latest">Read this release’s notes <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <ol class="install-steps">
-        <li><span class="step-number">01</span><div><h3>Download the ZIP</h3><p>Use the download button above to get the latest stable Chromium package from GitHub Releases.</p></div></li>
-        <li><span class="step-number">02</span><div><h3>Extract the archive</h3><p>Keep the extracted <code>Filterium.chromium</code> folder somewhere you will not move or delete.</p></div></li>
-        <li><span class="step-number">03</span><div><h3>Load the extension</h3><p>Open your browser’s extensions page, enable Developer mode, choose <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.</p></div></li>
-        <li><span class="step-number">04</span><div><h3>Update when you choose</h3><p>Download a later ZIP, replace the old extracted files, then reload Filterium on the extensions page.</p></div></li>
+      <ol class="install-steps" id="manual-install">
+        <li><span class="step-number">01</span><div><h3>Check your browser first</h3><p>Use the compatibility guide above. If your browser has retired MV2, these steps will not restore support.</p></div></li>
+        <li><span class="step-number">02</span><div><h3>Download and extract</h3><p>Save the ZIP, then extract it into a folder you will keep. Do not select the ZIP itself.</p></div></li>
+        <li><span class="step-number">03</span><div><h3>Open the extensions page</h3><p>Use <code>brave://extensions</code>, <code>chrome://extensions</code>, or <code>edge://extensions</code> where that browser still permits MV2. Turn on Developer mode.</p></div></li>
+        <li><span class="step-number">04</span><div><h3>Load the unpacked folder</h3><p>Choose <strong>Load unpacked</strong> and select the extracted folder that directly contains <code>manifest.json</code>.</p></div></li>
+        <li><span class="step-number">05</span><div><h3>Update when you choose</h3><p>Download a newer ZIP, extract its files over the same folder, and click <strong>Reload</strong> on the extensions page. Browser extension storage stays in the browser profile.</p></div></li>
       </ol>
     </section>
 
-    <section class="availability-section" aria-labelledby="availability-title">
-      <div class="section-heading compact-heading">
-        <p class="eyebrow">CURRENT AVAILABILITY</p>
-        <h2 id="availability-title">Desktop Chromium only.</h2>
-        <p>Filterium currently ships one Chromium Manifest V2 package.</p>
+    <section class="handbook-callout" aria-labelledby="handbook-title">
+      <div class="handbook-mark" aria-hidden="true">F</div>
+      <div class="handbook-copy">
+        <p class="eyebrow">FILTERIUM FIELD GUIDE</p>
+        <h2 id="handbook-title">The wiki, made easier to use.</h2>
+        <p>Learn how Filterium’s additions work: appearance and custom CSS, profiles, list comparison, logger controls, statistics, backups, shortcuts, and privacy. For upstream uBlock Origin features, the guide points to the original project’s documentation.</p>
       </div>
-      <div class="availability-grid">
-        <article class="availability-card available"><span class="availability-mark" aria-hidden="true">✓</span><div><h3>Desktop Chromium</h3><p>Supported only in browser versions that allow unpacked Manifest V2 extensions. Browser policy varies; check before installing.</p></div></article>
-        <article class="availability-card unavailable"><span class="availability-mark" aria-hidden="true">—</span><div><h3>Firefox, Safari, and mobile</h3><p>No Filterium package is currently available for these browsers or mobile devices.</p></div></article>
-      </div>
+      <a class="button button-secondary" href="handbook.html">Open the Filterium handbook <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="credits-section" aria-labelledby="credits-title">
@@ -127,16 +206,16 @@
         <h2 id="credits-title">Built from uBlock Origin.<br><span>Credited to its authors.</span></h2>
       </div>
       <div class="credits-copy">
-        <p>Filterium is an independent fork of uBlock Origin, created and maintained upstream by Raymond Hill (gorhill) and its contributors. Filterium retains applicable upstream copyright and license notices and does not claim ownership of upstream code.</p>
-        <div class="credits-links"><a href="https://github.com/gorhill/uBlock">Upstream repository</a><a href="https://github.com/gorhill/uBlock/graphs/contributors">Upstream contributors</a><a href="https://github.com/Joanmonito65/Filterium/blob/main/LICENSE.txt">Filterium license</a><a href="https://github.com/Joanmonito65/Filterium/wiki">Filterium additions wiki</a></div>
+        <p>Filterium is an independent fork of uBlock Origin, created by Raymond Hill (gorhill) and developed with contributions from the wider project community. Filterium preserves applicable upstream notices and does not claim ownership of upstream code.</p>
+        <div class="credits-links"><a href="https://github.com/gorhill/uBlock">uBlock Origin source</a><a href="https://github.com/gorhill/uBlock/graphs/contributors">Upstream contributors</a><a href="https://github.com/Joanmonito65/Filterium/blob/main/LICENSE.txt">Filterium license</a><a href="https://github.com/gorhill/uBlock/wiki">uBlock Origin user wiki</a></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="footer-brand" href="#top"><img src="assets/filterium-mark.svg" width="30" height="30" alt=""><span>Filterium</span></a>
-    <p>Independent fork of uBlock Origin · for compatible desktop Chromium browsers</p>
-    <div class="footer-links"><a href="https://github.com/Joanmonito65/Filterium">GitHub</a><a href="https://github.com/Joanmonito65/Filterium/releases">Releases</a><a href="https://github.com/Joanmonito65/Filterium/issues">Issues</a></div>
+    <p>Independent fork of uBlock Origin · compatible desktop browsers only</p>
+    <div class="footer-links"><a href="https://github.com/Joanmonito65/Filterium">Source</a><a href="https://github.com/Joanmonito65/Filterium/releases">Releases</a><a href="handbook.html">Handbook</a><a href="https://github.com/Joanmonito65/Filterium/issues">Issues</a></div>
   </footer>
 </body>
 </html>

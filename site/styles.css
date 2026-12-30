@@ -182,3 +182,117 @@ code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; back
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Browser compatibility guide */
+.compatibility-section { margin: 4px auto 126px; }
+.compatibility-heading { display: flex; align-items: end; justify-content: space-between; gap: 42px; margin-bottom: 27px; }
+.compatibility-heading > div { max-width: 650px; }
+.compatibility-heading h2 { margin: 0 0 13px; font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 690; letter-spacing: -.065em; line-height: 1.08; }
+.compatibility-heading h2 span { color: var(--teal); }
+.compatibility-heading > div > p:last-child { max-width: 620px; margin: 0; color: var(--muted); }
+.browser-picker { display: grid; flex: 0 0 min(300px, 32%); gap: 8px; color: var(--muted); font-size: .75rem; font-weight: 680; }
+.browser-picker select, .guide-search input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; outline: 0; background: var(--surface); color: var(--ink); font: inherit; }
+.browser-picker select:focus-visible, .guide-search input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.browser-guidance { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 14px; min-height: 94px; margin-bottom: 15px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--teal) 28%, var(--line)); border-radius: 15px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); }
+.guidance-icon { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid color-mix(in srgb, var(--teal) 56%, transparent); border-radius: 50%; color: var(--teal); font-family: Georgia, serif; font-size: .9rem; font-style: italic; font-weight: 700; }
+.browser-guidance h3 { margin: 0 0 4px; font-size: .92rem; font-weight: 690; }
+.browser-guidance p { max-width: 850px; margin: 0; color: var(--muted); font-size: .8rem; }
+.browser-guidance a { display: inline-block; margin-top: 7px; font-size: .77rem; font-weight: 650; }
+.browser-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.browser-card { min-height: 218px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: border-color .18s ease, transform .18s ease; }
+.browser-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--teal) 40%, var(--line)); }
+.browser-card.is-selected { border-color: var(--teal); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 32%, transparent); }
+.browser-status { display: inline-flex; max-width: 100%; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--warning) 13%, transparent); color: var(--warning); font-size: .63rem; font-weight: 710; letter-spacing: .045em; }
+.browser-card-check .browser-status { background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); }
+.browser-card h3 { margin: 12px 0 6px; font-size: .96rem; font-weight: 690; letter-spacing: -.02em; }
+.browser-card p { margin: 0 0 12px; color: var(--muted); font-size: .76rem; line-height: 1.58; }
+.browser-card a { font-size: .73rem; font-weight: 650; text-decoration: none; }
+.compatibility-source-note { margin: 13px 1px 0; color: var(--faint); font-size: .72rem; }
+
+/* Install details and handbook entry */
+.install-download-card { display: grid; justify-items: start; gap: 8px; margin-top: 28px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--page) 42%, var(--surface)); }
+.download-label { color: var(--faint); font-size: .61rem; font-weight: 760; letter-spacing: .14em; }
+.install-download-card > strong { margin-bottom: 5px; color: var(--ink); font-size: .94rem; }
+.install-download-card .button { min-height: 43px; padding: 0 14px; font-size: .78rem; }
+.install-download-card .text-link { margin-top: 3px; font-size: .73rem; }
+.handbook-callout { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; max-width: var(--content); margin: 120px auto 0; padding: 28px 30px; border: 1px solid color-mix(in srgb, var(--teal) 24%, var(--line)); border-radius: 19px; background: linear-gradient(125deg, color-mix(in srgb, var(--teal) 8%, var(--surface)), var(--surface)); }
+.handbook-mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--teal); color: var(--teal-ink); font-size: 1.65rem; font-weight: 820; letter-spacing: -.08em; }
+.handbook-copy .eyebrow { margin-bottom: 7px; }
+.handbook-copy h2 { margin: 0 0 5px; font-size: clamp(1.35rem, 2vw, 1.7rem); letter-spacing: -.045em; }
+.handbook-copy > p:last-child { max-width: 680px; margin: 0; color: var(--muted); font-size: .79rem; }
+.handbook-callout .button { min-height: 44px; padding: 0 14px; font-size: .76rem; white-space: nowrap; }
+
+/* Local Filterium handbook */
+.handbook-hero { max-width: var(--content); margin: 0 auto; padding: 70px 26px 58px; }
+.back-link { display: inline-block; margin-bottom: 44px; color: var(--muted); font-size: .78rem; font-weight: 630; text-decoration: none; }
+.back-link:hover { color: var(--teal); }
+.handbook-hero .eyebrow { margin-bottom: 18px; }
+.handbook-hero h1 { margin-bottom: 20px; font-size: clamp(3.2rem, 6.2vw, 5rem); }
+.handbook-hero h1 span { color: var(--teal); }
+.handbook-lead { max-width: 720px; margin-bottom: 21px; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+.handbook-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.handbook-links a { font-size: .78rem; font-weight: 650; }
+.guide-shell { max-width: var(--content); margin: 0 auto; padding: 0 26px 80px; }
+.guide-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 25px; }
+.guide-heading h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 2.7rem); letter-spacing: -.06em; line-height: 1.08; }
+.guide-search { display: grid; flex: 0 1 370px; gap: 7px; color: var(--muted); font-size: .7rem; font-weight: 680; }
+.guide-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.guide-filter { min-height: 35px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font: inherit; font-size: .7rem; font-weight: 640; cursor: pointer; }
+.guide-filter:hover, .guide-filter.is-active { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--surface)); color: var(--ink); }
+.guide-result-count { margin-left: auto; color: var(--faint); font-size: .68rem; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 13px; }
+.guide-card { min-width: 0; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.guide-card-wide { grid-column: 1 / -1; }
+.guide-kicker { display: block; margin-bottom: 11px; color: var(--teal); font-size: .61rem; font-weight: 760; letter-spacing: .13em; }
+.guide-card h3 { margin: 0 0 9px; font-size: 1.07rem; letter-spacing: -.025em; }
+.guide-card h4 { margin: 0 0 8px; font-size: .81rem; }
+.guide-card p, .guide-card li { color: var(--muted); font-size: .79rem; line-height: 1.65; }
+.guide-card p { margin: 0 0 11px; }
+.guide-card p:last-child { margin-bottom: 0; }
+.guide-card ul { margin: 0 0 12px; padding-left: 19px; }
+.guide-card li + li { margin-top: 4px; }
+.guide-card strong { color: var(--ink); }
+.guide-card code { font-size: .76rem; overflow-wrap: anywhere; }
+.guide-card pre { overflow-x: auto; margin: 11px 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--page-soft); }
+.guide-card pre code { padding: 0; border: 0; background: transparent; font-size: .75rem; }
+.guide-note { padding: 10px 12px; border-left: 2px solid var(--teal); background: color-mix(in srgb, var(--teal) 5%, transparent); }
+.guide-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 15px 0 12px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--page) 32%, var(--surface)); }
+.guide-columns ul { margin-bottom: 0; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 9px 17px; margin-top: 14px; }
+.guide-links a { font-size: .76rem; font-weight: 650; }
+.guide-empty { margin: 16px 0 0; padding: 20px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); text-align: center; }
+.guide-card[hidden], .guide-empty[hidden] { display: none; }
+.handbook-bottom { display: flex; align-items: center; justify-content: space-between; gap: 30px; max-width: calc(var(--content) - 52px); margin: 0 auto 90px; padding: 25px 28px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); }
+.handbook-bottom .eyebrow { margin-bottom: 7px; }
+.handbook-bottom h2 { margin: 0 0 5px; font-size: 1.27rem; letter-spacing: -.04em; }
+.handbook-bottom p:last-child { max-width: 700px; margin: 0; color: var(--muted); font-size: .78rem; }
+.handbook-bottom .button { flex: 0 0 auto; min-height: 43px; padding: 0 14px; font-size: .76rem; }
+
+@media (max-width: 900px) {
+  .compatibility-heading { align-items: start; flex-direction: column; gap: 22px; }
+  .browser-picker { flex: none; width: min(440px, 100%); }
+  .browser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .handbook-callout { grid-template-columns: auto minmax(0, 1fr); margin-right: 20px; margin-left: 20px; }
+  .handbook-callout .button { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 700px) {
+  .compatibility-section { margin: 0 auto 88px; }
+  .browser-grid { grid-template-columns: 1fr; }
+  .browser-card { min-height: 0; }
+  .handbook-callout { grid-template-columns: auto 1fr; gap: 13px; margin: 82px 14px 0; padding: 20px; }
+  .handbook-mark { width: 43px; height: 43px; border-radius: 13px; font-size: 1.35rem; }
+  .handbook-copy h2 { font-size: 1.25rem; }
+  .handbook-callout .button { grid-column: 1 / -1; width: 100%; white-space: normal; }
+  .handbook-hero { padding: 42px 20px 42px; }
+  .handbook-hero h1 { font-size: clamp(3.1rem, 14vw, 4.6rem); }
+  .handbook-lead { font-size: .96rem; }
+  .guide-shell { padding: 0 20px 60px; }
+  .guide-heading { align-items: stretch; flex-direction: column; gap: 18px; }
+  .guide-search { flex: none; }
+  .guide-result-count { width: 100%; margin: 3px 0 0; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-card-wide { grid-column: auto; }
+  .guide-columns { grid-template-columns: 1fr; }
+  .handbook-bottom { align-items: stretch; flex-direction: column; margin: 0 14px 62px; padding: 21px; }
+  .handbook-bottom .button { width: 100%; }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A practical guide to Filterium-specific features, customization, tools, privacy, and installation.">
+  <title>Filterium Handbook — features and customization</title>
+  <link rel="icon" type="image/svg+xml" href="assets/filterium-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="handbook.js" defer></script>
+</head>
+<body class="handbook-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Filterium home">
+      <img src="assets/filterium-mark.svg" width="40" height="40" alt="">
+      <span class="brand-name">Filterium</span>
+      <span class="version">HANDBOOK</span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#install">Install</a>
+      <a href="index.html#compatibility">Browser support</a>
+      <a href="#guide">Guide topics</a>
+    </nav>
+    <button class="theme-button" type="button" data-theme-toggle aria-label="Switch color theme">Light theme</button>
+  </header>
+
+  <main id="main">
+    <section class="handbook-hero" aria-labelledby="handbook-page-title">
+      <a class="back-link" href="index.html">← Back to Filterium home</a>
+      <p class="eyebrow">FILTERIUM ADDITIONS</p>
+      <h1 id="handbook-page-title">A clear guide to<br><span>your Filterium tools.</span></h1>
+      <p class="handbook-lead">This handbook covers features added by Filterium: interface customization, profiles, list comparison, statistics, backup controls, and related tools. It does not duplicate the original uBlock Origin manual.</p>
+      <div class="handbook-links"><a href="https://github.com/gorhill/uBlock/wiki">Read the uBlock Origin wiki for upstream features <span aria-hidden="true">↗</span></a><a href="https://github.com/Joanmonito65/Filterium/releases/latest">Current Filterium release <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="guide-shell" id="guide" aria-labelledby="guide-title">
+      <div class="guide-heading">
+        <div><p class="eyebrow">BROWSE THE HANDBOOK</p><h2 id="guide-title">Find a feature.</h2></div>
+        <label class="guide-search" for="guide-search-input"><span>Search this guide</span><input id="guide-search-input" type="search" placeholder="Try “custom CSS” or “logger”" autocomplete="off"></label>
+      </div>
+      <div class="guide-controls" role="group" aria-label="Filter handbook topics">
+        <button type="button" class="guide-filter is-active" data-guide-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" class="guide-filter" data-guide-filter="appearance" aria-pressed="false">Appearance</button>
+        <button type="button" class="guide-filter" data-guide-filter="filtering" aria-pressed="false">Lists and protection</button>
+        <button type="button" class="guide-filter" data-guide-filter="tools" aria-pressed="false">Tools and data</button>
+        <span class="guide-result-count" id="guide-result-count" aria-live="polite">Showing all topics</span>
+      </div>
+
+      <div class="guide-grid" id="guide-grid">
+        <article class="guide-card guide-card-wide" data-guide-item data-category="appearance" data-search="customizing ui themes modern classic popup settings pages dashboard logger appearance density motion color accent css">
+          <span class="guide-kicker">01 · APPEARANCE</span><h3>Set a look for each part of Filterium</h3>
+          <p>Open <strong>Settings → Appearance</strong> to choose the overall theme, accent color, density, and motion preference. Filterium also lets supported extension pages choose a modern or original uBlock Origin-style presentation individually.</p>
+          <ul><li>Modern and classic popup modes share the same filtering engine and configuration.</li><li>Page-specific appearance choices let you keep one surface classic and another modern.</li><li>Popup visibility and layout controls change presentation only; they do not change protection.</li></ul>
+          <p class="guide-note">Preference availability can differ by surface. Check the controls shown on that page rather than assuming a setting applies everywhere.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="appearance" data-search="custom css editor styles surface filterium css local imports url remote resources appearance">
+          <span class="guide-kicker">02 · APPEARANCE</span><h3>Use Custom CSS</h3>
+          <p>The local Custom CSS editor adds styling for Filterium extension pages. It does not style websites, change filter behavior, or load remote assets.</p>
+          <p>Rules can be limited to a surface with the root attribute <code>data-filterium-ui-surface</code>. Values include <code>popup</code>, <code>settings</code>, <code>dashboard</code>, <code>logger</code>, <code>statistics</code>, and other supported page names.</p>
+          <pre><code>:root[data-filterium-ui-surface="popup"] #site-heading {
+  font-size: 1.1rem;
+}</code></pre>
+          <p>Imports, URL-based resources, unsafe CSS constructs, and invalid CSS are rejected. The editor has a size limit; clear the saved override from Settings when you want to return to built-in styling.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="tools" data-search="popup expand size compact logger inline adjacent request logs full page modern classic sections controls">
+          <span class="guide-kicker">03 · POPUP AND LOGGER</span><h3>Read the popup and request log</h3>
+          <p>The popup shows current-site protection controls and available request counts. Its size and visible sections can be adjusted in Appearance settings.</p>
+          <p>The popup’s Logger control opens the live logger beside the popup. The logger can also be detached or opened as a full page for deeper inspection. The upstream request inspection tools remain available.</p>
+          <p>Filterium adds local search and presentation options such as request-type or decision filtering, grouping, sorting, column visibility, density, and decision colors.</p>
+          <p class="guide-note">A rule or list is shown only when the filtering engine supplies that information. Filterium does not guess why a request was handled.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="tools" data-search="statistics dashboard advanced developer counters blocked allowed rate historical chart filter list update diagnostics">
+          <span class="guide-kicker">04 · STATISTICS</span><h3>Understand the statistics page</h3>
+          <p>The page uses counters and filter-list information the extension already has. Blocking rate is calculated as <code>blocked ÷ (blocked + allowed)</code> for the displayed counters.</p>
+          <p>Historical daily and weekly request charts are not shown because Filterium does not keep that request history. Open the collapsed advanced details section for additional engine and list diagnostics.</p>
+          <p class="guide-note">Statistics is a Filterium-added page with styling inspired by the original dashboard. It is not a page in the real uBlock Origin interface.</p>
+        </article>
+
+        <article class="guide-card guide-card-wide" data-guide-item data-category="filtering" data-search="filter lists explorer categories custom urls source attribution cache updates compare overlap exact estimate rules optional ai blocklist">
+          <span class="guide-kicker">05 · FILTER LIST EXPLORER</span><h3>Explore lists without changing them behind your back</h3>
+          <p>The explorer organizes uBlock Origin’s existing list registry and keeps its subscription, custom URL, update, and Apply controls. Filterium adds category navigation, available source/cache details, default restoration, and an explicit comparison tool.</p>
+          <div class="guide-columns">
+            <div><h4>What comparison can show</h4><ul><li>Identical accepted rule lines.</li><li>Some exact host-anchored pattern intersections as a coverage estimate.</li><li>Possible block/exception counterparts and a narrow structural similarity signal.</li></ul></div>
+            <div><h4>What it cannot prove</h4><ul><li>That two different rules have the same effect.</li><li>That a list has zero overlap or complete unique coverage.</li><li>That a possible conflict actually breaks a website.</li></ul></div>
+          </div>
+          <p>Analysis runs only after you choose it. A missing list may be fetched once for preview, without enabling it, saving that preview as the list cache, or rewriting its contents. The optional Stevo’s AI Blocklist entry is disabled by default; inspect its source, license, and trusted-filter caveat before choosing it.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="filtering" data-search="protection profiles balanced strict minimal privacy security focus low distraction custom preview changes lists restore compatibility">
+          <span class="guide-kicker">06 · PROFILES</span><h3>Preview profile changes first</h3>
+          <p>Filterium’s profile presets are shortcuts for specific list-group changes. Before applying a profile, inspect its preview for every addition and removal.</p>
+          <p>Balanced starts from upstream defaults. Strict, Privacy Focus, Security Focus, and Low Distraction select defined groups; their effects depend on the list registry in this build. Profiles do not guarantee complete protection and can affect site compatibility.</p>
+          <p class="guide-note">Changing a profile is a user action. Review the displayed changes and use the normal Apply workflow.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="filtering" data-search="compatibility assistant website blocked request dynamic firewall session temporary reversible confirm undo trusted site">
+          <span class="guide-kicker">07 · COMPATIBILITY ASSISTANT</span><h3>Troubleshoot a website carefully</h3>
+          <p>The assistant can show current-page counts, active site switches, matching dynamic firewall cells, and blocked requests while the engine’s short-lived cache has them.</p>
+          <p>It does not invent rule or list explanations. Suggested session changes require confirmation, apply to the current hostname for the browser session, and have an undo action. They do not permanently edit your rules or trusted-sites list.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="tools" data-search="backup restore export import config settings selective preview validation confirmation history browsing data">
+          <span class="guide-kicker">08 · CONFIGURATION BACKUP</span><h3>Export or restore configuration</h3>
+          <p>Use the configuration tools to export selected settings or import a compatible backup. Review the validation and change preview, then confirm before applying an import.</p>
+          <p>Backups do not include browsing history or a request-history database. Existing uBlock Origin configuration formats remain the compatibility reference where supported.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="tools" data-search="keyboard shortcut popup dashboard logger site protection statistics alt shift command browser shortcuts">
+          <span class="guide-kicker">09 · KEYBOARD SHORTCUTS</span><h3>Change the browser shortcuts</h3>
+          <p>Filterium uses Chromium’s extension-command system. Suggested defaults open the popup (<code>Alt+Shift+U</code>), dashboard (<code>Alt+Shift+D</code>), logger (<code>Alt+Shift+L</code>), and toggle current-site protection (<code>Alt+Shift+P</code>).</p>
+          <p>Open Settings → Appearance → Manage shortcuts or the browser’s extensions-shortcuts page to assign, clear, or resolve a shortcut conflict. The browser may reject a shortcut it reserves.</p>
+        </article>
+
+        <article class="guide-card" data-guide-item data-category="tools" data-search="privacy telemetry analytics account sync cloud storage updates filter subscriptions local settings network data">
+          <span class="guide-kicker">10 · PRIVACY AND UPDATES</span><h3>Know where your settings go</h3>
+          <p>Filterium adds no telemetry, analytics, advertising, account, or Filterium-operated backend. Local settings and rules stay in browser extension storage by default.</p>
+          <p>The upstream uBlock Origin cloud-storage option remains available and is off by default. If enabled, its user-initiated Push/Pull controls use browser sync storage. Enabled filter subscriptions can contact their configured source URLs to download updates.</p>
+          <p>For an unpacked install, update manually: download the new ZIP, extract it over the same extension folder, then click Reload on the browser’s extensions page. The extension cannot replace its own installed files.</p>
+        </article>
+
+        <article class="guide-card guide-card-credit" data-guide-item data-category="tools" data-search="credits attribution fork raymond hill gorhill contributors license upstream ublock origin wiki">
+          <span class="guide-kicker">11 · PROJECT AND CREDIT</span><h3>Filterium is a fork, not an official uBlock Origin build</h3>
+          <p>The filtering engine and much of the extension architecture come from uBlock Origin, created by Raymond Hill (gorhill) and contributors. Filterium keeps applicable upstream copyright and license notices and is distributed under GPL-3.0-or-later.</p>
+          <div class="guide-links"><a href="https://github.com/gorhill/uBlock">uBlock Origin source</a><a href="https://github.com/gorhill/uBlock/graphs/contributors">Upstream contributors</a><a href="https://github.com/gorhill/uBlock/wiki">Upstream feature documentation</a><a href="https://github.com/Joanmonito65/Filterium/blob/main/LICENSE.txt">License</a></div>
+        </article>
+      </div>
+      <p class="guide-empty" id="guide-empty" hidden>No topics match this search. Try another word or choose Everything.</p>
+    </section>
+
+    <section class="handbook-bottom">
+      <div><p class="eyebrow">NEED THE INSTALL STEPS?</p><h2>Start with browser support.</h2><p>Filterium is currently a Chromium Manifest V2 desktop package. Check whether your browser still permits it before downloading.</p></div>
+      <a class="button button-primary" href="index.html#compatibility">Check compatibility</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><img src="assets/filterium-mark.svg" width="30" height="30" alt=""><span>Filterium</span></a>
+    <p>Filterium additions guide · upstream features remain documented by uBlock Origin</p>
+    <div class="footer-links"><a href="index.html">Home</a><a href="index.html#install">Install</a><a href="https://github.com/Joanmonito65/Filterium">Source</a></div>
+  </footer>
+</body>
+</html>

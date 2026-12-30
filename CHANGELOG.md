@@ -1,5 +1,12 @@
 # Filterium changes
 
+## Website — Browser compatibility guide and Filterium handbook
+
+- Reworked the download site around an interactive browser compatibility guide, with current Chrome, Edge, Brave, other Chromium, Firefox, Safari, and mobile guidance.
+- Expanded the manual install walkthrough and linked the existing latest-release ZIP without changing the extension version.
+- Added a searchable, category-filtered Filterium handbook for Filterium-specific appearance, customization, list explorer, profiles, logger, statistics, backups, shortcuts, and privacy features. Upstream uBlock Origin functionality links to the original wiki.
+- Verified the latest release tag and both published Chromium ZIP asset names against GitHub Releases.
+
 ## Filterium 1.3.2x1.78.2 — Keep expanded popup descriptions visible — 2026-12-30
 
 - Corrected the 1.3.1 constrained-height popup fit so the expanded popup keeps its shortcut descriptions visible while still fitting the compact controls and footer in the tested Brave popup viewport.
