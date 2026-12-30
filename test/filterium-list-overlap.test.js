@@ -32,6 +32,64 @@ test('hostname overlap only reports exact host-anchored network patterns', () =>
     assert.equal(generic.hostnamePattern, '');
 });
 
+test('parsed host rules with only different request-type filters are reported as structural similarity', () => {
+    const script = inspectOverlapRule(
+        parserFor('||cdn.example.test^$script'),
+        '||cdn.example.test^$script'
+    );
+    const image = inspectOverlapRule(
+        parserFor('||cdn.example.test^$image'),
+        '||cdn.example.test^$image'
+    );
+    const conditioned = inspectOverlapRule(
+        parserFor('||cdn.example.test^$image,domain=shop.example.test'),
+        '||cdn.example.test^$image,domain=shop.example.test'
+    );
+    const important = inspectOverlapRule(
+        parserFor('||cdn.example.test^$script,important'),
+        '||cdn.example.test^$script,important'
+    );
+
+    assert.equal(script.hostResourceScope.key, image.hostResourceScope.key);
+    assert.notEqual(script.hostResourceScope.requestTypes, image.hostResourceScope.requestTypes);
+    assert.equal(conditioned.hostResourceScope, undefined);
+    assert.equal(important.hostResourceScope, undefined);
+
+    const report = compareFilterListAnalyses([
+        {
+            key: 'script', title: 'Scripts', selected: true,
+            rules: new Set([ '||cdn.example.test^$script' ]), ruleCount: 1,
+            hostnamePatterns: new Set([ 'cdn.example.test' ]),
+            blockingNetworkRules: new Set([ '||cdn.example.test^$script' ]),
+            exceptionNetworkRules: new Set(),
+            hostResourceScopes: new Map([[ script.hostResourceScope.key, new Set([ script.hostResourceScope.requestTypes ]) ]]),
+        },
+        {
+            key: 'image', title: 'Images', selected: false,
+            rules: new Set([ '||cdn.example.test^$image' ]), ruleCount: 1,
+            hostnamePatterns: new Set([ 'cdn.example.test' ]),
+            blockingNetworkRules: new Set([ '||cdn.example.test^$image' ]),
+            exceptionNetworkRules: new Set(),
+            hostResourceScopes: new Map([[ image.hostResourceScope.key, new Set([ image.hostResourceScope.requestTypes ]) ]]),
+        },
+    ], 'image');
+
+    assert.equal(report.pairs[0].differentRequestTypeScopes, 1);
+    assert.equal(report.candidate.differentRequestTypeScopes, 1);
+});
+
+test('structural similarity does not cross exception decisions or differently conditioned rules', () => {
+    const block = inspectOverlapRule(parserFor('||cdn.example.test^$script'), '||cdn.example.test^$script');
+    const exception = inspectOverlapRule(parserFor('@@||cdn.example.test^$image'), '@@||cdn.example.test^$image');
+    const scoped = inspectOverlapRule(
+        parserFor('||cdn.example.test^$image,domain=shop.example.test'),
+        '||cdn.example.test^$image,domain=shop.example.test'
+    );
+
+    assert.notEqual(block.hostResourceScope.key, exception.hostResourceScope.key);
+    assert.equal(scoped.hostResourceScope, undefined);
+});
+
 test('disabled candidate report separates exact additions, host estimates, and opposing rules', () => {
     const baseline = {
         key: 'baseline',
@@ -77,6 +135,7 @@ test('disabled candidate report separates exact additions, host estimates, and o
         exactSharedRuleLines: 1,
         addedExactRuleLines: 2,
         sharedHostnamePatterns: 2,
+        differentRequestTypeScopes: 0,
         baselineListCount: 2,
     });
     const candidatePair = report.pairs.find(pair =>

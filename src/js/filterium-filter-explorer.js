@@ -322,6 +322,14 @@ function renderOverlapReport(report) {
             `${report.candidate.sharedHostnamePatterns.toLocaleString()} exact host-anchored network pattern(s) also appear in enabled comparison lists. Different rule conditions can still behave differently.`
         ).replace('{{count}}', report.candidate.sharedHostnamePatterns.toLocaleString());
         preview.append(sharedHosts);
+        if ( report.candidate.differentRequestTypeScopes !== 0 ) {
+            const requestScopes = document.createElement('p');
+            requestScopes.textContent = text(
+                'filteriumOverlapCandidateRequestScopes',
+                `${report.candidate.differentRequestTypeScopes.toLocaleString()} parser-structured rule group(s) share an exact host pattern and the same other conditions with enabled lists, but use different request-type filters. This is a similarity signal, not proof of equivalent behavior.`
+            ).replace('{{count}}', report.candidate.differentRequestTypeScopes.toLocaleString());
+            preview.append(requestScopes);
+        }
         const exactMatches = document.createElement('p');
         exactMatches.textContent = text(
             'filteriumOverlapCandidateExact',
@@ -369,7 +377,7 @@ function renderOverlapReport(report) {
         note.className = 'filterium-overlap-summary';
         note.textContent = analyzedCount < 2
             ? text('filteriumOverlapNeedTwo', 'Fewer than two lists were available for comparison.')
-            : text('filteriumOverlapNoMatches', 'No identical rules, exact host-anchored pattern matches, or exact block/exception counterpart rules were found.');
+            : text('filteriumOverlapNoMatches', 'No identical rules, host-pattern matches, exact block/exception counterparts, or narrowly structured request-type similarities were found.');
         result.append(note);
     } else {
         const list = document.createElement('ol');
@@ -389,6 +397,10 @@ function renderOverlapReport(report) {
                 details.push(`${pair.exactOpposingNetworkRules.toLocaleString()} ` +
                     text('filteriumOverlapPotentialConflicts', 'exact block/exception counterpart rule(s)'));
             }
+            if ( pair.differentRequestTypeScopes !== 0 ) {
+                details.push(`${pair.differentRequestTypeScopes.toLocaleString()} ` +
+                    text('filteriumOverlapRequestScopeSimilarities', 'same parsed host pattern and other conditions, different request-type filters (estimate)'));
+            }
             item.textContent = `${pair.first.title} ↔ ${pair.second.title}: ${details.join('; ')}`;
             list.append(item);
         }
@@ -396,7 +408,7 @@ function renderOverlapReport(report) {
         if ( report.pairs.length > 20 ) {
             const note = document.createElement('p');
             note.className = 'filterium-overlap-summary';
-            note.textContent = text('filteriumOverlapTopTwenty', 'Showing the 20 pairs with the most identical lines.');
+            note.textContent = text('filteriumOverlapTopTwenty', 'Showing the 20 pairs with the strongest reported overlap signals.');
             result.append(note);
         }
     }

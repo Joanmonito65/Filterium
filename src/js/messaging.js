@@ -1347,6 +1347,7 @@ async function getFilterListExactOverlaps(candidateKey = '') {
         const hostnamePatterns = new Set();
         const blockingNetworkRules = new Set();
         const exceptionNetworkRules = new Set();
+        const hostResourceScopes = new Map();
         let scannedLines = 0;
         let acceptedLines = 0;
         let rejectedLines = 0;
@@ -1381,6 +1382,14 @@ async function getFilterListExactOverlaps(candidateKey = '') {
             if ( overlapRule.hostnamePattern !== '' ) {
                 hostnamePatterns.add(overlapRule.hostnamePattern);
             }
+            if ( overlapRule.hostResourceScope !== undefined ) {
+                let requestTypes = hostResourceScopes.get(overlapRule.hostResourceScope.key);
+                if ( requestTypes === undefined ) {
+                    requestTypes = new Set();
+                    hostResourceScopes.set(overlapRule.hostResourceScope.key, requestTypes);
+                }
+                requestTypes.add(overlapRule.hostResourceScope.requestTypes);
+            }
             if ( overlapRule.networkDecision === 'block' ) {
                 blockingNetworkRules.add(overlapRule.networkRuleCore);
             } else if ( overlapRule.networkDecision === 'exception' ) {
@@ -1407,6 +1416,7 @@ async function getFilterListExactOverlaps(candidateKey = '') {
             hostnamePatterns,
             blockingNetworkRules,
             exceptionNetworkRules,
+            hostResourceScopes,
         });
     }
     for ( const key of listKeys.slice(maxCandidateLists) ) {
@@ -1414,7 +1424,10 @@ async function getFilterListExactOverlaps(candidateKey = '') {
     }
 
     const comparison = filterListOverlap.compareFilterListAnalyses(analyzed, candidateKey);
-    for ( const list of analyzed ) { list.rules.clear(); }
+    for ( const list of analyzed ) {
+        list.rules.clear();
+        list.hostResourceScopes.clear();
+    }
     return {
         analyzed: analyzed.map(({ key, title, selected, fetchedForPreview, ruleCount, hostnamePatterns }) => ({
             key,

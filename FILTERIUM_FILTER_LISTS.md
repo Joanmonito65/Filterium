@@ -22,10 +22,15 @@ This is a text-level comparison. It does not establish equivalent behavior, dist
 - By default, compares exact trimmed parsed rule text among enabled subscriptions already cached locally. The user can focus the report on any one registered list (enabled or disabled) against the other enabled subscriptions.
 - If the chosen preview list is not cached, the explicit Analyze action fetches it once through uBO's asset loader with caching disabled. It does not enable the list, change selections, or write that preview content to the list cache. The source URL and one-time preview status are shown when available.
 - Reports identical accepted rule lines, exact left-host-anchored network-pattern intersections as a coverage estimate, and identical network-rule cores present once as a block and once as an exception as possible conflicts. A shared hostname or a block/exception counterpart does not prove equivalent behavior or an actual breakage.
-- Does not normalize all filter semantics, estimate broad domain sets, or claim that similar-looking rules are duplicates. User rules are excluded. The report is a conservative comparison aid, not a semantic deduplicator.
+- Reports one additional, narrow structural similarity signal: parser-accepted rules with the same exact host-anchored pattern and decision, no other modifiers, but different request-type filters. This is a similarity estimate, not proof of equivalent behavior. Rules with domain, party, redirect, or other modifiers are excluded from this signal.
+- Does not normalize all filter semantics or estimate broad domain sets. User rules are excluded. The report is a conservative comparison aid, not a semantic deduplicator.
 - Runs only after a user presses Analyze. It never rewrites upstream or third-party list content.
 - Limits a run to 64 candidate lists, at most 32 analyzed lists, 300,000 scanned filter lines, and 32 MiB per source. Skipped lists are disclosed in the report.
 - The existing upstream subscriptions, custom URL import, update controls, and Apply workflow remain authoritative.
+
+## Available list catalog
+
+The explorer uses the list registry shipped with the selected uBlock Origin baseline, including its optional annoyance, cookie, social, security, and regional subscriptions. Filterium's one separately registered AI-interface list is disabled by default and is shown with its own source, license, parser caveat, and update metadata. A list is not added merely to increase the count: candidate sources must be maintained, accessible, compatible with the baseline, and useful after checking their overlap. The current overlap preview cannot guarantee that a third-party list has unique website coverage.
 
 ## Profile list groups
 

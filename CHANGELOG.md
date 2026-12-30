@@ -1,5 +1,15 @@
 # Filterium changes
 
+## Filterium 1.3.0x1.78.2 — Parsed filter-rule scope comparisons — 2026-12-30
+
+- Added a conservative structural similarity signal for parser-accepted, host-anchored network rules that have the same pattern and blocking/exception decision, contain no other modifiers, and differ only in request-type filters.
+- Added pair and selected-list report counts. The UI calls these results estimates and does not claim that rules have equivalent effects.
+- Kept exact-line, shared-host-pattern, and exact block/exception counterpart counts separate.
+- `npm test`: 25 passed; targeted ESLint passed for the changed JavaScript and test files.
+- Built and validated the Chromium Manifest V2 package: version_name `1.3.0x1.78.2`, numeric version `1.78.2.17`, and 707 ZIP entries.
+- In Brave, verified the extension reload and Filterium version, the 73-list explorer and all ten category counters, plus a live comparison of 9 enabled cached lists with Stevo's AI Blocklist fetched once for preview. It reported 185,399 accepted lines and 221 parser-rejected non-comment lines. The preview said it was not saved or selected; the list selection was not applied.
+- Brave's extension Errors panel showed the expected Manifest V2 deprecation warning and no runtime extension error.
+
 ## Filterium 1.2.3x1.78.2 — Filter-list comparison preview — 2026-12-30
 
 - Added an explicit comparison preview for one additional registered list, including disabled optional lists. An uncached source is fetched once only after the user runs Analyze and is not written to the subscription cache or enabled.
