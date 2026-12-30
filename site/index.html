@@ -69,58 +69,133 @@
           <span>Choose your browser</span>
           <select id="browser-select" aria-describedby="browser-guidance">
             <option value="">Select a browser…</option>
-            <option value="brave">Brave desktop</option>
-            <option value="chrome">Google Chrome desktop</option>
-            <option value="edge">Microsoft Edge desktop</option>
-            <option value="other">Another Chromium browser</option>
-            <option value="firefox">Firefox desktop</option>
-            <option value="safari">Safari on Mac</option>
-            <option value="mobile">Mobile browser</option>
+            <optgroup label="Chromium · desktop">
+              <option value="brave">Brave</option><option value="helium">Helium</option><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="opera">Opera</option><option value="opera-gx">Opera GX</option><option value="vivaldi">Vivaldi</option><option value="chromium">Chromium</option><option value="ungoogled">ungoogled-chromium</option><option value="thorium">Thorium</option><option value="arc">Arc</option><option value="comet">Comet</option><option value="yandex">Yandex Browser</option><option value="whale">Naver Whale</option><option value="avast">Avast Secure Browser</option><option value="epic">Epic Privacy Browser</option><option value="slimjet">Slimjet</option><option value="iron">SRWare Iron</option><option value="coccoc">Cốc Cốc</option><option value="maxthon">Maxthon</option><option value="polypane">Polypane</option><option value="other-chromium">Another Chromium browser</option>
+            </optgroup>
+            <optgroup label="Firefox · desktop">
+              <option value="firefox">Firefox</option><option value="firefox-developer">Firefox Developer Edition</option><option value="librewolf">LibreWolf</option><option value="waterfox">Waterfox</option><option value="floorp">Floorp</option><option value="zen">Zen Browser</option><option value="tor">Tor Browser</option><option value="mullvad">Mullvad Browser</option><option value="pale-moon">Pale Moon</option>
+            </optgroup>
+            <optgroup label="Apple · desktop">
+              <option value="safari">Safari for Mac</option><option value="orion-mac">Orion for Mac</option><option value="duckduckgo-mac">DuckDuckGo Browser for Mac</option>
+            </optgroup>
+            <optgroup label="Other desktop browser">
+              <option value="other-desktop">Another desktop browser</option>
+            </optgroup>
+            <optgroup label="Android">
+              <option value="firefox-android">Firefox for Android</option><option value="vivaldi-android">Vivaldi for Android</option><option value="kiwi">Kiwi Browser</option><option value="brave-android">Brave for Android</option><option value="chrome-android">Chrome for Android</option><option value="edge-android">Edge for Android</option><option value="samsung">Samsung Internet</option><option value="opera-android">Opera for Android</option><option value="yandex-android">Yandex Browser for Android</option><option value="duckduckgo-android">DuckDuckGo Browser for Android</option><option value="cromite">Cromite for Android</option><option value="lemur">Lemur Browser</option><option value="mises">Mises Browser</option><option value="comet-android">Comet for Android</option><option value="android-other">Another Android browser</option>
+            </optgroup>
+            <optgroup label="Apple · mobile">
+              <option value="ios-safari">Safari for iPhone or iPad</option><option value="orion-ios">Orion for iPhone or iPad</option><option value="ios-chrome">Chrome for iPhone or iPad</option><option value="ios-firefox">Firefox for iPhone or iPad</option><option value="ios-brave">Brave for iPhone or iPad</option><option value="ios-edge">Edge for iPhone or iPad</option><option value="ios-duckduckgo">DuckDuckGo for iPhone or iPad</option><option value="ios-vivaldi">Vivaldi for iPhone or iPad</option><option value="ios-opera">Opera for iPhone or iPad</option><option value="ios-comet">Comet for iPhone or iPad</option><option value="ios-other">Another iPhone or iPad browser</option>
+            </optgroup>
           </select>
         </label>
       </div>
       <div class="browser-guidance" id="browser-guidance" role="status" aria-live="polite">
         <span class="guidance-icon" aria-hidden="true">i</span>
-        <div><h3>Pick a browser for current guidance</h3><p>The browser cards below summarize what is currently available. This page does not try to bypass browser extension policies.</p></div>
+        <div><h3>Pick a browser for current guidance</h3><p>Choose one from the menu or search the browser directory below. Filterium ships one desktop Chromium Manifest V2 package; browsers do not all treat that package the same way.</p></div>
       </div>
-      <div class="browser-grid" aria-label="Filterium browser availability">
-        <article class="browser-card browser-card-caution" data-browser-card="brave">
-          <span class="browser-status">Limited / not listed</span><h3>Brave desktop</h3>
-          <p>Brave’s published MV2 support names selected extensions; Filterium is not on that list. An existing local install may still run, but Brave does not promise compatibility for Filterium, and a new unpacked install may be blocked. Check current Brave guidance.</p>
-          <a href="https://brave.com/blog/brave-shields-manifest-v3/">Brave’s MV2 guidance <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="browser-card browser-card-off" data-browser-card="chrome">
-          <span class="browser-status">Not supported in current Chrome</span><h3>Google Chrome</h3>
-          <p>Chrome 139 and later do not run Manifest V2 extensions. Chrome 138 and earlier are obsolete for current use; Filterium does not recommend downgrading or staying on an outdated browser.</p>
-          <a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline">Chrome’s official timeline <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="browser-card browser-card-off" data-browser-card="edge">
-          <span class="browser-status">Consumer support retired</span><h3>Microsoft Edge</h3>
-          <p>Microsoft says consumer Edge users can no longer re-enable Manifest V2 as of November 2026. Filterium has no Edge Add-ons listing.</p>
-          <a href="https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/manifest-v3">Microsoft’s migration timeline <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="browser-card browser-card-check" data-browser-card="other">
-          <span class="browser-status">Check with the vendor</span><h3>Other Chromium browsers</h3>
-          <p>Policies differ by browser and release. Use the manual steps only if the browser’s own documentation confirms that it can load unpacked Manifest V2 extensions.</p>
-          <a href="#manual-install">See the manual install steps <span aria-hidden="true">↓</span></a>
-        </article>
-        <article class="browser-card browser-card-off" data-browser-card="firefox">
-          <span class="browser-status">No Filterium build</span><h3>Firefox desktop</h3>
-          <p>Filterium does not currently publish a Firefox edition. The Chromium ZIP is not a Firefox package.</p>
-          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="browser-card browser-card-off" data-browser-card="safari">
-          <span class="browser-status">No Filterium build</span><h3>Safari on Mac</h3>
-          <p>Filterium does not currently publish a Safari app extension or Safari-compatible package.</p>
-          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="browser-card browser-card-off" data-browser-card="mobile">
-          <span class="browser-status">No mobile build</span><h3>Android and iPhone</h3>
-          <p>There is no Filterium mobile package. Desktop Chromium instructions do not install an extension on a phone or tablet.</p>
-          <a href="https://github.com/Joanmonito65/Filterium/releases">Check published packages <span aria-hidden="true">↗</span></a>
-        </article>
+      <label class="browser-search" for="browser-search"><span>Search browser names or platforms</span><input id="browser-search" type="search" autocomplete="off" placeholder="Type Brave, Helium, Firefox, Opera…"></label>
+      <p class="browser-directory-count" id="browser-directory-count" aria-live="polite">Showing all browser entries</p>
+      <div class="browser-directory" aria-label="Filterium browser installation guidance">
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>Chromium desktop</h3><p>Manual ZIP loading depends on each browser’s current extension policy.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-check" data-browser-card="brave"><span class="browser-status">Local unpacked install</span><h4>Brave</h4><p>Brave supports loading a local unpacked extension from <code>brave://extensions</code> with Developer mode. Extract the Filterium ZIP and choose <strong>Load unpacked</strong>. MV2 can still vary by Brave build; the hosted MV2 catalog is separate from local loading.</p><a href="https://brave.com/blog/brave-shields-manifest-v3/">Brave’s MV2 notes ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="helium"><span class="browser-status">Tested in Helium here</span><h4>Helium</h4><p>Filterium 1.3.2x1.78.2 is installed and enabled in Helium on this computer. Its popup showed live page counters and its inline logger displayed requests after a page reload. Your Helium build may behave differently.</p><a href="https://helium.computer/">Helium extension FAQ ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="chrome"><span class="browser-status">MV2 retired</span><h4>Google Chrome</h4><p>Chrome 139 and later do not run Manifest V2. The official timeline says Chrome 138 was the final supported version. Filterium does not recommend using an outdated Chrome build.</p><a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline">Chrome’s official timeline ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="edge"><span class="browser-status">Consumer MV2 retired</span><h4>Microsoft Edge</h4><p>Microsoft says consumers can no longer re-enable MV2 in Edge as of November 2026. Filterium has no Edge Add-ons release.</p><a href="https://learn.microsoft.com/microsoft-edge/extensions/developer-guide/manifest-v3">Edge’s official timeline ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="opera"><span class="browser-status">Vendor says “for now”</span><h4>Opera</h4><p>Opera documents Developer mode and Load unpacked. Its published MV2 position is to maintain support for as long as possible; confirm your current Opera version accepts Filterium before installing.</p><a href="https://blogs.opera.com/news/2025/09/mv2-extensions-opera/">Opera’s MV2 note ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="opera-gx"><span class="browser-status">Check current build</span><h4>Opera GX</h4><p>Opera GX uses Opera’s Chromium extension platform. The browser’s MV2 behavior can change; try the local install only if your installed GX release still permits unpacked MV2 extensions.</p><a href="https://help.opera.com/en/extensions/testing/">Opera’s unpacked extension guide ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="vivaldi"><span class="browser-status">MV2 status unverified</span><h4>Vivaldi</h4><p>Vivaldi documents manual Load unpacked installs. Its last clear MV2 statement expected support to end as Chromium removed it; check the current Vivaldi build before relying on Filterium.</p><a href="https://help.vivaldi.com/desktop/appearance-customization/extensions/">Vivaldi extension guide ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="chromium"><span class="browser-status">Current upstream MV2 retired</span><h4>Chromium</h4><p>Current upstream Chromium removed normal MV2 support. A browser built from an older Chromium release is not recommended for everyday browsing.</p><a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline">Chromium / Chrome timeline ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="ungoogled"><span class="browser-status">Build-specific</span><h4>ungoogled-chromium</h4><p>Extension behavior follows the Chromium version and patches in the build you installed. Check that exact build for MV2 and local unpacked loading; Filterium is not tested across its releases.</p><a href="https://github.com/ungoogled-software/ungoogled-chromium">ungoogled-chromium project ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="thorium"><span class="browser-status">Build-specific</span><h4>Thorium</h4><p>Thorium’s Chromium base and extension changes vary by release. Check your exact version for MV2 and Load unpacked support before installing Filterium.</p><a href="https://thorium.rocks/">Thorium project ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="arc"><span class="browser-status">Not verified</span><h4>Arc</h4><p>Arc is Chromium-based, but that alone does not establish MV2 support. Filterium has not been verified in Arc; check its current extension manager and release policy.</p><a href="https://arc.net/">Arc browser ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="yandex"><span class="browser-status">Not verified</span><h4>Yandex Browser</h4><p>Extension compatibility and MV2 policy can vary by Yandex Browser version and platform. Filterium has not been tested here; confirm local MV2 loading with the vendor.</p><a href="https://browser.yandex.com/">Yandex Browser ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="whale"><span class="browser-status">Not verified</span><h4>Naver Whale</h4><p>Whale is Chromium-based, but Filterium compatibility is not established by that fact. Check current local extension and MV2 support before trying the ZIP.</p><a href="https://whale.naver.com/">Naver Whale ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="comet"><span class="browser-status">Not verified</span><h4>Comet</h4><p>Comet is available as a desktop browser, but Filterium has not been tested in it. Confirm that the exact release accepts unpacked Chromium Manifest V2 extensions.</p><a href="https://www.perplexity.ai/comet">Comet by Perplexity ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="avast"><span class="browser-status">Not verified</span><h4>Avast Secure Browser</h4><p>Filterium has not been tested with Avast Secure Browser. Check the browser’s current extension policy and local MV2 support before trying the ZIP.</p><a href="https://www.avast.com/secure-browser">Avast Secure Browser ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="epic"><span class="browser-status">Not verified</span><h4>Epic Privacy Browser</h4><p>Filterium has not been tested in Epic. A Chromium base alone does not confirm that this browser release can load this Manifest V2 package.</p><a href="https://www.epicbrowser.com/">Epic Privacy Browser ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="slimjet"><span class="browser-status">Not verified</span><h4>Slimjet</h4><p>Check your installed Slimjet version for local unpacked extension and MV2 support. Filterium is not tested across Slimjet releases.</p><a href="https://www.slimjet.com/">Slimjet ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="iron"><span class="browser-status">Not verified</span><h4>SRWare Iron</h4><p>Iron’s Chromium base can differ by release. Filterium has not been tested here; verify current MV2 and Load unpacked support in your build.</p><a href="https://www.srware.net/iron/">SRWare Iron ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="coccoc"><span class="browser-status">Not verified</span><h4>Cốc Cốc</h4><p>Filterium has not been tested in Cốc Cốc. Confirm that your exact desktop build accepts unpacked Chromium Manifest V2 extensions.</p><a href="https://coccoc.com/en">Cốc Cốc ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="maxthon"><span class="browser-status">Not verified</span><h4>Maxthon</h4><p>Maxthon’s platform and extension behavior can vary by release. Filterium has not been verified; check local MV2 loading in your installed version.</p><a href="https://www.maxthon.com/en/download/">Maxthon downloads ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="polypane"><span class="browser-status">Not verified</span><h4>Polypane</h4><p>Polypane is a desktop browser for development, but Filterium compatibility has not been tested. Check its current extension manager for unpacked MV2 support.</p><a href="https://polypane.app/">Polypane ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="other-chromium"><span class="browser-status">Check this exact build</span><h4>Another Chromium browser</h4><p>Tell us the browser name and version in the Filterium issue tracker. Use the ZIP only when that exact build supports unpacked Manifest V2 extensions.</p><a href="https://github.com/Joanmonito65/Filterium/issues">Report a compatibility result ↗</a></article>
+          </div>
+        </section>
+
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>Firefox and other non-Chromium desktop browsers</h3><p>These browsers need a different extension target. Filterium does not publish a Firefox or non-Chromium package.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-off" data-browser-card="firefox"><span class="browser-status">No Filterium Firefox build</span><h4>Firefox</h4><p>The Chromium ZIP cannot be installed as a Firefox extension. A separate Firefox edition would need its own build and tests.</p><a href="https://www.mozilla.org/firefox/">Firefox ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="firefox-developer"><span class="browser-status">No Filterium Firefox build</span><h4>Firefox Developer Edition</h4><p>This Firefox edition still uses Firefox’s extension platform. The Chromium Filterium ZIP is not compatible.</p><a href="https://www.mozilla.org/firefox/developer/">Firefox Developer Edition ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="librewolf"><span class="browser-status">No Filterium Firefox build</span><h4>LibreWolf</h4><p>LibreWolf is Firefox-based. Filterium’s current package targets Chromium, not Gecko.</p><a href="https://librewolf.net/">LibreWolf ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="waterfox"><span class="browser-status">No Filterium Firefox build</span><h4>Waterfox</h4><p>Waterfox’s Firefox extension support does not make the Chromium ZIP compatible. No Filterium build is available for it.</p><a href="https://www.waterfox.net/">Waterfox ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="floorp"><span class="browser-status">No Filterium Firefox build</span><h4>Floorp</h4><p>Floorp is Firefox-based. Filterium has no Floorp or Firefox edition.</p><a href="https://floorp.app/">Floorp ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="zen"><span class="browser-status">No Filterium Firefox build</span><h4>Zen Browser</h4><p>Zen is Firefox-based. The available Filterium package is not built for its extension platform.</p><a href="https://zen-browser.app/">Zen Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="tor"><span class="browser-status">No Filterium Firefox build</span><h4>Tor Browser</h4><p>Filterium has no Firefox-compatible edition. Tor Browser also recommends care with adding extensions because they can affect privacy and fingerprinting.</p><a href="https://www.torproject.org/download/">Tor Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="mullvad"><span class="browser-status">No Filterium Firefox build</span><h4>Mullvad Browser</h4><p>Mullvad Browser is based on Firefox technology. Filterium’s current package targets Chromium, so it cannot be installed here.</p><a href="https://mullvad.net/browser">Mullvad Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="pale-moon"><span class="browser-status">No Filterium build</span><h4>Pale Moon</h4><p>Pale Moon uses its own browser and add-on platform. The Chromium Filterium ZIP is not a compatible package.</p><a href="https://www.palemoon.org/">Pale Moon ↗</a></article>
+          </div>
+        </section>
+
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>Apple desktop browsers</h3><p>Filterium does not currently ship a Safari or WebKit extension.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-off" data-browser-card="safari"><span class="browser-status">No Filterium Safari build</span><h4>Safari for Mac</h4><p>The Chromium ZIP is not a Safari app extension. There is no Filterium Safari package.</p><a href="https://www.apple.com/safari/">Safari ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="orion-mac"><span class="browser-status">No Filterium WebKit build</span><h4>Orion for Mac</h4><p>Orion supports browser extensions through its own compatibility layer, but Filterium has no Orion or Safari build.</p><a href="https://browser.kagi.com/">Orion ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="duckduckgo-mac"><span class="browser-status">No Filterium macOS build</span><h4>DuckDuckGo Browser for Mac</h4><p>Filterium does not publish a DuckDuckGo Browser or macOS package. The Chromium desktop ZIP cannot be installed as its native browser extension.</p><a href="https://duckduckgo.com/app">DuckDuckGo Browser ↗</a></article>
+          </div>
+        </section>
+
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>Another desktop browser?</h3><p>Use this for a browser name not shown above.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-check" data-browser-card="other-desktop"><span class="browser-status">Name and version needed</span><h4>Another desktop browser</h4><p>Filterium has one Chromium Manifest V2 package. If your browser is not listed, check whether its current desktop build supports unpacked MV2 extensions before trying it. Report the browser name and version if you want compatibility guidance.</p><a href="https://github.com/Joanmonito65/Filterium/issues">Ask about a browser ↗</a></article>
+          </div>
+        </section>
+
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>Android browsers</h3><p>Filterium is a desktop package. A browser that supports mobile extensions still needs a compatible Filterium build.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-off" data-browser-card="firefox-android"><span class="browser-status">No mobile Filterium build</span><h4>Firefox for Android</h4><p>Firefox for Android supports extensions, but the current Filterium ZIP targets Chromium desktop.</p><a href="https://www.mozilla.org/firefox/browsers/mobile/android/">Firefox for Android ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="vivaldi-android"><span class="browser-status">No mobile Filterium build</span><h4>Vivaldi for Android</h4><p>Vivaldi 8.2 added extension support to Android. Filterium’s package remains desktop-only and is not tested there.</p><a href="https://vivaldi.com/blog/vivaldi-on-mobile-8-2/">Vivaldi Android extensions ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="kiwi"><span class="browser-status">No mobile Filterium build</span><h4>Kiwi Browser</h4><p>Kiwi supports many Chromium extensions on Android, but Filterium has no mobile build or compatibility testing for Kiwi.</p><a href="https://kiwibrowser.com/">Kiwi Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="brave-android"><span class="browser-status">No mobile Filterium build</span><h4>Brave for Android</h4><p>Brave desktop’s local unpacked install steps do not apply to Android. Filterium has no mobile package.</p><a href="https://brave.com/download/">Brave downloads ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="chrome-android"><span class="browser-status">No mobile Filterium build</span><h4>Chrome for Android</h4><p>Filterium has no Android build. The desktop Chromium ZIP cannot be installed as a mobile extension.</p><a href="https://www.google.com/chrome/">Chrome ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="edge-android"><span class="browser-status">No mobile Filterium build</span><h4>Edge for Android</h4><p>Filterium has no Edge or mobile build. Desktop MV2 information does not establish Android compatibility.</p><a href="https://www.microsoft.com/edge/mobile">Edge mobile ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="samsung"><span class="browser-status">No mobile Filterium build</span><h4>Samsung Internet</h4><p>Filterium has no Samsung Internet extension package. Its desktop ZIP is not a mobile install file.</p><a href="https://www.samsung.com/us/apps/samsung-internet/">Samsung Internet ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="opera-android"><span class="browser-status">No mobile Filterium build</span><h4>Opera for Android</h4><p>Filterium has no Android package for Opera. Desktop Chromium install instructions do not apply to this mobile app.</p><a href="https://www.opera.com/mobile/android">Opera for Android ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="yandex-android"><span class="browser-status">No mobile Filterium build</span><h4>Yandex Browser for Android</h4><p>Filterium has no Android build, even if a mobile browser offers some extension support.</p><a href="https://browser.yandex.com/mobile/">Yandex Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="duckduckgo-android"><span class="browser-status">No mobile Filterium build</span><h4>DuckDuckGo Browser for Android</h4><p>Filterium has no Android package for DuckDuckGo Browser; the desktop Chromium ZIP is not compatible.</p><a href="https://duckduckgo.com/app">DuckDuckGo Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="cromite"><span class="browser-status">No mobile Filterium build</span><h4>Cromite for Android</h4><p>Cromite is a Chromium-based Android browser, but Filterium has not built or tested a mobile package for it.</p><a href="https://github.com/uazo/cromite">Cromite project ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="lemur"><span class="browser-status">No mobile Filterium build</span><h4>Lemur Browser</h4><p>Filterium does not publish an Android-compatible package for Lemur Browser.</p><a href="https://www.lemurbrowser.com/">Lemur Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="mises"><span class="browser-status">No mobile Filterium build</span><h4>Mises Browser</h4><p>Filterium does not publish or test an Android build for Mises Browser. Do not use the desktop ZIP on mobile.</p><a href="https://www.misesbrowser.com/">Mises Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="comet-android"><span class="browser-status">No mobile Filterium build</span><h4>Comet for Android</h4><p>Comet is available on Android, but Filterium has no mobile build and is not tested there.</p><a href="https://www.perplexity.ai/comet">Comet by Perplexity ↗</a></article>
+            <article class="browser-card browser-card-check" data-browser-card="android-other"><span class="browser-status">No mobile build · browser varies</span><h4>Another Android browser</h4><p>Even if your browser accepts extensions, Filterium has not published an Android-compatible build. Do not install the desktop ZIP unless a future release explicitly supports mobile.</p><a href="https://github.com/Joanmonito65/Filterium/releases">Filterium releases ↗</a></article>
+          </div>
+        </section>
+
+        <section class="browser-group" data-browser-group>
+          <div class="browser-group-heading"><h3>iPhone and iPad browsers</h3><p>No Filterium package is available for iOS or iPadOS.</p></div>
+          <div class="browser-grid">
+            <article class="browser-card browser-card-off" data-browser-card="ios-safari"><span class="browser-status">No iOS Filterium build</span><h4>Safari for iPhone or iPad</h4><p>Filterium does not publish a Safari app extension or iOS package.</p><a href="https://www.apple.com/safari/">Safari ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="orion-ios"><span class="browser-status">No iOS Filterium build</span><h4>Orion for iPhone or iPad</h4><p>Orion’s extension support does not provide a Filterium iOS package. The Chromium desktop ZIP is incompatible.</p><a href="https://browser.kagi.com/">Orion ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-chrome"><span class="browser-status">No iOS Filterium build</span><h4>Chrome for iPhone or iPad</h4><p>Filterium has no iOS edition. A Chromium desktop extension ZIP cannot be installed into Chrome for iOS.</p><a href="https://www.google.com/chrome/">Chrome ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-firefox"><span class="browser-status">No iOS Filterium build</span><h4>Firefox for iPhone or iPad</h4><p>Filterium has no iOS edition or Firefox package for this browser.</p><a href="https://www.mozilla.org/firefox/browsers/mobile/ios/">Firefox for iOS ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-brave"><span class="browser-status">No iOS Filterium build</span><h4>Brave for iPhone or iPad</h4><p>Filterium has no iOS package. Brave’s desktop Load unpacked instructions do not apply to iPhone or iPad.</p><a href="https://brave.com/download/">Brave downloads ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-edge"><span class="browser-status">No iOS Filterium build</span><h4>Edge for iPhone or iPad</h4><p>Filterium does not publish an iOS or Edge extension package.</p><a href="https://www.microsoft.com/edge/mobile">Edge mobile ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-duckduckgo"><span class="browser-status">No iOS Filterium build</span><h4>DuckDuckGo for iPhone or iPad</h4><p>Filterium has no iOS extension package for DuckDuckGo Browser.</p><a href="https://duckduckgo.com/app">DuckDuckGo Browser ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-vivaldi"><span class="browser-status">No iOS Filterium build</span><h4>Vivaldi for iPhone or iPad</h4><p>Filterium has no iOS edition. The desktop Chromium ZIP cannot be installed into Vivaldi for iOS.</p><a href="https://vivaldi.com/ios/">Vivaldi for iOS ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-opera"><span class="browser-status">No iOS Filterium build</span><h4>Opera for iPhone or iPad</h4><p>Filterium has no iOS or Opera extension package.</p><a href="https://www.opera.com/mobile/ios">Opera for iOS ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-comet"><span class="browser-status">No iOS Filterium build</span><h4>Comet for iPhone or iPad</h4><p>Comet is available on iOS, but Filterium has no iOS build or compatible extension package.</p><a href="https://www.perplexity.ai/comet">Comet by Perplexity ↗</a></article>
+            <article class="browser-card browser-card-off" data-browser-card="ios-other"><span class="browser-status">No iOS Filterium build</span><h4>Another iPhone or iPad browser</h4><p>Filterium has no iOS edition, regardless of the browser’s extension support.</p><a href="https://github.com/Joanmonito65/Filterium/releases">Filterium releases ↗</a></article>
+          </div>
+        </section>
       </div>
-      <p class="compatibility-source-note">Policy can change after a browser update. Filterium does not provide registry edits, flags, or other workarounds to restore retired browser support.</p>
+      <p class="browser-no-results" id="browser-no-results" hidden>No browser entries match that search. Try a browser family such as Chromium, Firefox, Android, or iPhone.</p>
+      <p class="compatibility-source-note">This directory covers 61 common browser and platform choices, plus catch-all entries for browsers not listed. Compatibility means that the current browser build can run this exact Chromium Manifest V2 package—not just that it supports some browser extensions. Filterium does not recommend using old browser builds or policy bypasses.</p>
     </section>
 
     <section class="section features-section" id="features" aria-labelledby="features-title">
@@ -184,7 +259,7 @@
       <ol class="install-steps" id="manual-install">
         <li><span class="step-number">01</span><div><h3>Check your browser first</h3><p>Use the compatibility guide above. If your browser has retired MV2, these steps will not restore support.</p></div></li>
         <li><span class="step-number">02</span><div><h3>Download and extract</h3><p>Save the ZIP, then extract it into a folder you will keep. Do not select the ZIP itself.</p></div></li>
-        <li><span class="step-number">03</span><div><h3>Open the extensions page</h3><p>Use <code>brave://extensions</code>, <code>chrome://extensions</code>, or <code>edge://extensions</code> where that browser still permits MV2. Turn on Developer mode.</p></div></li>
+        <li><span class="step-number">03</span><div><h3>Open the extensions page</h3><p>Use your browser’s extensions page, such as <code>brave://extensions</code>, <code>helium://extensions</code>, <code>chrome://extensions</code>, <code>opera://extensions</code>, or <code>vivaldi://extensions</code>. Turn on Developer mode if the browser provides it.</p></div></li>
         <li><span class="step-number">04</span><div><h3>Load the unpacked folder</h3><p>Choose <strong>Load unpacked</strong> and select the extracted folder that directly contains <code>manifest.json</code>.</p></div></li>
         <li><span class="step-number">05</span><div><h3>Update when you choose</h3><p>Download a newer ZIP, extract its files over the same folder, and click <strong>Reload</strong> on the extensions page. Browser extension storage stays in the browser profile.</p></div></li>
       </ol>

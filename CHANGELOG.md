@@ -2,7 +2,9 @@
 
 ## Website — Browser compatibility guide and Filterium handbook
 
-- Reworked the download site around an interactive browser compatibility guide, with current Chrome, Edge, Brave, other Chromium, Firefox, Safari, and mobile guidance.
+- Reworked the download site around a searchable, selectable directory covering 61 common desktop and mobile browser/platform entries, including Brave, Helium, Chrome, Edge, Opera, Opera GX, Vivaldi, Comet, Chromium forks, Firefox derivatives, and mobile browsers, plus catch-all entries for browsers not listed.
+- Clarified that Brave supports local unpacked extension loading through Developer mode and `brave://extensions`; distinguished that path from Brave's hosted MV2 catalog and kept the MV2 caveat tied to the installed Brave build.
+- Added the Helium extensions-page path and recorded an actual Helium check on this computer: Filterium 1.3.2x1.78.2 loaded, the popup reported live request counts, and the inline logger displayed request/rule rows after reloading Wikipedia. This confirms those UI paths in the tested Helium build; the page did not produce blocked requests.
 - Expanded the manual install walkthrough and linked the existing latest-release ZIP without changing the extension version.
 - Added a searchable, category-filtered Filterium handbook for Filterium-specific appearance, customization, list explorer, profiles, logger, statistics, backups, shortcuts, and privacy features. Upstream uBlock Origin functionality links to the original wiki.
 - Verified the latest release tag and both published Chromium ZIP asset names against GitHub Releases.

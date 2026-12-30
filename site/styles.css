@@ -193,21 +193,36 @@ code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; back
 .browser-picker { display: grid; flex: 0 0 min(300px, 32%); gap: 8px; color: var(--muted); font-size: .75rem; font-weight: 680; }
 .browser-picker select, .guide-search input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; outline: 0; background: var(--surface); color: var(--ink); font: inherit; }
 .browser-picker select:focus-visible, .guide-search input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.browser-search { display: grid; width: min(450px, 100%); gap: 7px; margin: 24px 0 6px; color: var(--muted); font-size: .72rem; font-weight: 680; }
+.browser-search input { width: 100%; min-height: 43px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; outline: 0; background: var(--surface); color: var(--ink); font: inherit; font-weight: 500; }
+.browser-search input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.browser-directory-count { margin: 0 0 19px; color: var(--faint); font-size: .68rem; }
 .browser-guidance { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 14px; min-height: 94px; margin-bottom: 15px; padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--teal) 28%, var(--line)); border-radius: 15px; background: color-mix(in srgb, var(--teal) 5%, var(--surface)); }
 .guidance-icon { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid color-mix(in srgb, var(--teal) 56%, transparent); border-radius: 50%; color: var(--teal); font-family: Georgia, serif; font-size: .9rem; font-style: italic; font-weight: 700; }
 .browser-guidance h3 { margin: 0 0 4px; font-size: .92rem; font-weight: 690; }
 .browser-guidance p { max-width: 850px; margin: 0; color: var(--muted); font-size: .8rem; }
 .browser-guidance a { display: inline-block; margin-top: 7px; font-size: .77rem; font-weight: 650; }
+.browser-group + .browser-group { margin-top: 38px; }
+.browser-group-heading { display: flex; align-items: baseline; gap: 15px; margin: 0 0 14px; }
+.browser-group-heading h3 { flex: 0 0 auto; margin: 0; font-size: 1.05rem; letter-spacing: -.025em; }
+.browser-group-heading p { margin: 0; color: var(--faint); font-size: .73rem; }
 .browser-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.browser-card { min-height: 218px; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: border-color .18s ease, transform .18s ease; }
+.browser-card { display: flex; min-height: 230px; flex-direction: column; align-items: flex-start; padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); transition: border-color .18s ease, transform .18s ease; }
 .browser-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--teal) 40%, var(--line)); }
 .browser-card.is-selected { border-color: var(--teal); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 32%, transparent); }
-.browser-status { display: inline-flex; max-width: 100%; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--warning) 13%, transparent); color: var(--warning); font-size: .63rem; font-weight: 710; letter-spacing: .045em; }
+.browser-card[hidden], .browser-group[hidden] { display: none; }
+.browser-status { display: inline-flex; align-items: center; max-width: 100%; gap: 7px; padding: 4px 8px 4px 4px; border-radius: 999px; background: color-mix(in srgb, var(--warning) 13%, transparent); color: var(--warning); font-size: .63rem; font-weight: 710; letter-spacing: .045em; }
+.browser-status::before { display: inline-grid; width: 19px; height: 19px; flex: 0 0 19px; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--warning) 19%, var(--surface)); color: var(--ink); content: attr(data-browser-mark); font-size: .55rem; font-weight: 780; letter-spacing: -.025em; }
 .browser-card-check .browser-status { background: color-mix(in srgb, var(--teal) 12%, transparent); color: var(--teal); }
-.browser-card h3 { margin: 12px 0 6px; font-size: .96rem; font-weight: 690; letter-spacing: -.02em; }
-.browser-card p { margin: 0 0 12px; color: var(--muted); font-size: .76rem; line-height: 1.58; }
-.browser-card a { font-size: .73rem; font-weight: 650; text-decoration: none; }
+.browser-card-check .browser-status::before { background: color-mix(in srgb, var(--teal) 25%, var(--surface)); }
+.browser-card-off .browser-status { background: color-mix(in srgb, var(--muted) 10%, transparent); color: var(--faint); }
+.browser-card-off .browser-status::before { background: color-mix(in srgb, var(--muted) 18%, var(--surface)); }
+.browser-card h4 { margin: 12px 0 6px; font-size: .96rem; font-weight: 690; letter-spacing: -.02em; }
+.browser-card p { flex: 1; margin: 0 0 12px; color: var(--muted); font-size: .76rem; line-height: 1.58; }
+.browser-card a { margin-top: auto; font-size: .73rem; font-weight: 650; text-decoration: none; }
 .compatibility-source-note { margin: 13px 1px 0; color: var(--faint); font-size: .72rem; }
+.browser-no-results { margin: 15px 0 0; padding: 20px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); text-align: center; }
+.browser-no-results[hidden] { display: none; }
 
 /* Install details and handbook entry */
 .install-download-card { display: grid; justify-items: start; gap: 8px; margin-top: 28px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--page) 42%, var(--surface)); }
@@ -272,6 +287,7 @@ code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; back
   .compatibility-heading { align-items: start; flex-direction: column; gap: 22px; }
   .browser-picker { flex: none; width: min(440px, 100%); }
   .browser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .browser-group-heading { align-items: start; flex-direction: column; gap: 4px; }
   .handbook-callout { grid-template-columns: auto minmax(0, 1fr); margin-right: 20px; margin-left: 20px; }
   .handbook-callout .button { grid-column: 2; justify-self: start; }
 }
@@ -279,6 +295,7 @@ code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; back
   .compatibility-section { margin: 0 auto 88px; }
   .browser-grid { grid-template-columns: 1fr; }
   .browser-card { min-height: 0; }
+  .browser-search { margin-top: 18px; }
   .handbook-callout { grid-template-columns: auto 1fr; gap: 13px; margin: 82px 14px 0; padding: 20px; }
   .handbook-mark { width: 43px; height: 43px; border-radius: 13px; font-size: 1.35rem; }
   .handbook-copy h2 { font-size: 1.25rem; }
