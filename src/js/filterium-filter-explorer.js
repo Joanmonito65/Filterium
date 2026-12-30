@@ -5,6 +5,7 @@
 
 *******************************************************************************/
 
+import filterListOverlap from './filterium-list-overlap.js';
 import { i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
 
@@ -38,6 +39,7 @@ const categoryMatches = {
 
 let listDetails = {};
 let cacheDetails = {};
+let userFiltersPath = 'user-filters';
 let selectedListKey = '';
 let activeCategory = 'all';
 
@@ -98,6 +100,29 @@ function appendDetail(list, label, value, options = {}) {
     }
     list.append(dt, dd);
     return dd;
+}
+
+function populateOverlapCandidates() {
+    const select = qs('#filteriumOverlapCandidate');
+    if ( select === null ) { return; }
+    const previous = select.value;
+    const empty = document.createElement('option');
+    empty.value = '';
+    empty.textContent = text('filteriumOverlapAllEnabled', 'Enabled lists only');
+    select.replaceChildren(empty);
+
+    const candidates = filterListOverlap.filterListOverlapCandidates(
+        listDetails,
+        userFiltersPath
+    );
+
+    for ( const list of candidates ) {
+        const option = document.createElement('option');
+        option.value = list.key;
+        option.textContent = list.title;
+        select.append(option);
+    }
+    select.value = candidates.some(list => list.key === previous) ? previous : '';
 }
 
 function externalURL(value) {
@@ -261,11 +286,50 @@ function renderOverlapReport(report) {
     const skippedCount = report.skipped.length;
     const summary = document.createElement('p');
     summary.className = 'filterium-overlap-summary';
+    const enabledCachedCount = report.analyzed.filter(item =>
+        item.selected && item.fetchedForPreview === false
+    ).length;
+    const fetchedPreviewCount = report.analyzed.filter(item => item.fetchedForPreview).length;
     summary.textContent = text(
         'filteriumOverlapSummary',
-        `Compared ${analyzedCount} enabled cached list(s), with ${report.parserAcceptedLines.toLocaleString()} parsed rule line(s).`
+        `Compared ${analyzedCount} list(s): ${enabledCachedCount} enabled cached and ${fetchedPreviewCount} fetched once for preview; ${report.parserAcceptedLines.toLocaleString()} parser-accepted lines.`
     ).replace('{{count}}', analyzedCount.toLocaleString());
     result.append(summary);
+
+    if ( report.candidate ) {
+        const preview = document.createElement('section');
+        preview.className = 'filterium-overlap-candidate-report';
+        const title = document.createElement('h4');
+        title.textContent = report.candidate.title;
+        preview.append(title);
+        const sourceStatus = report.candidate.fetchedForPreview
+            ? text('filteriumOverlapFetchedOnce', 'Fetched once for this preview; not saved or selected.')
+            : report.candidate.selected
+                ? text('filteriumOverlapReadSelected', 'Read the selected list from the existing cache; selection unchanged.')
+                : text('filteriumOverlapReadCache', 'Read the existing cache; this list remains unselected.');
+        const status = document.createElement('p');
+        status.textContent = sourceStatus;
+        preview.append(status);
+        const additions = document.createElement('p');
+        additions.textContent = text(
+            'filteriumOverlapCandidateAdds',
+            `${report.candidate.addedExactRuleLines.toLocaleString()} accepted rule line(s) do not exactly match any enabled comparison list. This is not a measure of unique website coverage.`
+        ).replace('{{count}}', report.candidate.addedExactRuleLines.toLocaleString());
+        preview.append(additions);
+        const sharedHosts = document.createElement('p');
+        sharedHosts.textContent = text(
+            'filteriumOverlapCandidateHostnames',
+            `${report.candidate.sharedHostnamePatterns.toLocaleString()} exact host-anchored network pattern(s) also appear in enabled comparison lists. Different rule conditions can still behave differently.`
+        ).replace('{{count}}', report.candidate.sharedHostnamePatterns.toLocaleString());
+        preview.append(sharedHosts);
+        const exactMatches = document.createElement('p');
+        exactMatches.textContent = text(
+            'filteriumOverlapCandidateExact',
+            `${report.candidate.exactSharedRuleLines.toLocaleString()} accepted rule line(s) exactly match enabled comparison lists.`
+        ).replace('{{count}}', report.candidate.exactSharedRuleLines.toLocaleString());
+        preview.append(exactMatches);
+        result.append(preview);
+    }
 
     const analyzed = document.createElement('details');
     analyzed.className = 'filterium-overlap-analyzed';
@@ -279,7 +343,12 @@ function renderOverlapReport(report) {
     for ( const item of report.analyzed ) {
         const listItem = document.createElement('li');
         listItem.textContent = `${item.title}: ${item.ruleCount.toLocaleString()} ` +
-            text('filteriumOverlapUniqueParsedLines', 'unique accepted rule lines');
+            text('filteriumOverlapUniqueParsedLines', 'unique accepted rule lines') +
+            `; ${item.hostnamePatternCount.toLocaleString()} ` +
+            text('filteriumOverlapHostnames', 'exact host-anchored network patterns') +
+            (item.selected
+                ? ` · ${text('filteriumListEnabled', 'Selected')}`
+                : ` · ${text('filteriumListDisabled', 'Not selected')}`);
         analyzedItems.append(listItem);
     }
     analyzed.append(analyzedItems);
@@ -299,25 +368,28 @@ function renderOverlapReport(report) {
         const note = document.createElement('p');
         note.className = 'filterium-overlap-summary';
         note.textContent = analyzedCount < 2
-            ? text('filteriumOverlapNeedTwo', 'Fewer than two enabled lists were cached, so no comparison was possible.')
-            : text('filteriumOverlapNoMatches', 'No identical trimmed, parser-accepted rule lines were found in the compared cached lists.');
+            ? text('filteriumOverlapNeedTwo', 'Fewer than two lists were available for comparison.')
+            : text('filteriumOverlapNoMatches', 'No identical rules, exact host-anchored pattern matches, or exact block/exception counterpart rules were found.');
         result.append(note);
     } else {
         const list = document.createElement('ol');
         list.className = 'filterium-overlap-list';
         for ( const pair of report.pairs.slice(0, 20) ) {
             const item = document.createElement('li');
-            item.textContent = `${pair.first.title} ↔ ${pair.second.title}: ` +
-                `${pair.exactRuleMatches.toLocaleString()} ` +
-                text('filteriumOverlapExactLineLabel', 'identical parsed rule lines') +
-                `; ${((pair.exactRuleMatches / Math.max(1, pair.first.ruleCount)) * 100).toFixed(1)}% ` +
-                text('filteriumOverlapOfFirst', 'of first') +
-                `; ${((pair.exactRuleMatches / Math.max(1, pair.second.ruleCount)) * 100).toFixed(1)}% ` +
-                text('filteriumOverlapOfSecond', 'of second') +
-                `; ${pair.firstOnlyRuleLines.toLocaleString()} ` +
-                text('filteriumOverlapOnlyInFirst', 'only in first') +
-                `; ${pair.secondOnlyRuleLines.toLocaleString()} ` +
-                text('filteriumOverlapOnlyInSecond', 'only in second');
+            const details = [];
+            if ( pair.exactRuleMatches !== 0 ) {
+                details.push(`${pair.exactRuleMatches.toLocaleString()} ` +
+                    text('filteriumOverlapExactLineLabel', 'identical parsed rule lines'));
+            }
+            if ( pair.sharedHostnamePatterns !== 0 ) {
+                details.push(`${pair.sharedHostnamePatterns.toLocaleString()} ` +
+                    text('filteriumOverlapHostMatches', 'shared exact host-anchored patterns (coverage estimate)'));
+            }
+            if ( pair.exactOpposingNetworkRules !== 0 ) {
+                details.push(`${pair.exactOpposingNetworkRules.toLocaleString()} ` +
+                    text('filteriumOverlapPotentialConflicts', 'exact block/exception counterpart rule(s)'));
+            }
+            item.textContent = `${pair.first.title} ↔ ${pair.second.title}: ${details.join('; ')}`;
             list.append(item);
         }
         result.append(list);
@@ -359,7 +431,9 @@ async function loadExplorerData() {
     }
     listDetails = response.available;
     cacheDetails = response.cache || {};
+    userFiltersPath = response.userFiltersPath || 'user-filters';
     renderCategoryCounts(listDetails);
+    populateOverlapCandidates();
     applyCategory(activeCategory);
 }
 
@@ -439,6 +513,7 @@ qs('#filteriumAnalyzeOverlap').addEventListener('click', async ev => {
     try {
         const report = await vAPI.messaging.send('dashboard', {
             what: 'getFilterListExactOverlaps',
+            listKey: qs('#filteriumOverlapCandidate').value,
         });
         renderOverlapReport(report);
     } catch {

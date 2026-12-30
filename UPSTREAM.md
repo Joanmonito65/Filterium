@@ -16,7 +16,7 @@
 
 ## Current Filterium release
 
-- Filterium version: `1.2.2x1.78.2` (download site and GitHub release ZIP link patch release).
+- Filterium version: `1.2.3x1.78.2` (Phase 4 filter-list comparison update).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
@@ -38,10 +38,10 @@ All upstream filtering, settings, dashboard, logger, and browser integration fil
 - Added original Filterium shield-and-F branding, generated toolbar and page icons, localized extension names, visible upstream fork attribution, and Filterium build documentation. Package, Chromium manifest author/homepage, build outputs, and release metadata use Filterium identity while retaining upstream credit.
 - Added Filterium appearance preferences for popup density and optional motion, using the existing uBO theme and accent configuration without changing filtering behavior.
 - Added an English fallback for Filterium interface strings in locale packs that do not yet include Filterium translations.
-- Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded exact-line overlap analysis over locally cached enabled lists; it does not change upstream list content or infer semantic conflicts.
+- Added a Filterium filter-list explorer around uBlock Origin's existing list subscription and apply workflow. It provides categories, metadata details, staged default restoration, and bounded parser-based comparisons. Enabled cached lists are compared locally; users can focus the report on any one registered list. An uncached focus list is fetched once without caching when needed. Results distinguish exact rule lines, shared exact host-anchored patterns as estimates, and exact block/exception counterparts as possible conflicts. This does not establish semantic equivalence or actual breakage and does not change list content or selection.
 - Added a local custom CSS workbench for the popup and documented extension UI surfaces. Its validation blocks external resource loading, and the setting remains separate from filtering rules and protection behavior.
 - Added the classic-popup launch warning and a persistent return control to the modern popup, with the same existing filtering engine and settings.
-- Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based exact-line overlap reporting using only enabled cached subscriptions. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
+- Added `filterium-ai-interface` as a disabled optional source entry for Stevo's AI Blocklist, with its MIT license and a warning about trusted-filter rules. Added bounded parser-based list comparison, including one-list previews and explicit limits against semantic or conflict claims. See `FILTERIUM_FILTER_LISTS.md` for provenance and a source snapshot measured with the Chromium parser configuration and default untrusted-list policy.
 - Extended the existing logger UI with local quick filters, sort/group controls, selected-request copy, display preferences, and all request columns while retaining the upstream request pipeline, detail lookup, and virtualized rendering.
 - Added Filterium protection profiles on top of uBO's existing list selection and global no-scripting switch. Presets and local custom snapshots show exact list and script-setting changes before applying; they leave site exceptions, advanced rules, appearance, and the global Filterium pause unchanged.
 - Added shared presentation-only UI preferences for scale, corner shape, surface treatment, and contrast. These preferences are applied across Filterium-owned pages and the modern popup without changing the upstream engine or user protection settings.

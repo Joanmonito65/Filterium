@@ -50,8 +50,12 @@
         </section>
         <section class="filterium-overlap-panel" aria-labelledby="filteriumOverlapTitle">
             <h3 id="filteriumOverlapTitle" data-i18n="filteriumOverlapTitle" data-i18n-fallback="Exact rule overlap">_</h3>
-            <p data-i18n="filteriumOverlapScope" data-i18n-fallback="Parses enabled subscription lists already cached in the browser, then counts identical trimmed rule lines. Unique line counts are pairwise only. It does not infer semantic overlap or conflicts, and it does not download list data.">_</p>
-            <button id="filteriumAnalyzeOverlap" type="button" data-i18n="filteriumAnalyzeOverlap" data-i18n-fallback="Analyze cached lists">_</button>
+            <p data-i18n="filteriumOverlapScope" data-i18n-fallback="Compare enabled cached lists, or choose any registered list for a focused comparison against the other enabled lists. An uncached source is fetched once after Analyze without changing its selection or saving it. Results separate exact rules, shared host-anchored patterns as an estimate, and exact block/exception pairs as possible conflicts. None proves equivalent behavior or actual breakage.">_</p>
+            <label class="filterium-overlap-candidate-label" for="filteriumOverlapCandidate" data-i18n="filteriumOverlapCandidateLabel" data-i18n-fallback="Focus comparison on one list">_</label>
+            <select id="filteriumOverlapCandidate">
+                <option value="" data-i18n="filteriumOverlapAllEnabled" data-i18n-fallback="Enabled lists only">_</option>
+            </select>
+            <button id="filteriumAnalyzeOverlap" type="button" data-i18n="filteriumAnalyzeOverlap" data-i18n-fallback="Compare lists">_</button>
             <div id="filteriumOverlapResults" role="status" aria-live="polite"></div>
         </section>
     </div>

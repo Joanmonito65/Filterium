@@ -43,6 +43,7 @@ import { MAX_TOKEN_LENGTH } from './static-net-filtering.js';
 
 import cacheStorage from './cachestorage.js';
 import cosmeticFilteringEngine from './cosmetic-filtering.js';
+import filterListOverlap from './filterium-list-overlap.js';
 import { filteringBehaviorChanged } from './broadcast.js';
 import { getTrustedTokens } from './trusted-tokens.js';
 import htmlFilteringEngine from './html-filtering.js';
@@ -1267,13 +1268,27 @@ async function getDefaultFilterLists() {
     return Array.from(new Set(keys));
 }
 
-async function getFilterListExactOverlaps() {
+async function getFilterListExactOverlaps(candidateKey = '') {
     await µb.isReadyPromise;
-    const listKeys = µb.selectedFilterLists.filter(key => {
+    const selectedKeys = µb.selectedFilterLists.filter(key => {
         if ( key === µb.userFiltersPath ) { return false; }
         const details = µb.availableFilterLists[key];
         return details instanceof Object && details.content === 'filters';
     });
+    if (
+        candidateKey !== '' && (
+            typeof candidateKey !== 'string' ||
+            candidateKey.length > 2048 ||
+            candidateKey === µb.userFiltersPath ||
+            µb.availableFilterLists[candidateKey]?.content !== 'filters'
+        )
+    ) {
+        return { analyzed: [], parserAcceptedLines: 0, parserRejectedLines: 0, skipped: [], pairs: [] };
+    }
+    const selectedSet = new Set(selectedKeys);
+    const listKeys = candidateKey === ''
+        ? selectedKeys
+        : [ candidateKey, ...selectedKeys.filter(key => key !== candidateKey) ];
     const maxLists = 32;
     const maxCandidateLists = 64;
     const maxRules = 300000;
@@ -1290,10 +1305,31 @@ async function getFilterListExactOverlaps() {
         }
         const cacheKey = `cache/${key}`;
         const bin = await cacheStorage.get(cacheKey);
-        const content = bin && bin[cacheKey];
+        let content = bin && bin[cacheKey];
+        let fetchedForPreview = false;
+        let sourceURL = '';
         if ( typeof content !== 'string' || content === '' ) {
-            skipped.push({ key, reason: 'not cached' });
-            continue;
+            if ( key !== candidateKey ) {
+                skipped.push({ key, reason: 'not cached' });
+                continue;
+            }
+            try {
+                const details = await io.get(key, {
+                    dontCache: true,
+                    favorLocal: true,
+                    needSourceURL: true,
+                    silent: true,
+                });
+                content = details.content;
+                sourceURL = details.sourceURL || '';
+                fetchedForPreview = typeof content === 'string' && content !== '';
+            } catch {
+                content = '';
+            }
+            if ( typeof content !== 'string' || content === '' ) {
+                skipped.push({ key, reason: 'preview download failed' });
+                continue;
+            }
         }
         if ( content.length > maxContentLength ) {
             skipped.push({ key, reason: 'content size limit' });
@@ -1308,6 +1344,9 @@ async function getFilterListExactOverlaps() {
             trustedTokens: getTrustedTokens(),
         });
         const rules = new Set();
+        const hostnamePatterns = new Set();
+        const blockingNetworkRules = new Set();
+        const exceptionNetworkRules = new Set();
         let scannedLines = 0;
         let acceptedLines = 0;
         let rejectedLines = 0;
@@ -1338,6 +1377,15 @@ async function getFilterListExactOverlaps() {
             }
             acceptedLines++;
             rules.add(line);
+            const overlapRule = filterListOverlap.inspectOverlapRule(parser, line);
+            if ( overlapRule.hostnamePattern !== '' ) {
+                hostnamePatterns.add(overlapRule.hostnamePattern);
+            }
+            if ( overlapRule.networkDecision === 'block' ) {
+                blockingNetworkRules.add(overlapRule.networkRuleCore);
+            } else if ( overlapRule.networkDecision === 'exception' ) {
+                exceptionNetworkRules.add(overlapRule.networkRuleCore);
+            }
         }
         parser.finish();
         if ( totalScannedLines + scannedLines > maxRules ) {
@@ -1351,44 +1399,36 @@ async function getFilterListExactOverlaps() {
         analyzed.push({
             key,
             title: µb.availableFilterLists[key].title || key,
+            selected: selectedSet.has(key),
+            fetchedForPreview,
+            sourceURL,
             rules,
             ruleCount: rules.size,
+            hostnamePatterns,
+            blockingNetworkRules,
+            exceptionNetworkRules,
         });
     }
     for ( const key of listKeys.slice(maxCandidateLists) ) {
         skipped.push({ key, reason: 'candidate list limit' });
     }
 
-    const pairs = [];
-    for ( let i = 0; i < analyzed.length; i++ ) {
-        const left = analyzed[i];
-        for ( let j = i + 1; j < analyzed.length; j++ ) {
-            const right = analyzed[j];
-            const [ smaller, larger ] = left.rules.size <= right.rules.size
-                ? [ left.rules, right.rules ]
-                : [ right.rules, left.rules ];
-            let exactRuleMatches = 0;
-            for ( const rule of smaller ) {
-                if ( larger.has(rule) ) { exactRuleMatches++; }
-            }
-            if ( exactRuleMatches === 0 ) { continue; }
-            pairs.push({
-                first: { key: left.key, title: left.title, ruleCount: left.ruleCount },
-                second: { key: right.key, title: right.title, ruleCount: right.ruleCount },
-                exactRuleMatches,
-                firstOnlyRuleLines: left.rules.size - exactRuleMatches,
-                secondOnlyRuleLines: right.rules.size - exactRuleMatches,
-            });
-        }
-    }
+    const comparison = filterListOverlap.compareFilterListAnalyses(analyzed, candidateKey);
     for ( const list of analyzed ) { list.rules.clear(); }
-    pairs.sort((a, b) => b.exactRuleMatches - a.exactRuleMatches);
     return {
-        analyzed: analyzed.map(({ key, title, ruleCount }) => ({ key, title, ruleCount })),
+        analyzed: analyzed.map(({ key, title, selected, fetchedForPreview, ruleCount, hostnamePatterns }) => ({
+            key,
+            title,
+            selected,
+            fetchedForPreview,
+            ruleCount,
+            hostnamePatternCount: hostnamePatterns.size,
+        })),
         parserAcceptedLines,
         parserRejectedLines,
         skipped,
-        pairs,
+        pairs: comparison.pairs,
+        candidate: comparison.candidate,
     };
 }
 
@@ -1656,7 +1696,7 @@ async function onMessage(request) {
         return getDefaultFilterLists();
 
     case 'getFilterListExactOverlaps':
-        return getFilterListExactOverlaps();
+        return getFilterListExactOverlaps(request.listKey || '');
 
     case 'getFilterListStorageSize':
         return getFilterListStorageSize(request.listKey);

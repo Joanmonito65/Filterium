@@ -126,6 +126,44 @@
 #filteriumAnalyzeOverlap {
     margin-top: 0.7em;
 }
+.filterium-overlap-candidate-label {
+    display: block;
+    margin-top: 0.7em;
+    color: var(--ink-2);
+    font-size: var(--font-size-smaller);
+}
+#filteriumOverlapCandidate {
+    display: block;
+    max-width: 100%;
+    min-height: 2.2em;
+    margin-top: 0.3em;
+    padding: 0.3em 2em 0.3em 0.6em;
+    border: 1px solid var(--surface-2);
+    border-radius: 6px;
+    background: var(--surface-0);
+    color: var(--ink-1);
+    font: inherit;
+}
+#filteriumOverlapCandidate:focus-visible {
+    outline: 2px solid rgb(var(--primary-50));
+    outline-offset: 2px;
+}
+.filterium-overlap-candidate-report {
+    margin-top: 0.7em;
+    padding: 0.65em 0.75em;
+    border: 1px solid var(--surface-2);
+    border-radius: 7px;
+    background: var(--surface-1);
+}
+.filterium-overlap-candidate-report h4 {
+    margin: 0;
+    font-size: 1em;
+}
+.filterium-overlap-candidate-report p {
+    margin: 0.35em 0 0;
+    color: var(--ink-2);
+    font-size: var(--font-size-smaller);
+}
 #filteriumOverlapResults {
     max-height: 12em;
     overflow: auto;

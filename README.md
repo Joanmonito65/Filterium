@@ -43,7 +43,7 @@ Filterium uses its own name, mark, extension icons, and page branding. The About
 
 ## Current Chromium build
 
-The current Filterium version is `1.2.2x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
+The current Filterium version is `1.2.3x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
 
 Download the current Chromium ZIP from the [Filterium download site](https://joanmonito65.github.io/Filterium/) or [GitHub Releases](https://github.com/Joanmonito65/Filterium/releases/latest). Filterium currently supports only desktop Chromium browsers that still permit unpacked Manifest V2 extensions. Current Google Chrome releases have disabled Manifest V2, and policies in other Chromium browsers vary; check your browser before installing.
 
@@ -63,7 +63,7 @@ The modern popup uses uBlock Origin's existing system, light, dark, and custom a
 
 ## Filter list explorer
 
-The filter list dashboard keeps uBlock Origin's subscription controls, custom list URL support, updates, and Apply workflow. Filterium adds category navigation, source and cache details, a staged restore-to-defaults action, and an on-demand exact-line comparison for enabled lists already cached locally. Filterium also catalogs Stevo's AI Blocklist as an optional disabled list. Its description, MIT license, source, and trusted-filter caveat are shown in list details. The overlap comparison uses uBO's parser and only counts identical trimmed parsed rule lines; it does not determine semantic coverage or conflicts, and it does not download list data. See [FILTERIUM_FILTER_LISTS.md](FILTERIUM_FILTER_LISTS.md) for the source record and comparison limits. No additional third-party lists are enabled automatically.
+The filter list dashboard keeps uBlock Origin's subscription controls, custom list URL support, updates, and Apply workflow. Filterium adds category navigation, source and cache details, a staged restore-to-defaults action, and an on-demand comparison of enabled cached lists. You can focus the report on any one registered list, enabled or disabled; if it is not cached, Analyze fetches it once without saving it or changing its selection. The uBO parser comparison reports exact rule-line matches, shared exact host-anchored network patterns as a coverage estimate, and exact block/exception counterparts as possible conflicts. It does not claim semantic equivalence, comprehensive domain coverage, or actual breakage. Filterium also catalogs Stevo's AI Blocklist as an optional disabled list. Its description, MIT license, source, and trusted-filter caveat are shown in list details. See [FILTERIUM_FILTER_LISTS.md](FILTERIUM_FILTER_LISTS.md) for the source record and comparison limits. No additional third-party lists are enabled automatically.
 
 ## Website compatibility assistant
 

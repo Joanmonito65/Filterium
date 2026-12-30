@@ -1,5 +1,13 @@
 # Filterium changes
 
+## Filterium 1.2.3x1.78.2 — Filter-list comparison preview — 2026-12-30
+
+- Added an explicit comparison preview for one additional registered list, including disabled optional lists. An uncached source is fetched once only after the user runs Analyze and is not written to the subscription cache or enabled.
+- Kept exact parsed rule matches distinct from exact host-anchored pattern estimates and exact block/exception counterparts. The UI explains that these counts do not prove equal behavior or real compatibility problems.
+- Added focused parser/comparison tests. `npm test`: 23 passed; targeted ESLint passed for the changed JavaScript and test files.
+- Rebuilt the Chromium Manifest V2 package. Verified Manifest V2, `version_name` `1.2.3x1.78.2`, numeric update key `1.78.2.16`, and the versioned ZIP's 707 entries.
+- In Brave, the picker exposed the registered filters. A live comparison analyzed 9 enabled cached lists and Stevo's AI Blocklist fetched once for preview (185,399 parser-accepted lines total). The preview reported 2,302 rule lines not exactly matched by the enabled baseline and showed the list as not saved or selected; Apply remained disabled. The report made no semantic equivalence or breakage claim.
+
 ## Filterium 1.2.2x1.78.2 — Desktop Chromium download site — 2026-12-29
 
 - Added a responsive Filterium download site with the canonical project mark, theme switch, download link, install steps, compatibility details, feature overview, and upstream credit.
