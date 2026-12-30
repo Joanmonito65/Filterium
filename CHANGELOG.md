@@ -1,5 +1,12 @@
 # Filterium changes
 
+## Filterium 1.3.2x1.78.2 — Keep expanded popup descriptions visible — 2026-12-30
+
+- Corrected the 1.3.1 constrained-height popup fit so the expanded popup keeps its shortcut descriptions visible while still fitting the compact controls and footer in the tested Brave popup viewport.
+- Added a regression assertion that prevents the expanded shortcut descriptions from being hidden by the short-viewport rule.
+- Tested the built `1.3.2x1.78.2` extension in Brave on FiveFilters at compact, medium, and expanded sizes. All three views fit without a scrollbar; expanded descriptions and site controls remain visible. The page reported ad blocking enabled, with 1 blocked and 15 allowed requests in the live popup.
+- `npm test` passed all 27 tests, targeted ESLint and `git diff --check` passed, and the Chromium MV2 package built with manifest version `1.78.2.19`. This is a popup layout patch and does not change filtering behavior.
+
 ## Filterium 1.3.1x1.78.2 — Popup fit and release metadata QA — 2026-12-30
 
 - Fixed stale release-version references in the project status, upstream record, README, and download page.

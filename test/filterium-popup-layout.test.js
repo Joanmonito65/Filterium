@@ -24,7 +24,8 @@ test('large popup uses a compact short-viewport layout without removing button l
     const css = await readFile(new URL('../src/css/filterium-popup.css', import.meta.url), 'utf8');
     const markup = await readFile(new URL('../src/popup-filterium.html', import.meta.url), 'utf8');
     assert.match(css, /@media \(max-height: 640px\)/);
-    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.tool-description \{ display: none; \}/);
+    assert.doesNotMatch(css, /:root\[data-filterium-popup-level="large"\]\s+\.tool-description\s*\{\s*display:\s*none;/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.popup-tools \.action-grid \{ margin-top: 4px; \}/);
     assert.match(css, /:root\[data-filterium-popup-level="large"\] \.site-switch-grid \{ gap: 3px; margin-top: 4px; \}/);
     assert.match(markup, /id="dashboard-link"[^>]*data-i18n-title-fallback="Open the dashboard"/);
     assert.match(markup, /id="logger-link"[^>]*aria-label="Logger"/);

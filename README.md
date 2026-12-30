@@ -43,7 +43,7 @@ Filterium uses its own name, mark, extension icons, and page branding. The About
 
 ## Current Chromium build
 
-The current Filterium version is `1.3.1x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
+The current Filterium version is `1.3.2x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
 
 Download the current Chromium ZIP from the [Filterium download site](https://joanmonito65.github.io/Filterium/) or [GitHub Releases](https://github.com/Joanmonito65/Filterium/releases/latest). Filterium currently supports only desktop Chromium browsers that still permit unpacked Manifest V2 extensions. Current Google Chrome releases have disabled Manifest V2, and policies in other Chromium browsers vary; check your browser before installing.
 
