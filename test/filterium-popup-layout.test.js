@@ -19,3 +19,14 @@ test('expanded popup stays vertical and supports an adjacent inline logger', asy
     assert.match(css, /\.brand-version\s*\{/);
     assert.match(css, /:root\[data-filterium-popup-level="large"\] \.site-detail/);
 });
+
+test('large popup uses a compact short-viewport layout without removing button labels', async () => {
+    const css = await readFile(new URL('../src/css/filterium-popup.css', import.meta.url), 'utf8');
+    const markup = await readFile(new URL('../src/popup-filterium.html', import.meta.url), 'utf8');
+    assert.match(css, /@media \(max-height: 640px\)/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.tool-description \{ display: none; \}/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.site-switch-grid \{ gap: 3px; margin-top: 4px; \}/);
+    assert.match(markup, /id="dashboard-link"[^>]*data-i18n-title-fallback="Open the dashboard"/);
+    assert.match(markup, /id="logger-link"[^>]*aria-label="Logger"/);
+    assert.match(markup, /id="site-switches"[^>]*data-popup-level="large"/);
+});

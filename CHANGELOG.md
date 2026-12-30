@@ -1,5 +1,16 @@
 # Filterium changes
 
+## Filterium 1.3.1x1.78.2 — Popup fit and release metadata QA — 2026-12-30
+
+- Fixed stale release-version references in the project status, upstream record, README, and download page.
+- Fixed the expanded popup's short-viewport layout in Brave. The compact, medium, and expanded sizes now show their footer and controls without a vertical scrollbar at the tested popup viewport. Expanded-button names remain visible while secondary descriptions collapse at the constrained height.
+- Added a regression test that checks the package, lockfile, upstream base, README, upstream record, project status, download page, and latest changelog heading agree on the current Filterium version.
+- Verified the installed Chromium MV2 build in Brave on FiveFilters' public ad-block check. Its page reported “Ad blocking enabled!”; Filterium showed protection on, 1 blocked and 15 allowed requests on the page (6% using blocked ÷ total), and the logger recorded live requests including an Outbrain block. Other installed browser extensions can also affect a public site check.
+- Verified the inline logger opened beside the popup, recorded requests after the page was reloaded from the logger, and the detached full logger also populated after reloading the selected page. Brave's extension Errors panel showed only the browser's Manifest V2 deprecation warning, with no runtime extension error.
+- `npm test`: 27 passed. Targeted ESLint and `git diff --check` passed. Built and validated the Chromium Manifest V2 ZIP: `version_name` `1.3.1x1.78.2`, numeric version `1.78.2.18`, 707 entries, archive integrity passed.
+- Full `npm run lint` still fails with 82 findings in upstream/platform files; the changed test files pass targeted ESLint, and no files flagged by the full run were modified in this pass.
+- No filtering-engine code changed. Phase 14 remains in progress: full browser-restart persistence, backup restore, logger export/preferences persistence, advanced-rule edits, page-console coverage, and performance benchmarking still need separate verification.
+
 ## Filterium 1.3.0x1.78.2 — Parsed filter-rule scope comparisons — 2026-12-30
 
 - Added a conservative structural similarity signal for parser-accepted, host-anchored network rules that have the same pattern and blocking/exception decision, contain no other modifiers, and differ only in request-type filters.

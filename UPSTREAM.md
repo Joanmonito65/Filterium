@@ -16,7 +16,7 @@
 
 ## Current Filterium release
 
-- Filterium version: `1.3.0x1.78.2` (Phase 4 parser-structured request-type similarity estimate).
+- Filterium version: `1.3.1x1.78.2` (Phase 14 release metadata consistency check and QA record update).
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
