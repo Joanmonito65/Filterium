@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="The complete Filterium GitHub wiki, reproduced as local searchable pages on the Filterium download website.">
+  <title>Filterium Wiki — complete project guide</title>
+  <link rel="icon" type="image/svg+xml" href="assets/filterium-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="wiki-data.js" defer></script>
+  <script src="wiki.js" defer></script>
+</head>
+<body class="wiki-page">
+  <a class="skip-link" href="#wiki-article">Skip to wiki article</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Filterium home">
+      <img src="assets/filterium-mark.svg" width="40" height="40" alt="">
+      <span class="brand-name">Filterium</span>
+      <span class="version">WIKI</span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#install">Install</a>
+      <a href="index.html#compatibility">Browser support</a>
+      <a href="index.html">Home</a>
+    </nav>
+    <button class="theme-button" type="button" data-theme-toggle aria-label="Switch color theme">Light theme</button>
+  </header>
+
+  <main class="full-wiki-shell" id="main">
+    <section class="full-wiki-hero" aria-labelledby="full-wiki-title">
+      <a class="back-link" href="index.html">← Back to Filterium downloads</a>
+      <p class="eyebrow">THE COMPLETE PROJECT WIKI</p>
+      <h1 id="full-wiki-title">Every Filterium addition,<br><span>in the full wiki.</span></h1>
+      <p>The complete text of the ten pages in the Filterium GitHub wiki is copied into this website and rendered here. The upstream engine and features remain documented in the <a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">uBlock Origin wiki ↗</a>.</p>
+      <div class="full-wiki-links"><a href="https://github.com/Joanmonito65/Filterium/wiki" target="_blank" rel="noopener noreferrer">GitHub wiki source ↗</a><a href="https://github.com/gorhill/uBlock/wiki" target="_blank" rel="noopener noreferrer">Upstream uBlock Origin wiki ↗</a></div>
+    </section>
+
+    <section class="full-wiki-layout" aria-label="Filterium wiki">
+      <aside class="full-wiki-sidebar">
+        <label class="full-wiki-search" for="wiki-search"><span>Search all wiki pages</span><input id="wiki-search" type="search" autocomplete="off" placeholder="Search customization, logger, profiles…"></label>
+        <div class="wiki-search-results" id="wiki-search-results" hidden></div>
+        <p class="full-wiki-index-label">ALL WIKI PAGES</p>
+        <nav class="full-wiki-index" id="wiki-index" aria-label="Wiki pages">
+          <a href="wiki.html?page=home" data-wiki-page="home">Filterium additions</a>
+          <a href="wiki.html?page=filterium-ui-and-customization" data-wiki-page="filterium-ui-and-customization">UI and customization</a>
+          <a href="wiki.html?page=global-protection-control" data-wiki-page="global-protection-control">Global protection control</a>
+          <a href="wiki.html?page=filter-list-explorer" data-wiki-page="filter-list-explorer">Filter list explorer</a>
+          <a href="wiki.html?page=logger-additions" data-wiki-page="logger-additions">Logger additions</a>
+          <a href="wiki.html?page=compatibility-assistant-and-profiles" data-wiki-page="compatibility-assistant-and-profiles">Compatibility and profiles</a>
+          <a href="wiki.html?page=configuration-backup-and-restore" data-wiki-page="configuration-backup-and-restore">Backup and restore</a>
+          <a href="wiki.html?page=statistics-and-advanced-details" data-wiki-page="statistics-and-advanced-details">Statistics and advanced details</a>
+          <a href="wiki.html?page=keyboard-shortcuts" data-wiki-page="keyboard-shortcuts">Keyboard shortcuts</a>
+          <a href="wiki.html?page=privacy-and-performance" data-wiki-page="privacy-and-performance">Privacy and performance</a>
+        </nav>
+        <button class="full-wiki-all-button" id="wiki-show-all" type="button">Read all ten pages</button>
+      </aside>
+
+      <article class="full-wiki-article" id="wiki-article" aria-live="polite" aria-busy="true">
+        <p class="wiki-loading">Loading the complete Filterium wiki…</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html"><img src="assets/filterium-mark.svg" width="30" height="30" alt=""><span>Filterium</span></a>
+    <p>Independent fork of uBlock Origin · Filterium-specific wiki</p>
+    <div class="footer-links"><a href="index.html#install">Download</a><a href="https://github.com/Joanmonito65/Filterium">Source</a><a href="https://github.com/gorhill/uBlock/wiki">Upstream wiki</a></div>
+  </footer>
+</body>
+</html>

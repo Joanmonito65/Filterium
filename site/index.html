@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="description" content="Get Filterium for a compatible desktop Chromium browser. Read the browser compatibility guide, installation steps, and Filterium handbook.">
+  <meta name="description" content="Get Filterium for a compatible desktop Chromium browser. Explore 61 browser options, device guidance, sourced Manifest V2 notes, installation steps, and the complete Filterium wiki.">
   <meta property="og:title" content="Filterium — a calmer, more controlled web">
   <meta property="og:description" content="The full uBlock Origin filtering engine, with a modern Filterium interface, for compatible desktop Chromium browsers.">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#compatibility">Browser support</a>
-      <a href="handbook.html">Handbook</a>
+      <a href="wiki.html">Full wiki</a>
     </nav>
     <button class="theme-button" type="button" data-theme-toggle aria-label="Switch color theme">Light theme</button>
   </header>
@@ -94,8 +94,11 @@
         <span class="guidance-icon" aria-hidden="true">i</span>
         <div><h3>Pick a browser for current guidance</h3><p>Choose one from the menu or search the browser directory below. Filterium ships one desktop Chromium Manifest V2 package; browsers do not all treat that package the same way.</p></div>
       </div>
-      <label class="browser-search" for="browser-search"><span>Search browser names or platforms</span><input id="browser-search" type="search" autocomplete="off" placeholder="Type Brave, Helium, Firefox, Opera…"></label>
-      <p class="browser-directory-count" id="browser-directory-count" aria-live="polite">Showing all browser entries</p>
+      <div class="browser-directory-tools">
+        <label class="browser-search" for="browser-search"><span>Search browser names, devices, or platforms</span><input id="browser-search" type="search" autocomplete="off" placeholder="Type Brave, Helium, Firefox, Opera…"></label>
+        <label class="browser-status-picker" for="browser-status-filter"><span>Filter by MV2 research</span><select id="browser-status-filter"><option value="all">All browser entries</option><option value="researched">Entries with a researched status</option><option value="available">Reported available or version dependent</option><option value="not-available">Reported unavailable</option><option value="unclear">Unclear or build dependent</option></select></label>
+      </div>
+      <p class="browser-directory-count" id="browser-directory-count" aria-live="polite">Showing all browser entries · MV2 research on 31</p>
       <div class="browser-directory" aria-label="Filterium browser installation guidance">
         <section class="browser-group" data-browser-group>
           <div class="browser-group-heading"><h3>Chromium desktop</h3><p>Manual ZIP loading depends on each browser’s current extension policy.</p></div>
@@ -195,7 +198,34 @@
         </section>
       </div>
       <p class="browser-no-results" id="browser-no-results" hidden>No browser entries match that search. Try a browser family such as Chromium, Firefox, Android, or iPhone.</p>
-      <p class="compatibility-source-note">This directory covers 61 common browser and platform choices, plus catch-all entries for browsers not listed. Compatibility means that the current browser build can run this exact Chromium Manifest V2 package—not just that it supports some browser extensions. Filterium does not recommend using old browser builds or policy bypasses.</p>
+      <p class="compatibility-source-note">This directory covers 61 common browser and platform choices, plus catch-all entries for browsers not listed. Manifest V2 findings and direct references are shown on 31 entries; an entry without an MV2 panel is not verified. Browser MV2 support and Filterium package compatibility are separate: Filterium currently ships a desktop Chromium package. Vendor policies and fork patches can change, so check the linked source and exact browser release. Filterium does not recommend using old browser builds or policy bypasses.</p>
+
+      <section class="device-directory" id="devices" aria-labelledby="device-title">
+        <div class="device-directory-heading">
+          <div><p class="eyebrow">BROWSER, DEVICE, OPERATING SYSTEM</p><h3 id="device-title">Check the whole setup.</h3><p>Filterium’s current ZIP is one desktop Chromium extension package. The computer’s processor and screen size do not change its manifest, but the browser and operating system do affect whether you can install it.</p></div>
+          <label class="device-picker" for="device-select"><span>Choose a device family</span><select id="device-select"><option value="all">Show all device families</option><option value="desktop">Desktop and laptop computers</option><option value="tablet">Tablets and 2-in-1 devices</option><option value="mobile">Phones and mobile tablets</option><option value="tv">TVs and streaming devices</option><option value="handheld">Handheld computers</option><option value="other">Other devices</option></select></label>
+        </div>
+        <div class="device-grid" id="device-grid">
+          <article class="device-card" data-device-family="desktop"><img src="assets/browser-logos/windows.svg" alt="" loading="lazy"><div><h4>Windows PCs and laptops</h4><p>Use a current desktop browser that still permits unpacked MV2. Windows on ARM follows the same browser requirement; Filterium’s extension files contain no CPU-specific executable.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="tablet"><img src="assets/browser-logos/windows.svg" alt="" loading="lazy"><div><h4>Windows tablets and 2-in-1s</h4><p>A Surface-style tablet running desktop Windows uses the same browser extension system as a laptop. Touch mode does not add MV2 support.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="desktop"><img src="assets/browser-logos/apple.svg" alt="" loading="lazy"><div><h4>Macs: Intel and Apple Silicon</h4><p>The extension package is architecture-neutral. Install it only in a desktop Chromium browser whose current build permits MV2 and local unpacked loading.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="desktop"><img src="assets/browser-logos/linux.svg" alt="" loading="lazy"><div><h4>Linux desktops and laptops</h4><p>Ubuntu, Debian, Fedora, Arch, openSUSE, and other distributions use the same rule: the installed desktop browser must still run MV2.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="desktop"><img src="assets/browser-logos/chromeos.svg" alt="" loading="lazy"><div><h4>Chromebooks and ChromeOS</h4><p>Stock Chrome no longer runs MV2. A Chromebook only qualifies if a separately installed desktop browser build supports MV2; ChromeOS itself does not restore it.</p><span class="device-tag device-tag-no">Stock Chrome: no</span></div></article>
+          <article class="device-card" data-device-family="handheld"><img src="assets/browser-logos/linux.svg" alt="" loading="lazy"><div><h4>Steam Deck and Linux handhelds</h4><p>Desktop mode may run a desktop Chromium browser, but Filterium has not been tested on SteamOS or other handheld distributions.</p><span class="device-tag device-tag-conditional">Unverified</span></div></article>
+          <article class="device-card" data-device-family="handheld"><img src="assets/browser-logos/windows.svg" alt="" loading="lazy"><div><h4>Windows handheld gaming PCs</h4><p>ROG Ally, Legion Go, and similar Windows handhelds use the same desktop browser extension rules as Windows laptops. Touch controls do not add MV2 support.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="desktop"><img src="assets/browser-logos/linux.svg" alt="" loading="lazy"><div><h4>FreeBSD and other BSD desktops</h4><p>There is no separate BSD extension build. Availability depends on a compatible desktop browser port and its MV2 policy.</p><span class="device-tag device-tag-conditional">Unverified</span></div></article>
+          <article class="device-card" data-device-family="other"><img src="assets/browser-logos/chromium.png" alt="" loading="lazy"><div><h4>Raspberry Pi and ARM computers</h4><p>The extension is not tied to a CPU architecture, but a usable desktop browser port must exist and support MV2. This setup has not been tested by Filterium.</p><span class="device-tag device-tag-conditional">Browser-dependent</span></div></article>
+          <article class="device-card" data-device-family="mobile"><img src="assets/browser-logos/android.svg" alt="" loading="lazy"><div><h4>Android phones and foldables</h4><p>Some mobile browsers offer extensions, but Filterium has no supported Android build. Do not assume the desktop ZIP works in a mobile browser.</p><span class="device-tag device-tag-no">No Filterium mobile build</span></div></article>
+          <article class="device-card" data-device-family="tablet mobile"><img src="assets/browser-logos/android.svg" alt="" loading="lazy"><div><h4>Android tablets and DeX</h4><p>Tablet size, desktop-site mode, and Samsung DeX do not turn an Android browser into the desktop Filterium target. Mobile extension support is browser-specific.</p><span class="device-tag device-tag-no">No Filterium mobile build</span></div></article>
+          <article class="device-card" data-device-family="mobile tablet"><img src="assets/browser-logos/apple.svg" alt="" loading="lazy"><div><h4>iPhone and iPad</h4><p>iOS and iPadOS use their own browser extension routes. The Chromium desktop ZIP is not an iOS or iPadOS extension package.</p><span class="device-tag device-tag-no">No Filterium iOS build</span></div></article>
+          <article class="device-card" data-device-family="tv"><img src="assets/browser-logos/android.svg" alt="" loading="lazy"><div><h4>Android TV, Google TV, and Fire TV</h4><p>Filterium has no TV build, and these devices do not provide the supported desktop extension workflow.</p><span class="device-tag device-tag-no">Not supported</span></div></article>
+          <article class="device-card" data-device-family="tv"><img src="assets/browser-logos/browser-generic.svg" alt="" loading="lazy"><div><h4>Smart TVs and game consoles</h4><p>Tizen, webOS, tvOS, PlayStation, Xbox, and other console or TV browsers do not have a supported Filterium package.</p><span class="device-tag device-tag-no">Not supported</span></div></article>
+          <article class="device-card" data-device-family="other"><img src="assets/browser-logos/browser-generic.svg" alt="" loading="lazy"><div><h4>VR and AR headsets</h4><p>Headset browsers have platform-specific extension rules. Filterium’s desktop Chromium ZIP is not a supported headset package.</p><span class="device-tag device-tag-no">Not supported</span></div></article>
+          <article class="device-card" data-device-family="other"><img src="assets/browser-logos/browser-generic.svg" alt="" loading="lazy"><div><h4>E-readers and embedded browsers</h4><p>Kindle, automotive, kiosk, and embedded browsers have different extension systems and are not supported by this Filterium build.</p><span class="device-tag device-tag-no">Not supported</span></div></article>
+        </div>
+        <p class="device-empty" id="device-empty" hidden>No device families match that filter.</p>
+        <p class="device-coverage-note">This guide covers major device families, not every model or operating-system release. A browser’s exact release remains the deciding factor for MV2.</p>
+      </section>
     </section>
 
     <section class="section features-section" id="features" aria-labelledby="features-title">
@@ -266,13 +296,13 @@
     </section>
 
     <section class="handbook-callout" aria-labelledby="handbook-title">
-      <div class="handbook-mark" aria-hidden="true">F</div>
+      <div class="handbook-mark" aria-hidden="true"><img src="assets/filterium-mark.svg" alt=""></div>
       <div class="handbook-copy">
         <p class="eyebrow">FILTERIUM FIELD GUIDE</p>
-        <h2 id="handbook-title">The wiki, made easier to use.</h2>
-        <p>Learn how Filterium’s additions work: appearance and custom CSS, profiles, list comparison, logger controls, statistics, backups, shortcuts, and privacy. For upstream uBlock Origin features, the guide points to the original project’s documentation.</p>
+        <h2 id="handbook-title">The complete Filterium wiki, on this site.</h2>
+        <p>Browse all ten pages from the GitHub wiki, with the original full text, searchable topics, and links to the uBlock Origin wiki for upstream features.</p>
       </div>
-      <a class="button button-secondary" href="handbook.html">Open the Filterium handbook <span aria-hidden="true">→</span></a>
+      <a class="button button-secondary" href="wiki.html">Open the full Filterium wiki <span aria-hidden="true">→</span></a>
     </section>
 
     <section class="credits-section" aria-labelledby="credits-title">
@@ -290,7 +320,7 @@
   <footer class="site-footer">
     <a class="footer-brand" href="#top"><img src="assets/filterium-mark.svg" width="30" height="30" alt=""><span>Filterium</span></a>
     <p>Independent fork of uBlock Origin · compatible desktop browsers only</p>
-    <div class="footer-links"><a href="https://github.com/Joanmonito65/Filterium">Source</a><a href="https://github.com/Joanmonito65/Filterium/releases">Releases</a><a href="handbook.html">Handbook</a><a href="https://github.com/Joanmonito65/Filterium/issues">Issues</a></div>
+    <div class="footer-links"><a href="https://github.com/Joanmonito65/Filterium">Source</a><a href="https://github.com/Joanmonito65/Filterium/releases">Releases</a><a href="wiki.html">Full wiki</a><a href="https://github.com/Joanmonito65/Filterium/issues">Issues</a></div>
   </footer>
 </body>
 </html>

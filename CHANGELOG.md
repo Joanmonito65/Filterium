@@ -1,12 +1,14 @@
 # Filterium changes
 
-## Website — Browser compatibility guide and Filterium handbook
+## Website — Browser compatibility guide and complete Filterium wiki
 
-- Reworked the download site around a searchable, selectable directory covering 61 common desktop and mobile browser/platform entries, including Brave, Helium, Chrome, Edge, Opera, Opera GX, Vivaldi, Comet, Chromium forks, Firefox derivatives, and mobile browsers, plus catch-all entries for browsers not listed.
+- Reworked the download site around a searchable, selectable directory covering 61 desktop and mobile browser entries, with locally bundled brand marks instead of text monograms. Added explicit asset source and license notes; catch-all entries use a neutral browser symbol.
+- Added an interactive device directory for desktops, laptops, tablets, Windows and Linux handhelds, phones, VR/AR headsets, TVs, consoles, and embedded devices, with clear notes about where Filterium’s desktop-only package can and cannot be installed.
+- Researched and sourced Manifest V2 status for 31 of the 61 browser entries. Each result distinguishes browser MV2 policy from whether the desktop Filterium package itself was tested; unresearched entries are marked as such.
 - Clarified that Brave supports local unpacked extension loading through Developer mode and `brave://extensions`; distinguished that path from Brave's hosted MV2 catalog and kept the MV2 caveat tied to the installed Brave build.
 - Added the Helium extensions-page path and recorded an actual Helium check on this computer: Filterium 1.3.2x1.78.2 loaded, the popup reported live request counts, and the inline logger displayed request/rule rows after reloading Wikipedia. This confirms those UI paths in the tested Helium build; the page did not produce blocked requests.
 - Expanded the manual install walkthrough and linked the existing latest-release ZIP without changing the extension version.
-- Added a searchable, category-filtered Filterium handbook for Filterium-specific appearance, customization, list explorer, profiles, logger, statistics, backups, shortcuts, and privacy features. Upstream uBlock Origin functionality links to the original wiki.
+- Added the complete ten-page Filterium GitHub wiki to the site with search and page navigation. The Markdown source is bundled for static hosting and local `file://` viewing; upstream uBlock Origin guidance still links to its original wiki.
 - Verified the latest release tag and both published Chromium ZIP asset names against GitHub Releases.
 
 ## Filterium 1.3.2x1.78.2 — Keep expanded popup descriptions visible — 2026-12-30
