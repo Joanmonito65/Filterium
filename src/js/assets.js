@@ -527,12 +527,39 @@ function getAssetSourceRegistry() {
         assetSourceRegistryPromise = cacheStorage.get(
             'assetSourceRegistry'
         ).then(bin => {
-            if ( bin instanceof Object ) {
-                if ( bin.assetSourceRegistry instanceof Object ) {
-                    assetSourceRegistry = bin.assetSourceRegistry;
-                    ubolog('Loaded assetSourceRegistry');
-                    return assetSourceRegistry;
+            const cachedRegistry = bin instanceof Object
+                ? bin.assetSourceRegistry
+                : undefined;
+            const hasExpectedRegistry = registry => {
+                if ( registry instanceof Object === false ) { return false; }
+                if ( registry['assets.json'] instanceof Object === false ) {
+                    return false;
                 }
+                // A partially-written cache can contain assets.json without
+                // the stock lists needed for filtering. Recover those from
+                // the packaged registry on the next startup. An explicit
+                // administrator-provided registry may intentionally use a
+                // different stock list set.
+                if ( µb.assetsBootstrapLocation ) { return true; }
+                const stockFilterListCount = Object.entries(registry).filter(
+                    ([ assetKey, entry ]) =>
+                        entry.content === 'filters' &&
+                        entry.group !== 'custom' &&
+                        entry.group !== 'user' &&
+                        assetKey.includes('://') === false
+                ).length;
+                return registry['ublock-filters']?.content === 'filters' &&
+                    stockFilterListCount >= 10;
+            };
+            if ( hasExpectedRegistry(cachedRegistry) ) {
+                assetSourceRegistry = cachedRegistry;
+                ubolog('Loaded assetSourceRegistry');
+                return assetSourceRegistry;
+            }
+            if ( cachedRegistry instanceof Object ) {
+                // Keep any user-provided entries while rebuilding missing
+                // packaged entries below.
+                assetSourceRegistry = cachedRegistry;
             }
             return assets.fetchText(
                 µb.assetsBootstrapLocation || µb.assetsJsonPath

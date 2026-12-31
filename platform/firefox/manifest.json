@@ -12,7 +12,7 @@
       "64": "img/icon_64.png"
     },
     "default_title": "uBlock Origin",
-    "default_popup": "popup-fenix.html"
+    "default_popup": "popup-router.html"
   },
   "browser_specific_settings": {
     "gecko": {
