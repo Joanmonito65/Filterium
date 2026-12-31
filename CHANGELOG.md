@@ -2,6 +2,7 @@
 
 ## Website — Browser compatibility guide and complete Filterium wiki
 
+- Added theme-aware contrast for monochrome browser marks: dark-mode logos render light, light-mode logos render dark, and multicolor logos keep their original colors. Added a light backing tile for the Tor mark so its dark details stay visible.
 - Reworked the download site around a searchable, selectable directory covering 61 desktop and mobile browser entries, with locally bundled brand marks instead of text monograms. Added explicit asset source and license notes; catch-all entries use a neutral browser symbol.
 - Added an interactive device directory for desktops, laptops, tablets, Windows and Linux handhelds, phones, VR/AR headsets, TVs, consoles, and embedded devices, with clear notes about where Filterium’s desktop-only package can and cannot be installed.
 - Researched and sourced Manifest V2 status for 31 of the 61 browser entries. Each result distinguishes browser MV2 policy from whether the desktop Filterium package itself was tested; unresearched entries are marked as such.

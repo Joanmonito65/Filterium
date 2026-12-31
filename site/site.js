@@ -63,6 +63,11 @@ const browserLogoFiles = {
     'ios-duckduckgo': 'duckduckgo.png', 'ios-vivaldi': 'vivaldi.svg', 'ios-opera': 'opera.svg',
     'ios-comet': 'perplexity.png', 'ios-other': 'browser-generic.svg'
 };
+const adaptiveLogoFiles = new Set([
+    'apple.svg', 'browser-generic.svg', 'chromeos.svg', 'edge.svg', 'linux.svg',
+    'mullvad.svg', 'opera.svg', 'windows.svg'
+]);
+const lightTileLogoFiles = new Set(['tor.svg']);
 
 const mv2Research = {
     brave: { state: 'limited', label: 'Limited support', text: 'Brave says it continues MV2 support for selected extensions. Filterium’s local Chromium build has been tested in Brave on this computer, but the vendor statement does not guarantee every extension or every Brave build.', href: 'https://brave.com/blog/brave-shields-manifest-v3/', source: 'Brave MV2 policy' },
@@ -105,8 +110,11 @@ function decorateBrowserCards() {
         const status = card.querySelector('.browser-status');
         if (title && status) {
             const logo = document.createElement('img');
+            const logoFile = browserLogoFiles[key] || 'browser-generic.svg';
             logo.className = 'browser-card-logo';
-            logo.src = `assets/browser-logos/${browserLogoFiles[key] || 'browser-generic.svg'}`;
+            if (adaptiveLogoFiles.has(logoFile)) logo.classList.add('logo-theme-adaptive');
+            if (lightTileLogoFiles.has(logoFile)) logo.classList.add('logo-light-tile');
+            logo.src = `assets/browser-logos/${logoFile}`;
             logo.alt = '';
             logo.loading = 'lazy';
             logo.decoding = 'async';

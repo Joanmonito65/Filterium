@@ -439,3 +439,19 @@ code { padding: 2px 5px; border: 1px solid var(--line); border-radius: 5px; back
   .full-wiki-article{padding:17px}
   .full-wiki-prose{font-size:.8rem}
 }
+
+/* Keep single-color browser marks clear against either theme. */
+:is(.logo-theme-adaptive,.device-card>img[src$="apple.svg"],.device-card>img[src$="browser-generic.svg"],.device-card>img[src$="chromeos.svg"],.device-card>img[src$="linux.svg"],.device-card>img[src$="windows.svg"]){background:transparent}
+:root[data-theme="dark"] .logo-theme-adaptive,
+:root[data-theme="dark"] .device-card>img[src$="apple.svg"],
+:root[data-theme="dark"] .device-card>img[src$="browser-generic.svg"],
+:root[data-theme="dark"] .device-card>img[src$="chromeos.svg"],
+:root[data-theme="dark"] .device-card>img[src$="linux.svg"],
+:root[data-theme="dark"] .device-card>img[src$="windows.svg"]{filter:brightness(0) invert(1)}
+:root[data-theme="light"] .logo-theme-adaptive,
+:root[data-theme="light"] .device-card>img[src$="apple.svg"],
+:root[data-theme="light"] .device-card>img[src$="browser-generic.svg"],
+:root[data-theme="light"] .device-card>img[src$="chromeos.svg"],
+:root[data-theme="light"] .device-card>img[src$="linux.svg"],
+:root[data-theme="light"] .device-card>img[src$="windows.svg"]{filter:brightness(0)}
+.logo-light-tile,.device-card>img[src$="tor.svg"]{background:#f5f8f6}
