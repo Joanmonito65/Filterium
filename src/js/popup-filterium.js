@@ -33,6 +33,9 @@ let popupData;
 let inlineLoggerPreviousLevel;
 
 function extensionVersion() {
+    if ( typeof globalThis.filteriumBuildVersion === 'string' && globalThis.filteriumBuildVersion ) {
+        return globalThis.filteriumBuildVersion;
+    }
     try {
         const manifest = globalThis.browser?.runtime?.getManifest?.();
         return manifest?.version_name || manifest?.version || '';

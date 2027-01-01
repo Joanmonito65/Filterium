@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readText = relativePath => readFile(path.join(root, relativePath), 'utf8');
 const readJSON = async relativePath => JSON.parse(await readText(relativePath));
 
-test('current Filterium release metadata agrees across package and download surfaces', async () => {
+test('current Filterium development metadata and latest published Chromium release stay distinct', async () => {
     const [
         packageMetadata,
         packageLock,
@@ -37,16 +37,22 @@ test('current Filterium release metadata agrees across package and download surf
 
     assert.match(filteriumVersion, /^\d+\.\d+\.\d+$/);
     assert.match(stage, /^(?:a|b|p)?$/);
+    assert.equal(stage, 'b');
+    assert.equal(packageMetadata.filteriumBuild, 22);
     assert.ok(Number.isInteger(packageMetadata.filteriumBuild));
     assert.ok(packageMetadata.filteriumBuild > 0);
     assert.equal(packageLock.version, filteriumVersion);
     assert.equal(packageLock.packages?.['']?.version, filteriumVersion);
 
-    assert.ok(readme.includes(`The current Filterium version is \`${fullVersion}\`.`));
-    assert.ok(upstreamRecord.includes(`- Filterium version: \`${fullVersion}\``));
-    assert.ok(projectStatus.includes(`- Current Filterium release: \`${fullVersion}\``));
-    assert.ok(downloadPage.includes(`<span class="version">${fullVersion}</span>`));
-    assert.ok(downloadPage.includes(`Latest stable: <strong>${fullVersion}</strong>`));
+    assert.ok(readme.includes(`The current local Filterium beta version is \`${fullVersion}\`;`));
+    assert.ok(readme.includes('The latest published Chromium release remains `1.3.2x1.78.2`'));
+    assert.ok(upstreamRecord.includes(`- Filterium local beta version: \`${fullVersion}\``));
+    assert.ok(projectStatus.includes(`- Current local Filterium beta version: \`${fullVersion}\``));
+
+    const publishedVersion = readme.match(/latest published Chromium release remains `([^`]+)`/)?.[1];
+    assert.ok(publishedVersion);
+    assert.ok(downloadPage.includes(`<span class="version">${publishedVersion}</span>`));
+    assert.ok(downloadPage.includes(`Latest published Chromium <strong>${publishedVersion}</strong>`));
 
     const latestChangelogHeading = changelog
         .split(/\r?\n/)

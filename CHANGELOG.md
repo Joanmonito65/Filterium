@@ -1,5 +1,28 @@
 # Filterium changes
 
+## Filterium 1.4.0bx1.78.2 — Cross-platform parity — local beta
+
+- Rebuild the runtime asset registry from the packaged uBlock Origin asset catalog and merge cached or administrator-provided entries over it. Partial registry caches no longer hide the upstream filter subscriptions bundled with Filterium.
+- Recover uBlock Origin's default filter-list selection only when a saved empty selection coincides with an incomplete saved catalog. A deliberate empty selection remains intact when the complete core catalog is present.
+- Keep every bundled upstream subscription available and retain Filterium's optional AI interface list as disabled by default. The package includes 71 upstream filter sources and one Filterium optional source; nine upstream sources are enabled by default.
+- Set this local build to beta (`1.4.0b` Filterium version, upstream base `1.78.2`, package revision `22`). No GitHub release was created.
+- Kept the complete shared uBlock Origin filter catalog in both platform packages and added the Filterium statistics and site-protection shortcuts to the Firefox manifest, where the common command handler already supports them.
+- Added platform-parity checks for the shared catalog, Firefox-only permissions, Chromium's unsupported-permission boundary, and the modern logger appearance switch. Both package builds completed; the preceding alpha package remains the live Waterfox smoke-test reference.
+
+## Filterium 1.4.0x1.78.2 — Firefox edition — 2026-12-31
+
+- Added a Firefox edition assembled from the official stable uBlock Origin Firefox Manifest V2 implementation, using its Firefox manifest, platform adapters, shared filtering engine, and Filterium-specific interface additions. The Chromium package is not repackaged for Firefox.
+- Added a distinct Gecko extension ID and Filterium product name, version metadata, homepage/support links, and toolbar/sidebar icons. The packaging script verifies the Firefox MV2 source and that the permission list remains identical to the upstream Firefox manifest.
+- Added a Firefox build target, build and distribution notes, and an AMO reviewer-note draft explaining the inherited permissions and their existing uBlock Origin functions.
+- Firefox's numeric manifest version is `1.4.0.20` for update ordering. Firefox does not implement Chromium's `version_name`, so the complete `1.4.0x1.78.2` label is embedded in Filterium's popup, About, Statistics, and upstream app-version metadata. The upstream baseline remains stable uBlock Origin `1.78.2`.
+- Built the Chromium MV2 package with version name `1.4.0x1.78.2` and numeric version `1.78.2.20`, and the Firefox MV2 XPI with numeric version `1.4.0.20`. Both builds use the same verified upstream base.
+- Checked the Firefox XPI's archive integrity, manifest, Filterium icons and ID, and exact permission parity with the official Firefox manifest. Removed the unreferenced upstream toolbar logo from the packaged Firefox UI resources.
+- `web-ext lint` reported 0 errors and 9 warnings. The warnings are from inherited upstream Firefox compatibility metadata and scriptlet code; the upstream Firefox minimum versions and filtering implementation were preserved. `npm test` passed all 27 tests, Python syntax compilation passed, and `git diff --check` passed.
+- Full `npm run lint` still reports 82 existing findings in upstream and unrelated platform files; no finding points to the new Firefox metadata script or edited release-metadata test.
+- Changed the Firefox popup manifest to use Filterium's shared popup router. The temporary XPI was reloaded in Waterfox and opened the modern Filterium popup with site protection on.
+- Added startup recovery for an incomplete cached upstream filter-list registry. The built XPI contains 72 upstream list sources, but the Waterfox profile still exposes only two lists and zero active network/cosmetic filters; restoring upstream defaults still fails. Waterfox filtering remains unresolved and this build is not release-ready.
+- The XPI was tested as a temporary Waterfox add-on, not certified in Firefox or submitted to AMO. Mozilla signing and reviewer approval are not claimed. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [AMO_REVIEWER_NOTE.md](AMO_REVIEWER_NOTE.md).
+
 ## Website — Browser compatibility guide and complete Filterium wiki
 
 - Added theme-aware contrast for monochrome browser marks: dark-mode logos render light, light-mode logos render dark, and multicolor logos keep their original colors. Added a light backing tile for the Tor mark so its dark details stay visible.

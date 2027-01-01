@@ -1,7 +1,7 @@
 # https://stackoverflow.com/a/6273809
 run_options := $(filter-out $@,$(MAKECMDGOALS))
 
-.PHONY: all clean cleanassets test lint chromium opera firefox npm dig \
+.PHONY: all clean cleanassets test lint chromium opera firefox upstream-firefox filterium-firefox npm dig \
 	mv3-chromium mv3-firefox mv3-edge mv3-safari ubol-codemirror \
 	compare maxcost medcost mincost modifiers record wasm \
 	publish-chromium publish-edge publish-firefox \
@@ -38,8 +38,15 @@ opera: dist/build/uBlock0.opera
 dist/build/uBlock0.firefox: tools/make-firefox.sh $(sources) $(platform) $(assets)
 	tools/make-firefox.sh all
 
-# Build the extension for Firefox.
-firefox: dist/build/uBlock0.firefox
+# Build the upstream Firefox package for comparison and development.
+upstream-firefox: dist/build/uBlock0.firefox
+
+dist/build/Filterium.firefox: tools/make-filterium-firefox.sh tools/make-filterium-firefox-meta.py tools/make-firefox.sh $(sources) $(platform) $(assets)
+	tools/make-filterium-firefox.sh
+
+# Build the Filterium Firefox edition from uBlock Origin's Firefox-specific platform source.
+firefox: dist/build/Filterium.firefox
+filterium-firefox: firefox
 
 dist/build/uBlock0.npm: tools/make-nodejs.sh $(sources) $(platform) $(assets)
 	tools/make-npm.sh

@@ -10,17 +10,22 @@
 - Exact commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`
 - Release date: 2026-12-23
 - Last synchronized: 2026-12-25
+- Latest stable release re-verified: 2026-12-31
 - Official release record: https://github.com/gorhill/uBlock/releases/tag/1.78.2
 - Chromium manifest: Manifest V2, background page `background.html`, minimum Chromium 119.
 <!-- END FILTERIUM UPSTREAM BASELINE -->
 
-## Current Filterium release
+## Current Filterium version state
 
-- Filterium version: `1.3.2x1.78.2` (Phase 14 popup fit correction; keeps expanded shortcut descriptions visible on constrained popup heights).
+- Filterium local beta version: `1.4.0bx1.78.2` (adds cross-platform command parity while retaining the shared packaged filter catalog, Firefox Manifest V2 source path, and packaged filter-list recovery). This is not a GitHub release. The latest published Chromium release remains `1.3.2x1.78.2`.
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 
 At the time of this baseline correction, the official release page listed 1.78.2 as the latest stable release and marked 1.78.3b1 as a pre-release. The checkout before correction was at `c368c595c57f6de1ac6b80fbd664470d3357a075`, described locally as `1.78.3b0-5`; it was a development build, not a stable release. Filterium changes were saved on a checkpoint branch and applied to this stable tag with a three-way patch. The patch applied without conflicts.
+
+## Firefox platform source
+
+The Firefox edition uses the same verified upstream stable tag and exact commit recorded above. It is assembled through upstream `tools/make-firefox.sh` from the shared source tree and `platform/firefox/` Firefox-specific manifest and adapters. The Filterium packaging step changes the product identity, Gecko ID, icons, and Filterium version metadata; it checks that the generated Firefox permission list still matches the upstream Firefox manifest. The Chromium manifest and the Manifest V3 Firefox port are not used for this edition.
 
 ## Upstream functionality incorporated
 

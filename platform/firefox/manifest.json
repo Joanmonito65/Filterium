@@ -41,6 +41,12 @@
     "open-dashboard": {
       "description": "__MSG_popupTipDashboard__"
     },
+    "open-statistics": {
+      "description": "__MSG_filteriumShortcutStatistics__"
+    },
+    "toggle-site-protection": {
+      "description": "__MSG_filteriumShortcutSiteProtection__"
+    },
     "relax-blocking-mode": {
       "description": "__MSG_relaxBlockingMode__"
     },

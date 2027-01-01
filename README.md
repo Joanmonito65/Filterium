@@ -2,7 +2,7 @@
 
 ![Filterium logo](src/img/filterium-mark.svg)
 
-Filterium is a modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use. It is an independent Chromium fork that retains the upstream Manifest V2 filtering engine and its rule formats while adding an independently branded interface. Filterium is not an official uBlock Origin release.
+Filterium is a modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use. It is an independent Chromium and Firefox fork that retains the full upstream Manifest V2 filtering engine and each browser's platform-specific implementation while adding an independently branded interface. Filterium is not an official uBlock Origin release.
 
 > Developers and AI coding agents: consult [VERSIONING.md](VERSIONING.md) before changing, generating, displaying, or documenting any version number.
 
@@ -33,7 +33,7 @@ Examples:
 - 1.1.0px1.78.2 = Pre-release.
 - 1.1.0x1.78.2 = Stable release.
 
-Chromium packaging note: Chromium requires the manifest `version` field to contain only numeric dotted components. The build writes the complete Filterium version to `version_name` and uses the numeric upstream version plus a packaging revision for Chromium update ordering. The packaging revision is maintained in `package.json` as `filteriumBuild`; increase it for another Filterium package based on the same upstream version. `package.json`'s `version` is the Filterium numeric version, `filteriumStage` is its optional stage letter, and `dist/version` is the verified upstream version. Do not edit the generated manifest by hand.
+Packaging note: Browser manifest update fields use numeric components. The Chromium build writes the complete Filterium version to `version_name` and uses the numeric upstream version plus a packaging revision for Chromium update ordering. Firefox uses the numeric Filterium version plus a packaging revision for update ordering. Firefox does not implement Chromium's `version_name` field, so its build embeds the complete canonical version in Filterium's interface and upstream app-version metadata; Firefox's Add-ons Manager shows the numeric manifest version. `filteriumBuild` in `package.json` is the packaging revision; increase it for another package based on the same Filterium and upstream versions. `package.json`'s `version` is the Filterium numeric version, `filteriumStage` is its optional stage letter, and `dist/version` is the verified upstream version. Do not edit generated manifests by hand.
 
 ## Upstream credit
 
@@ -41,13 +41,15 @@ The filtering engine and much of the extension architecture come from [uBlock Or
 
 Filterium uses its own name, mark, extension icons, and page branding. The About page links to the upstream repository, license, contributor list, and relevant third-party filter-list sources. The Windows PowerShell icon generator in `tools/generate-filterium-icons.ps1` keeps the Chromium PNG variants aligned with the SVG mark.
 
-## Current Chromium build
+## Current development build
 
-The current Filterium version is `1.3.2x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium MV2 extension is assembled from `platform/chromium` and the shared `src` tree. The Filterium popup and classic popup use the same background filtering engine and settings.
+The current local Filterium beta version is `1.4.0bx1.78.2`; it is a development build and is not a GitHub release. The latest published Chromium release remains `1.3.2x1.78.2`. The current upstream baseline is the latest verified stable uBlock Origin release. See [UPSTREAM.md](UPSTREAM.md) for its exact version, commit, and release record. The Chromium and Firefox MV2 editions share the same filtering engine, filter catalog, and configuration while using their respective platform implementations. Firefox-only APIs remain in the Firefox build; Chromium does not receive unsupported Gecko permissions.
 
-Download the current Chromium ZIP from the [Filterium download site](https://joanmonito65.github.io/Filterium/) or [GitHub Releases](https://github.com/Joanmonito65/Filterium/releases/latest). Filterium currently supports only desktop Chromium browsers that still permit unpacked Manifest V2 extensions. Current Google Chrome releases have disabled Manifest V2, and policies in other Chromium browsers vary; check your browser before installing.
+Download the current Chromium ZIP from the [Filterium download site](https://joanmonito65.github.io/Filterium/) or [GitHub Releases](https://github.com/Joanmonito65/Filterium/releases/latest). The published ZIP targets desktop Chromium browsers that still permit unpacked Manifest V2 extensions. A separate Firefox edition is built from Firefox-specific upstream source, but it is not yet Mozilla-signed for normal Firefox Release/Beta installation. Current Google Chrome releases have disabled Manifest V2, and policies in other Chromium browsers vary; check your browser before installing.
 
 Build the Chromium extension with `make chromium` in an environment with GNU Make, Bash, Python 3, and the required asset sources. The unpacked extension is created at `dist/build/Filterium.chromium`. The PowerShell updater is `tools/Update-Filterium.ps1`; on the maintainer's Windows desktop, the **Update Filterium** shortcut runs it. A normal run checks the exact GitHub remotes and clean working tree, verifies the official latest stable release and its Chromium MV2 manifest, runs the full lint and regression-test commands, builds and checks a versioned ZIP, then commits and pushes to Filterium's `main` branch. It refuses a downgrade, dirty tree, baseline mismatch, conflict, or remote branch that has moved ahead; it does not create a GitHub release. Use `-DryRun` to verify the release and preview a conflict-free merge without changing source files, building, committing, or pushing. Each run writes a log under `dist/build/update-logs`.
+
+Build the Firefox edition with `make firefox`. This uses the stable upstream Firefox manifest and adapters in `platform/firefox`, then applies Filterium's Firefox-specific identity and creates `dist/build/Filterium_1.4.0bx1.78.2.firefox.xpi`. See [docs/FIREFOX.md](docs/FIREFOX.md) and the [AMO reviewer-note draft](AMO_REVIEWER_NOTE.md). Firefox Release and Beta require Mozilla-signed packages; the local XPI is not store-signed.
 
 For local testing, open Chromium's extensions page, enable Developer mode, choose **Load unpacked**, and select the generated directory. The About page links to the latest GitHub release ZIP. To update an unpacked install, extract the downloaded ZIP over its existing folder and click **Reload** on the extensions page; Chromium does not allow an extension to replace its own installed files. Brave's **Pack extension** control can also produce a locally signed CRX and a private PEM key. Keep that key private and reuse it for later CRX builds so the extension keeps the same identity. This local key is not a browser store signature.
 
@@ -55,7 +57,7 @@ For local testing, open Chromium's extensions page, enable Developer mode, choos
 
 Filterium does not include telemetry, external analytics, advertising, accounts, or a browsing-history collection feature. Settings, rules, interface preferences, and available request counters stay in browser-local extension storage by default. The existing uBlock Origin cloud-storage option remains available in Settings and is off by default; if enabled, its dashboard offers user-initiated Push/Pull for configuration data using the browser's sync storage. Filter lists and other configured uBlock Origin assets may be fetched from their selected source URLs so subscriptions can update; these necessary requests are not analytics. Filterium adds no recurring background polling or runtime dependencies. See [PRIVACY.md](PRIVACY.md) for the data and network details.
 
-Filterium targets Chromium Manifest V2 and preserves the upstream MV2 filtering engine.
+Filterium targets the full Chromium and Firefox Manifest V2 implementations and preserves the upstream filtering engine. The Firefox package is built from the official Firefox-specific upstream platform source, not from the Chromium package.
 
 ## Appearance
 

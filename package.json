@@ -1,8 +1,8 @@
 {
   "name": "filterium",
-  "version": "1.3.2",
-  "filteriumStage": "",
-  "filteriumBuild": 19,
+  "version": "1.4.0",
+  "filteriumStage": "b",
+  "filteriumBuild": 22,
   "description": "A modern, lightweight content blocker inspired by uBlock Origin, designed for low CPU and memory use.",
   "type": "module",
   "scripts": {
