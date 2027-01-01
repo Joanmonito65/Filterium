@@ -20,9 +20,9 @@ On a system with GNU Make, Bash, Python 3, the upstream filter assets, and the r
 make firefox
 ```
 
-The local beta build creates an unpacked directory at `dist/build/Filterium.firefox` and an XPI at `dist/build/Filterium_1.4.0bx1.78.2.firefox.xpi`.
+The beta build creates an unpacked directory at `dist/build/Filterium.firefox` and an XPI at `dist/build/Filterium_1.4.1bx1.78.2.firefox.xpi`.
 
-The Firefox manifest version is the numeric Filterium version plus the packaging revision (`1.4.0.22` for this build), so AMO can order updates. Firefox does not implement Chromium's `version_name` manifest field. The build embeds the complete `1.4.0bx1.78.2` label in the Filterium popup and upstream app-version metadata. Firefox's Add-ons Manager displays the numeric manifest version. This follows [VERSIONING.md](../VERSIONING.md). The Gecko extension ID is `filterium@joanmonito65.github.io`, which is distinct from the upstream extension ID.
+The Firefox manifest version is the numeric Filterium version plus the packaging revision (`1.4.1.23` for this build), so AMO can order updates. Firefox does not implement Chromium's `version_name` manifest field. The build embeds the complete `1.4.1bx1.78.2` label in the Filterium popup and upstream app-version metadata. Firefox's Add-ons Manager displays the numeric manifest version. This follows [VERSIONING.md](../VERSIONING.md). The Gecko extension ID is `filterium@joanmonito65.github.io`, which is distinct from the upstream extension ID.
 
 ## Permissions and review
 

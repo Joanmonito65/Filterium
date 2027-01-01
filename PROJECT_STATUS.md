@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current local Filterium beta version: `1.4.0bx1.78.2`; it is not a GitHub release. Latest published Chromium release: `1.3.2x1.78.2`. See [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium beta version: `1.4.1bx1.78.2`, a patch release fixing expanded-popup action-card overflow and prepared for GitHub/AMO publication. See [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
@@ -42,7 +42,7 @@
 | Area | Result | Notes |
 | --- | --- | --- |
 | Upstream source | Pass | Verified the official latest stable tag `1.78.2`, release commit `6e0acf8de00de87d8982f14ae58a4fdcab258b19`, and the Firefox-specific source path. The Chromium manifest and Manifest V3 Firefox package were not used. |
-| Firefox beta package | Build passed and Waterfox-verified | Built `Filterium_1.4.0bx1.78.2.firefox.xpi` with numeric manifest version `1.4.0.22`. Waterfox loaded the package, restored the complete 73-entry catalog, applied the default subscriptions, and passed the observed AdBlock Tester 100/100 check. |
+| Firefox beta package | Build passed and Waterfox-verified | Built `Filterium_1.4.1bx1.78.2.firefox.xpi` with numeric manifest version `1.4.1.23`. Waterfox loaded the package, restored the complete 73-entry catalog, applied the default subscriptions, and passed the observed AdBlock Tester 100/100 check. |
 | Permission parity | Pass | The packaged Firefox permission list exactly matches `platform/firefox/manifest.json` at the checked baseline. No Filterium UI feature added a permission. |
 | Firefox validator | Pass with inherited warnings | `web-ext lint`: 0 errors, 0 notices, 9 warnings. Warnings cover the upstream `data_collection_permissions` key versus the upstream Firefox 128/Android 128 minimums, a guarded optional Chromium shadow-root API, and inherited uBO scriptlet code (`noeval` and `optimizely`). The minimum versions and upstream filtering/scriptlet code were preserved. |
 | Repository checks | Pass / partial | `npm test`: 33 passed, including shared-catalog and platform-boundary checks. `git diff --check` and Python syntax compilation passed. Full `npm run lint` still reports 82 existing findings in upstream and unrelated platform files; none is in the new parity test or Firefox metadata script. |

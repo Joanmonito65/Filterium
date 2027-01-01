@@ -31,3 +31,9 @@ test('large popup uses a compact short-viewport layout without removing button l
     assert.match(markup, /id="logger-link"[^>]*aria-label="Logger"/);
     assert.match(markup, /id="site-switches"[^>]*data-popup-level="large"/);
 });
+
+test('expanded tool cards constrain descriptions to their available width', async () => {
+    const css = await readFile(new URL('../src/css/filterium-popup.css', import.meta.url), 'utf8');
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.tool-copy\s*\{[\s\S]*?flex: 1 1 auto;[\s\S]*?min-width: 0;/);
+    assert.match(css, /:root\[data-filterium-popup-level="large"\] \.tool-description\s*\{[\s\S]*?overflow: hidden;[\s\S]*?text-overflow: ellipsis;[\s\S]*?white-space: nowrap;/);
+});
