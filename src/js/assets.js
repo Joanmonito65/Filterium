@@ -23,6 +23,7 @@ import * as sfp from './static-filtering-parser.js';
 
 import { broadcast } from './broadcast.js';
 import cacheStorage from './cachestorage.js';
+import { hasRequiredUpstreamFilterLists } from './filterium-filter-list-state.js';
 import { i18n$ } from './i18n.js';
 import logger from './logger.js';
 import { orphanizeString } from './text-utils.js';
@@ -530,48 +531,67 @@ function getAssetSourceRegistry() {
             const cachedRegistry = bin instanceof Object
                 ? bin.assetSourceRegistry
                 : undefined;
-            const hasExpectedRegistry = registry => {
-                if ( registry instanceof Object === false ) { return false; }
-                if ( registry['assets.json'] instanceof Object === false ) {
-                    return false;
+            // Always start with the production registry shipped in the
+            // extension. Development builds may point assetsJsonPath at
+            // assets.dev.json, which is intentionally not packaged in every
+            // release build. Falling back to the production file prevents a
+            // missing dev-only file from reducing the explorer to cached or
+            // user-created entries only.
+            const packagedAssetsJsonPath = '/assets/assets.json';
+            const requestedAssetsJsonPath = µb.assetsJsonPath || packagedAssetsJsonPath;
+            const parseRegistry = details => {
+                try {
+                    const parsed = JSON.parse(details && details.content || '');
+                    return parsed instanceof Object ? parsed : {};
+                } catch {
+                    return {};
                 }
-                // A partially-written cache can contain assets.json without
-                // the stock lists needed for filtering. Recover those from
-                // the packaged registry on the next startup. An explicit
-                // administrator-provided registry may intentionally use a
-                // different stock list set.
-                if ( µb.assetsBootstrapLocation ) { return true; }
-                const stockFilterListCount = Object.entries(registry).filter(
-                    ([ assetKey, entry ]) =>
-                        entry.content === 'filters' &&
-                        entry.group !== 'custom' &&
-                        entry.group !== 'user' &&
-                        assetKey.includes('://') === false
-                ).length;
-                return registry['ublock-filters']?.content === 'filters' &&
-                    stockFilterListCount >= 10;
             };
-            if ( hasExpectedRegistry(cachedRegistry) ) {
-                assetSourceRegistry = cachedRegistry;
-                ubolog('Loaded assetSourceRegistry');
-                return assetSourceRegistry;
-            }
-            if ( cachedRegistry instanceof Object ) {
-                // Keep any user-provided entries while rebuilding missing
-                // packaged entries below.
-                assetSourceRegistry = cachedRegistry;
-            }
-            return assets.fetchText(
-                µb.assetsBootstrapLocation || µb.assetsJsonPath
-            ).then(details => {
-                return details.content !== ''
-                    ? details
-                    : assets.fetchText(µb.assetsJsonPath);
-            }).then(details => {
-                updateAssetSourceRegistry(details.content, true);
-                ubolog('Loaded assetSourceRegistry');
-                return assetSourceRegistry;
-            });
+            const registryPaths = requestedAssetsJsonPath === packagedAssetsJsonPath
+                ? [ packagedAssetsJsonPath ]
+                : [ packagedAssetsJsonPath, requestedAssetsJsonPath ];
+            return Promise.all(registryPaths.map(path => assets.fetchText(path)))
+                .then(detailsList => {
+                    const bundledRegistry = detailsList.reduce(
+                        (registry, details) => Object.assign(registry, parseRegistry(details)),
+                    Object.create(null)
+                    );
+                    let mergedRegistry = Object.assign(
+                    Object.create(null),
+                    bundledRegistry,
+                    cachedRegistry instanceof Object ? cachedRegistry : {}
+                    );
+                    const needsBootstrap =
+                    typeof µb.assetsBootstrapLocation === 'string' &&
+                    µb.assetsBootstrapLocation !== '' &&
+                    µb.assetsBootstrapLocation !== µb.assetsJsonPath &&
+                    (
+                        cachedRegistry instanceof Object === false ||
+                        hasRequiredUpstreamFilterLists(cachedRegistry) === false
+                    );
+                    if ( needsBootstrap === false ) { return mergedRegistry; }
+                    return assets.fetchText(µb.assetsBootstrapLocation).then(bootstrap => {
+                        try {
+                            const customRegistry = JSON.parse(bootstrap.content);
+                            if ( customRegistry instanceof Object ) {
+                                mergedRegistry = Object.assign(
+                                Object.create(null),
+                                mergedRegistry,
+                                customRegistry
+                                );
+                            }
+                        } catch {
+                        }
+                        return mergedRegistry;
+                    });
+                }).then(registry => {
+                // Re-register the merged result so every packaged list is
+                // visible to metadata(), startup selection, and the explorer.
+                    assetSourceRegistry = Object.create(null);
+                    updateAssetSourceRegistry(JSON.stringify(registry), true);
+                    ubolog('Loaded assetSourceRegistry');
+                    return assetSourceRegistry;
+                });
         });
     }
 

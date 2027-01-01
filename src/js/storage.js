@@ -48,6 +48,9 @@ import logger from './logger.js';
 import publicSuffixList from './publicsuffix.js';
 import punycode from '../lib/punycode.js';
 import { redirectEngine } from './redirect-engine.js';
+import {
+    shouldRecoverDefaultFilterSelection,
+} from './filterium-filter-list-state.js';
 import staticExtFilteringEngine from './static-ext-filtering.js';
 import { staticFilteringReverseLookup } from './reverselookup.js';
 import µb from './background.js';
@@ -463,6 +466,24 @@ onBroadcast(msg => {
     const bin = await vAPI.storage.get('selectedFilterLists');
     if ( bin instanceof Object && Array.isArray(bin.selectedFilterLists) ) {
         this.selectedFilterLists = bin.selectedFilterLists;
+        if ( this.selectedFilterLists.length !== 0 ) { return; }
+        const storedLists = await vAPI.storage.get('availableFilterLists');
+        const availableLists = storedLists instanceof Object
+            ? storedLists.availableFilterLists
+            : undefined;
+        if ( shouldRecoverDefaultFilterSelection(
+            this.selectedFilterLists,
+            availableLists
+        ) === false ) {
+            return;
+        }
+        // An empty selection is normally a valid user choice. Only restore
+        // uBO's defaults when the old saved catalog lacks required upstream
+        // entries, which identifies the known partial-registry failure.
+        const lists = await io.metadata();
+        await this.saveSelectedFilterLists(
+            this.autoSelectRegionalFilterLists(lists)
+        );
         return;
     }
 
