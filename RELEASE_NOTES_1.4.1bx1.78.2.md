@@ -19,6 +19,6 @@ Filterium 1.4.1 beta is a focused patch release based on stable uBlock Origin 1.
 - Targeted ESLint for the changed popup-layout test: passed.
 - Chromium ZIP and Firefox XPI archive integrity checks: passed.
 - `git diff --check`: passed.
-- Waterfox live smoke test: modern popup, real request counts, logger, and AdBlock Tester 100/100 remained functional before and after the layout fix.
+- Waterfox live smoke test: the preceding alpha package showed the modern popup, real request counts, logger, and AdBlock Tester 100/100. This beta package was verified with automated tests and archive/manifest checks; it was not reloaded into Waterfox during this publication pass.
 
 This is a beta package. Firefox Add-ons publication remains subject to Mozilla review and signing.

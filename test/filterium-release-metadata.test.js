@@ -48,7 +48,7 @@ test('current Filterium beta metadata and upstream version stay distinct', async
     assert.ok(upstreamRecord.includes(`- Filterium beta version: \`${fullVersion}\``));
     assert.ok(projectStatus.includes(`- Current Filterium beta version: \`${fullVersion}\``));
 
-    const publishedVersion = readme.match(/latest published Chromium release remains `([^`]+)`/)?.[1];
+    const publishedVersion = readme.match(/latest published Chromium release is `([^`]+)`/)?.[1];
     assert.ok(publishedVersion);
     assert.ok(downloadPage.includes(`<span class="version">${publishedVersion}</span>`));
     assert.ok(downloadPage.includes(`Latest published Chromium <strong>${publishedVersion}</strong>`));

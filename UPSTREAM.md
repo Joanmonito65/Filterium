@@ -17,7 +17,7 @@
 
 ## Current Filterium version state
 
-- Filterium beta version: `1.4.1bx1.78.2` (patch release fixing expanded-popup action-card overflow while retaining cross-platform command parity, the shared packaged filter catalog, Firefox Manifest V2 source path, and packaged filter-list recovery). This build is prepared for GitHub and AMO publication.
+- Filterium beta version: `1.4.1bx1.78.2` (patch release fixing expanded-popup action-card overflow while retaining cross-platform command parity, the shared packaged filter catalog, Firefox Manifest V2 source path, and packaged filter-list recovery). The GitHub pre-release is published; the Firefox package is submitted to Mozilla Add-ons and awaits review.
 - Canonical format and release-stage rules: see [VERSIONING.md](VERSIONING.md).
 - The Chromium manifest's numeric update key is generated separately; the user-facing version is stored in `version_name`.
 

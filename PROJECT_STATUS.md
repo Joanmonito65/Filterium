@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current Filterium beta version: `1.4.1bx1.78.2`, a patch release fixing expanded-popup action-card overflow and prepared for GitHub/AMO publication. See [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium beta version: `1.4.1bx1.78.2`, a patch release fixing expanded-popup action-card overflow. The GitHub pre-release is published and the Firefox package is submitted to Mozilla Add-ons for review. See [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
@@ -14,7 +14,7 @@
 - Stable updater: `tools/Update-Filterium.ps1`; includes a read-only dry-run, remote and baseline checks, full lint/tests, build/ZIP validation, and a GitHub push after successful verification.
 - Download site: [Filterium for desktop Chromium](https://joanmonito65.github.io/Filterium/), deployed from `site/` with GitHub Pages. Its compatibility note explains the Manifest V2 browser-policy limitation.
 - Upstream details: see [UPSTREAM.md](UPSTREAM.md).
-- Firefox edition: beta package built from the stable upstream Firefox MV2 platform source. The preceding alpha package was verified as a temporary Waterfox add-on; the beta manifest/catalog changes were verified statically and by automated package checks. AMO submission, Mozilla signing, and Firefox Release/Beta installation remain outside this local build.
+- Firefox edition: beta package built from the stable upstream Firefox MV2 platform source. The preceding alpha package was verified as a temporary Waterfox add-on; the beta manifest/catalog changes were verified statically and by automated package checks. The beta XPI and reproducible source archive are submitted to Mozilla Add-ons; publication and Mozilla signing remain pending review.
 - Live Waterfox check (2026-12-31, alpha package): the preceding alpha package restored the complete registered catalog, applied the default subscriptions, and showed real network/cosmetic filter counts. Its popup and inline logger displayed live data, and AdBlock Tester observed 100/100 in that profile. The beta package has not been reloaded in Waterfox in this pass; the optional Filterium list remains disabled by default.
 
 ## Phase progress
