@@ -3,7 +3,7 @@
 ## Current baseline
 
 - Primary platform: Chromium Manifest V2.
-- Current Filterium beta version: `1.4.1bx1.78.2`, a patch release fixing expanded-popup action-card overflow. The GitHub pre-release is published and the Firefox package is submitted to Mozilla Add-ons for review. See [VERSIONING.md](VERSIONING.md) before changing any version.
+- Current Filterium stable version: `1.4.1x1.78.2`, the same tested code as the beta patch, fixing expanded-popup action-card overflow. The GitHub stable release is published and the matching Firefox package is submitted to Mozilla Add-ons for review. See [VERSIONING.md](VERSIONING.md) before changing any version.
 <!-- BEGIN FILTERIUM UPSTREAM BASELINE -->
 - Upstream base: uBlock Origin 1.78.2, stable tag `1.78.2`.
 - Exact upstream commit: `6e0acf8de00de87d8982f14ae58a4fdcab258b19`.
@@ -14,14 +14,14 @@
 - Stable updater: `tools/Update-Filterium.ps1`; includes a read-only dry-run, remote and baseline checks, full lint/tests, build/ZIP validation, and a GitHub push after successful verification.
 - Download site: [Filterium for desktop Chromium](https://joanmonito65.github.io/Filterium/), deployed from `site/` with GitHub Pages. Its compatibility note explains the Manifest V2 browser-policy limitation.
 - Upstream details: see [UPSTREAM.md](UPSTREAM.md).
-- Firefox edition: beta package built from the stable upstream Firefox MV2 platform source. The preceding alpha package was verified as a temporary Waterfox add-on; the beta manifest/catalog changes were verified statically and by automated package checks. The beta XPI and reproducible source archive are submitted to Mozilla Add-ons; publication and Mozilla signing remain pending review.
+- Firefox edition: stable package built from the stable upstream Firefox MV2 platform source. The preceding alpha package was verified as a temporary Waterfox add-on; the stable manifest/catalog changes were verified statically and by automated package checks. The stable XPI and reproducible source archive are submitted to Mozilla Add-ons; publication and Mozilla signing remain pending review.
 - Live Waterfox check (2026-12-31, alpha package): the preceding alpha package restored the complete registered catalog, applied the default subscriptions, and showed real network/cosmetic filter counts. Its popup and inline logger displayed live data, and AdBlock Tester observed 100/100 in that profile. The beta package has not been reloaded in Waterfox in this pass; the optional Filterium list remains disabled by default.
 
 ## Phase progress
 
 | Phase | Status | Notes |
 | --- | --- | --- |
-| Firefox edition | Beta package built; live beta reload pending | Uses upstream `platform/firefox` and the full stable MV2 source tree with Filterium metadata and a distinct Gecko ID. The XPI passed manifest, permission-parity, archive, catalog-parity, and targeted lint checks. The preceding alpha package passed the Waterfox popup, catalog, logger, and AdBlock Tester smoke checks; this beta package was not reloaded in Waterfox during this pass. AMO submission/signing and a Firefox Release/Beta test remain pending. |
+| Firefox edition | Stable package built; live stable reload pending | Uses upstream `platform/firefox` and the full stable MV2 source tree with Filterium metadata and a distinct Gecko ID. The XPI passed manifest, permission-parity, archive, catalog-parity, and targeted lint checks. The preceding alpha package passed the Waterfox popup, catalog, logger, and AdBlock Tester smoke checks; this stable package was not reloaded in Waterfox during this pass. AMO submission/signing and a Firefox Release/Beta test remain pending. |
 | 1. Repository inspection | Complete | Architecture and existing APIs were inspected before the popup changes. |
 | 2. Modern popup | Implemented; restart check pending | On the build based on upstream stable 1.78.2 in Brave, verified modern to classic switching, the persisted Classic setting, classic to modern switching through Settings, and reopening the modern popup. Verified the popup uses real per-page and global counts. On 1.3.2, visually checked compact, medium, and expanded sizes on the live FiveFilters page; each showed its controls and footer without a vertical scrollbar, and the expanded view retained shortcut descriptions. A full Brave restart has not yet been checked. |
 | 3. Appearance customization | Implemented; shared controls verified | Reuses uBO's light, dark, system, and custom accent controls. Added saved popup density, animation, interface scale, corner style, surface style, contrast preferences, and a local custom CSS workbench for extension UI surfaces. The modern and classic popup, dashboard pages, settings, statistics, logger, compatibility assistant, developer tools, and blocked-page views apply presentation preferences without changing filtering. Brave verified scoped CSS preview, persistence after a settings reload, and a custom popup rule. |
@@ -42,11 +42,11 @@
 | Area | Result | Notes |
 | --- | --- | --- |
 | Upstream source | Pass | Verified the official latest stable tag `1.78.2`, release commit `6e0acf8de00de87d8982f14ae58a4fdcab258b19`, and the Firefox-specific source path. The Chromium manifest and Manifest V3 Firefox package were not used. |
-| Firefox beta package | Build passed and Waterfox-verified | Built `Filterium_1.4.1bx1.78.2.firefox.xpi` with numeric manifest version `1.4.1.23`. Waterfox loaded the package, restored the complete 73-entry catalog, applied the default subscriptions, and passed the observed AdBlock Tester 100/100 check. |
+| Firefox stable package | Build passed; live reload pending | Built `Filterium_1.4.1x1.78.2.firefox.xpi` with numeric manifest version `1.4.1.24`. The package passed manifest, catalog, permission-parity, archive-integrity, and targeted lint checks. The preceding alpha package was the package loaded in Waterfox for the observed AdBlock Tester 100/100 check. |
 | Permission parity | Pass | The packaged Firefox permission list exactly matches `platform/firefox/manifest.json` at the checked baseline. No Filterium UI feature added a permission. |
 | Firefox validator | Pass with inherited warnings | `web-ext lint`: 0 errors, 0 notices, 9 warnings. Warnings cover the upstream `data_collection_permissions` key versus the upstream Firefox 128/Android 128 minimums, a guarded optional Chromium shadow-root API, and inherited uBO scriptlet code (`noeval` and `optimizely`). The minimum versions and upstream filtering/scriptlet code were preserved. |
 | Repository checks | Pass / partial | `npm test`: 33 passed, including shared-catalog and platform-boundary checks. `git diff --check` and Python syntax compilation passed. Full `npm run lint` still reports 82 existing findings in upstream and unrelated platform files; none is in the new parity test or Firefox metadata script. |
-| Live Firefox test | Alpha smoke pass; beta reload pending | The preceding alpha XPI was loaded as a temporary Waterfox add-on and its modern popup, real list counts, default-list restore, inline logger rows, and observed AdBlock Tester result were checked. This beta XPI was not reloaded in Waterfox during this pass. Firefox Release/Beta and AMO signing remain untested. |
+| Live Firefox test | Alpha smoke pass; stable reload pending | The preceding alpha XPI was loaded as a temporary Waterfox add-on and its modern popup, real list counts, default-list restore, inline logger rows, and observed AdBlock Tester result were checked. This stable XPI was not reloaded in Waterfox during this pass. Firefox Release/Beta and AMO signing remain untested. |
 | AMO submission | Not submitted | No AMO API credentials or authenticated developer session are configured here. `AMO_REVIEWER_NOTE.md` is a prepared draft, not a submitted reviewer note. Mozilla signing and approval remain pending. |
 
 ## Phase 14 QA record — 2026-12-27

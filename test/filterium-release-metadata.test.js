@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readText = relativePath => readFile(path.join(root, relativePath), 'utf8');
 const readJSON = async relativePath => JSON.parse(await readText(relativePath));
 
-test('current Filterium beta metadata and upstream version stay distinct', async () => {
+test('current Filterium stable metadata and upstream version stay distinct', async () => {
     const [
         packageMetadata,
         packageLock,
@@ -37,16 +37,16 @@ test('current Filterium beta metadata and upstream version stay distinct', async
 
     assert.match(filteriumVersion, /^\d+\.\d+\.\d+$/);
     assert.match(stage, /^(?:a|b|p)?$/);
-    assert.equal(stage, 'b');
-    assert.equal(packageMetadata.filteriumBuild, 23);
+    assert.equal(stage, '');
+    assert.equal(packageMetadata.filteriumBuild, 24);
     assert.ok(Number.isInteger(packageMetadata.filteriumBuild));
     assert.ok(packageMetadata.filteriumBuild > 0);
     assert.equal(packageLock.version, filteriumVersion);
     assert.equal(packageLock.packages?.['']?.version, filteriumVersion);
 
-    assert.ok(readme.includes(`The current Filterium beta version is \`${fullVersion}\`.`));
-    assert.ok(upstreamRecord.includes(`- Filterium beta version: \`${fullVersion}\``));
-    assert.ok(projectStatus.includes(`- Current Filterium beta version: \`${fullVersion}\``));
+    assert.ok(readme.includes(`The current Filterium stable version is \`${fullVersion}\`.`));
+    assert.ok(upstreamRecord.includes(`- Filterium stable version: \`${fullVersion}\``));
+    assert.ok(projectStatus.includes(`- Current Filterium stable version: \`${fullVersion}\``));
 
     const publishedVersion = readme.match(/latest published Chromium release is `([^`]+)`/)?.[1];
     assert.ok(publishedVersion);

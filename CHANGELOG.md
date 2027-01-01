@@ -1,11 +1,11 @@
 # Filterium changes
 
-## Filterium 1.4.1bx1.78.2 — Popup layout patch — beta
+## Filterium 1.4.1x1.78.2 — Popup layout patch — stable
 
 - Constrained expanded popup action-card copy to the available flex width so increasing the popup size no longer causes descriptions to clip, push icons out of alignment, or create horizontal overflow.
 - Added a regression test for large-popup flex sizing and single-line description ellipsis behavior.
 - Rebuilt and verified the Chromium ZIP and Firefox XPI from the same stable uBlock Origin 1.78.2 baseline.
-- This is a beta patch release; the GitHub pre-release is published and the Firefox XPI plus reproducible source archive are submitted to Mozilla Add-ons for review.
+- This is the stable release of the same tested code as the beta patch. The GitHub stable release is published and the Firefox XPI plus reproducible source archive are submitted to Mozilla Add-ons for review.
 
 ## Filterium 1.4.0bx1.78.2 — Cross-platform parity — local beta
 
